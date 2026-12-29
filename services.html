@@ -27,7 +27,7 @@
       <a class="brand" href="index.html" aria-label="Sprinto CoWorking Space">
         <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space">
       </a>
-      <nav class="nav-links" id="navLinks"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="halls.html">القاعات</a><a href="courses.html">الكورسات</a><a href="events.html">الأكتيفيتي</a><a href="buffet.html">البوفيه</a><a href="index.html#pricing">الأسعار</a><a href="account.html">حسابي</a></nav>
+      <nav class="nav-links" id="navLinks"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="halls.html">القاعات</a><a href="courses.html">الكورسات</a><a href="events.html">الأكتيفيتي</a><a href="services.html#buffet">البوفيه</a><a href="index.html#pricing">الأسعار</a><a href="account.html">حسابي</a></nav>
       <div class="nav-tools">
 
         <a class="btn btn-primary" href="account.html">انضم لعيلة سبرينتو</a>
@@ -41,6 +41,12 @@
 <section class="page-hero"><div class="wrap"><h1>الخدمات</h1><p>كل اللي بنقدّمه في المكان، بالتفصيل.</p></div></section>
 <section class="band"><div class="wrap"><div class="grid g3" id="grid"></div></div></section>
 </main>
+
+<section class="band" id="buffet"><div class="wrap">
+  <h2 style="margin:0 0 6px">البوفيه</h2>
+  <p id="range" style="font-weight:800; margin:0 0 16px; color:var(--muted)"></p>
+  <div class="grid g3" id="buffetGrid"></div>
+</div></section>
 <footer class="site">
     <div class="wrap">
       <div class="foot-grid">
@@ -96,6 +102,25 @@ const burger=document.getElementById("burger"), nav=document.getElementById("nav
 if(burger&&nav){ burger.addEventListener("click",()=>{ const open=nav.style.display==="flex"; nav.style.display=open?"":"flex"; nav.style.position="absolute"; nav.style.top="70px"; nav.style.insetInlineStart="0"; nav.style.background="var(--surface)"; nav.style.flexDirection="column"; nav.style.padding="10px"; nav.style.borderBottom="1px solid var(--line)"; nav.style.width="100%"; });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") nav.style.display=""; });
 document.addEventListener("click",e=>{ if(nav.style.display==="flex" && !e.target.closest("#navLinks") && !e.target.closest("#burger")) nav.style.display=""; }); }
+
+const BUFFET_MENU = [
+  { name_ar: "كاكاو", price: 27 }, { name_ar: "سحلب مكسرات وفواكه", price: 45 },
+  { name_ar: "مانجو", price: 45 }, { name_ar: "زبادي", price: 40 }, { name_ar: "موز", price: 40 },
+  { name_ar: "جوافة", price: 40 }, { name_ar: "ليمون", price: 25 }, { name_ar: "ليمون بالنعناع", price: 30 },
+  { name_ar: "كوكتيل", price: 50 }, { name_ar: "بلح", price: 40 }, { name_ar: "أوريو", price: 45 },
+  { name_ar: "آيس كوفي", price: 40 }, { name_ar: "آيس شوكليت", price: 40 },
+  { name_ar: "أم علي سادة", price: 45 }, { name_ar: "أم علي مكسرات", price: 55 },
+  { name_ar: "أم علي مكسرات وفواكه", price: 60 }
+];
+function drawBuffet(list){
+  const prices = list.map(x=>Number(x.price)).filter(n=>n>0);
+  const el = document.getElementById("range");
+  if (el) el.textContent = prices.length ? ("اسعار البوفيه من " + Math.min.apply(null,prices) + " - " + Math.max.apply(null,prices) + " جنيه") : "";
+  document.getElementById("buffetGrid").innerHTML = list.map(x=>`
+    <article class="card"><div class="body"><h3>${esc(x.name_ar)}</h3>
+      <p style="color:var(--brand); font-weight:800">${money(x.price)} جنيه</p></div></article>`).join("");
+}
+sbGet("buffet?select=*&order=sort.asc").then(rows=>drawBuffet(rows && rows.length ? rows : BUFFET_MENU)).catch(()=>drawBuffet(BUFFET_MENU));
 </script>
 </body>
 </html>
