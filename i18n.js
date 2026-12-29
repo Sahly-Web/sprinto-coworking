@@ -2,6 +2,12 @@
 (function(){
   const DICT = {
     ar: {
+      "sec.gallery":"الصور",
+      "sec.companies":"الشركات",
+      "cta.prices":"شوف الأسعار",
+      "cta.order":"اطلب على واتساب",
+      "cta.subscribe":"تفاصيل الاشتراك",
+      "cta.register":"سجّل في الفعالية",
       "form.name":"الاسم",
       "form.mobile":"الموبايل",
       "form.request":"الطلب",
@@ -72,6 +78,12 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "sec.gallery":"Gallery",
+      "sec.companies":"Companies",
+      "cta.prices":"See prices",
+      "cta.order":"Order on WhatsApp",
+      "cta.subscribe":"Subscription details",
+      "cta.register":"Register for the event",
       "form.name":"Name",
       "form.mobile":"Mobile",
       "form.request":"Request",
@@ -142,6 +154,12 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "sec.gallery":"实景照片",
+      "sec.companies":"入驻公司",
+      "cta.prices":"查看价格",
+      "cta.order":"WhatsApp 下单",
+      "cta.subscribe":"订阅详情",
+      "cta.register":"报名参加",
       "form.name":"姓名",
       "form.mobile":"手机",
       "form.request":"需求",
@@ -212,6 +230,12 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "sec.gallery":"ギャラリー",
+      "sec.companies":"入居企業",
+      "cta.prices":"料金を見る",
+      "cta.order":"WhatsApp で注文",
+      "cta.subscribe":"契約の詳細",
+      "cta.register":"イベントに申し込む",
       "form.name":"お名前",
       "form.mobile":"携帯番号",
       "form.request":"ご希望",
@@ -282,6 +306,12 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "sec.gallery":"तस्वीरें",
+      "sec.companies":"कंपनियाँ",
+      "cta.prices":"कीमतें देखें",
+      "cta.order":"WhatsApp पर ऑर्डर करें",
+      "cta.subscribe":"सदस्यता विवरण",
+      "cta.register":"इवेंट के लिए रजिस्टर करें",
       "form.name":"नाम",
       "form.mobile":"मोबाइल",
       "form.request":"अनुरोध",
