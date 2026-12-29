@@ -401,7 +401,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 </head>
 
 <body>
@@ -458,9 +458,9 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow"><span class="dot"></span> العجمي · أبو يوسف · الإسكندرية</span>
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.loc">العجمي · أبو يوسف · الإسكندرية</span></span>
           <h1 class="hero-title" data-i18n-html="hero.title">مساحة عمل <em>تشبه طموحك</em></h1>
-          <p class="hero-sub">كووركينج، مكاتب خاصة، قاعات اجتماعات ومحاضرات، واي فاي سريع وبوفيه في مكان واحد. اشتغل، قابل عملاءك، وخد كورس من غير ما تسيب المكان.</p>
+          <p class="hero-sub" data-i18n="hero.sub">كووركينج، مكاتب خاصة، قاعات اجتماعات ومحاضرات، واي فاي سريع وبوفيه في مكان واحد. اشتغل، قابل عملاءك، وخد كورس من غير ما تسيب المكان.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="account.html" data-i18n="cta.join">انضم لعيلة سبرينتو</a>
             <a class="btn btn-ghost" id="waHero" href="#contact" data-i18n="cta.whatsapp">كلمنا واتساب</a>
@@ -475,7 +475,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></span><div><b data-i18n="why.1.t">واي فاي سريع ومجاني</b><small data-i18n="why.1.s">على مدار اليوم</small></div></li>
             <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4v1M10 4v1M14 4v1"/></svg></span><div><b data-i18n="why.2.t">بوفيه في المكان</b><small data-i18n="why.2.s">مشروبات وسناكس طول اليوم</small></div></li>
             <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-6h6v6"/></svg></span><div><b data-i18n="why.3.t">مكاتب وقاعات جاهزة</b><small data-i18n="why.3.s">للمقابلات والاجتماعات والتدريب</small></div></li>
-            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h11a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2z"/><path d="M17 10h3v6h-3"/></svg></span><div><b>كورسات وورش</b><small>بالشراكة مع أكاديميات ومدربين</small></div></li>
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h11a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2z"/><path d="M17 10h3v6h-3"/></svg></span><div><b data-i18n="why.4.t">كورسات وورش</b><small data-i18n="why.4.s">بالشراكة مع أكاديميات ومدربين</small></div></li>
           </ul>
           <a class="btn btn-soft" style="width:100%" href="#pricing" data-i18n="cta.prices">شوف الأسعار</a>
           <a class="btn btn-ghost" href="account.html" style="margin-top:8px" data-i18n="nav.card">بطاقة العضوية</a>
@@ -534,7 +534,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div>
           <span class="sec-tag" data-i18n="sec.buffet">البوفيه</span>
           <h2 data-i18n="sec.buffet.h2" style="margin:0 0 10px; font-size:clamp(23px,2.6vw,31px); font-weight:800">قهوة، سناكس، وطلب على واتساب</h2>
-          <p style="color:var(--muted); margin:0 0 18px">البوفيه جوه المكان، وأسعاره من <b id="buffetRange">2 – 25</b> جنيه. تقدر تطلب وتستلم من غير ما تسيب شغلك، أو تطلب على واتساب ونجهزه لك.</p>
+          <p style="color:var(--muted); margin:0 0 18px"><span data-i18n="buffet.pre">البوفيه جوه المكان، وأسعاره من</span> <b id="buffetRange">2 – 25</b> <span data-i18n="buffet.post">جنيه. تقدر تطلب وتستلم من غير ما تسيب شغلك، أو تطلب على واتساب ونجهزه لك.</span></p>
           <div class="hero-cta" style="margin-bottom:0">
             <a class="btn btn-primary" id="waBuffet" href="#contact" data-i18n="cta.order">اطلب على واتساب</a>
             <a class="btn btn-ghost" href="#pricing" data-i18n="cta.subscribe">تفاصيل الاشتراك</a>
@@ -649,7 +649,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><small id="infoPhone"></small></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.land">خط أرضي</b><small>03 43 89 792</small></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c.hours">المواعيد</b><small id="infoHours"></small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small>طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small data-i18n="c.addr">طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
             </ul>
             <div class="map">
               <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع سبرينتو على الخريطة"></iframe>
@@ -711,7 +711,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       </div>
       <div class="foot-bottom">
         <span>© <span id="year"></span> Sprinto Coworking Space · Business Hub</span>
-        <span>تصميم وتطوير <a href="https://sahly-web.github.io/sahlyweb/" target="_blank" rel="noopener">Sahly Web</a></span>
+        <span><span data-i18n="foot.made">تصميم وتطوير</span> <a href="https://sahly-web.github.io/sahlyweb/" target="_blank" rel="noopener">Sahly Web</a></span>
       </div>
     </div>
   </footer>
