@@ -420,7 +420,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
         <a href="#partners" data-hide-empty data-i18n="nav.partners">الشراكات</a>
         <a href="#contact" data-i18n="nav.contact">تواصل</a>
-        <a href="account.html" data-i18n="nav.account" data-i18n="nav.card">بطاقة العضوية</a>
+        <a href="account.html" data-i18n="nav.card">بطاقة العضوية</a>
       </nav>
       <div class="lang-wrap">
         <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button>
@@ -464,7 +464,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
           <div class="hero-cta">
             <a class="btn btn-primary" href="account.html">انضم لعيلة سبرينتو</a>
             <a class="btn btn-ghost" id="waHero" href="#contact" data-i18n="cta.whatsapp">كلمنا واتساب</a>
-            <a class="btn btn-ghost" href="account.html">بطاقة العضوية</a>
+            <a class="btn btn-ghost" href="account.html" data-i18n="nav.card">بطاقة العضوية</a>
           </div>
           <div class="facts" id="heroFacts"></div>
         </div>
@@ -478,7 +478,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h11a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2z"/><path d="M17 10h3v6h-3"/></svg></span><div><b>كورسات وورش</b><small>بالشراكة مع أكاديميات ومدربين</small></div></li>
           </ul>
           <a class="btn btn-soft" style="width:100%" href="#pricing" data-i18n="cta.prices">شوف الأسعار</a>
-          <a class="btn btn-ghost" href="account.html" style="margin-top:8px">بطاقة العضوية</a>
+          <a class="btn btn-ghost" href="account.html" style="margin-top:8px" data-i18n="nav.card">بطاقة العضوية</a>
         </aside>
       </div>
     </div>
@@ -624,8 +624,8 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         </div>
         <article class="event-card">
           <h3>The Success Formula 2026 — Decode Your Future</h3>
-          <div class="meta"><span>الجمعة 4 – 10 مساءً</span><span>في Sprinto Space</span><span>لخريجي الثانوية</span></div>
-          <p style="margin:0; color:var(--muted)">المسارات: Career Paths · Freelancing · AI Tools · CV &amp; HR Tips · Marketing · Networking</p>
+          <div class="meta"><span data-i18n="ev.when">الجمعة 4 – 10 مساءً</span><span data-i18n="ev.where">في Sprinto Space</span><span data-i18n="ev.who">لخريجي الثانوية</span></div>
+          <p style="margin:0; color:var(--muted)" data-i18n="ev.paths">المسارات: Career Paths · Freelancing · AI Tools · CV &amp; HR Tips · Marketing · Networking</p>
           <p class="slogan" style="margin:0">Your future. Your choice. Your formula.</p>
           <div><a class="btn btn-primary" href="account.html" data-i18n="cta.register">سجّل في الفعالية</a></div>
         </article>
@@ -663,20 +663,20 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <div class="f-row">
               <div class="field"><label for="bkService" data-i18n="form.request">الطلب</label>
                 <select id="bkService" name="service">
-                  <option value="زيارة / تذكرة يوم">زيارة / تذكرة يوم</option>
-                  <option value="مكتب خاص">مكتب خاص</option>
-                  <option value="قاعة اجتماعات">قاعة اجتماعات</option>
-                  <option value="قاعة محاضرات / تدريب">قاعة محاضرات / تدريب</option>
-                  <option value="كورس">كورس</option>
-                  <option value="بوفيه / طلب">بوفيه / طلب</option>
-                  <option value="استفسار">استفسار</option>
+                  <option value="زيارة / تذكرة يوم" data-i18n="opt.visit">زيارة / تذكرة يوم</option>
+                  <option value="مكتب خاص" data-i18n="opt.office">مكتب خاص</option>
+                  <option value="قاعة اجتماعات" data-i18n="opt.meeting">قاعة اجتماعات</option>
+                  <option value="قاعة محاضرات / تدريب" data-i18n="opt.lecture">قاعة محاضرات / تدريب</option>
+                  <option value="كورس" data-i18n="opt.course">كورس</option>
+                  <option value="بوفيه / طلب" data-i18n="opt.buffet">بوفيه / طلب</option>
+                  <option value="استفسار" data-i18n="opt.inquiry">استفسار</option>
                 </select>
               </div>
               <div class="field"><label for="bkDate" data-i18n="form.day">اليوم المناسب</label><input id="bkDate" name="date" type="date"></div>
             </div>
             <div class="field"><label for="bkNotes" data-i18n="form.notes">تفاصيل إضافية</label><textarea id="bkNotes" name="notes" placeholder="مثلاً: عدد الأفراد، المدة، أو أي طلب خاص"></textarea></div>
             <button class="btn btn-primary" type="submit" style="width:100%" id="bkSubmit" data-i18n="form.send">ابعت الطلب</button>
-            <p class="note">بالضغط على «ابعت الطلب» بياناتك بتوصل لفريق سبرينتو للتواصل معاك. مفيش أي دفع أونلاين.</p>
+            <p class="note" data-i18n="form.note">بالضغط على «ابعت الطلب» بياناتك بتوصل لفريق سبرينتو للتواصل معاك. مفيش أي دفع أونلاين.</p>
             <div class="form-msg" id="bkMsg"></div>
           </form>
         </div>
@@ -1008,14 +1008,16 @@ function waLink(text){
   return "https://wa.me/" + n + "?text=" + encodeURIComponent(text || "مرحبًا سبرينتو، عايز أستفسر عن المساحة");
 }
 
+function T(k){ try { return window.I18N ? I18N.t(k) : k; } catch(e){ return k; } }
+
 function renderPublic(){
   const d = STATE.data, s = d.settings;
 
   // hero facts
   $("#heroFacts").innerHTML = [
-    [s.dayPass ? "من " + money(s.dayPass) : "—", "تذكرة اليوم الكامل"],
-    [s.officeQuarter ? "من " + money(s.officeQuarter) : "—", "مكتب خاص / شهر"],
-    ["مجانًا", "واي فاي + بوفيه"]
+    [s.dayPass ? T("price.from") + " " + money(s.dayPass) : "—", T("price.dayPass")],
+    [s.officeQuarter ? T("price.from") + " " + money(s.officeQuarter) : "—", T("price.officeMonth")],
+    [T("price.free"), T("price.wifi")]
   ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
 
   // brand chooser
@@ -1647,7 +1649,7 @@ document.addEventListener("DOMContentLoaded", route);
       if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬";
     });
   }
-  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬"; });
+  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬"; try { if (typeof STATE!=="undefined" && STATE && STATE.data) renderPublic(); } catch(e){} });
   I18N.init().then(function(){ if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬"; });
 })();
 </script>
