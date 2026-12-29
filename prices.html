@@ -86,7 +86,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 const LANG = () => (window.I18N && I18N.lang) || "ar";
 const nm = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const DCOL = x => LANG() === "ar" ? (x.desc_ar || "") : (x["desc_" + LANG()] || x.desc_en || x.desc_ar || "");
-const TCOL = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x["title_" + LANG()] || x.title_en || x.name_en || x.title_ar || x.name_ar || "");
+const TCOL = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x["title_" + LANG()] || x["name_" + LANG()] || x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
 
 sbGet("halls?select=*&order=sort.asc").then(rows=>{
