@@ -394,7 +394,14 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 /* pager */
 .pager{display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 0 2px; font-size:12.5px; color:var(--muted); flex-wrap:wrap}
 .pager .btn[disabled]{opacity:.45; cursor:not-allowed}
+
+.lang-wrap{position:relative; margin-inline-start:8px}
+.lang-btn{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:8px 12px; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
+.lang-menu{position:absolute; inset-inline-end:0; top:calc(100% + 8px); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px; display:flex; flex-direction:column; min-width:150px; z-index:60; box-shadow:var(--shadow)}
+.lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
+.lang-menu button:hover{background:var(--surface-2)}
 </style>
+<script src="i18n.js"></script>
 </head>
 
 <body>
@@ -406,15 +413,26 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space">
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="services.html">الخدمات</a>
-        <a href="halls.html">القاعات</a>
-        <a href="courses.html">الكورسات</a>
-        <a href="events.html">الأكتيفيتي</a>
-        <a href="prices.html">الأسعار</a>
+        <a href="services.html" data-i18n="nav.services">الخدمات</a>
+        <a href="halls.html" data-i18n="nav.halls">القاعات</a>
+        <a href="courses.html" data-i18n="nav.courses">الكورسات</a>
+        <a href="events.html" data-i18n="nav.events">الأكتيفيتي</a>
+        <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
         <a href="#partners" data-hide-empty>الشراكات</a>
         <a href="#contact">تواصل</a>
         <a href="account.html">بطاقة العضوية</a>
       </nav>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button>
+        <div class="lang-menu" id="langMenu" hidden>
+          <button data-lang="ar"><span>🇪🇬</span> العربية</button>
+          <button data-lang="en"><span>🇬🇧</span> English</button>
+          <button data-lang="zh"><span>🇨🇳</span> 中文</button>
+          <button data-lang="ja"><span>🇯🇵</span> 日本語</button>
+          <button data-lang="hi"><span>🇮🇳</span> हिन्दी</button>
+        </div>
+      </div>
+
       <div class="nav-tools">
 
         <a class="btn btn-primary" href="account.html">انضم لعيلة سبرينتو</a>
@@ -678,9 +696,9 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         </div>
         <div>
           <h4>روابط</h4>
-          <a href="services.html">الخدمات</a>
-          <a href="halls.html">القاعات</a>
-          <a href="prices.html">الأسعار</a>
+          <a href="services.html" data-i18n="nav.services">الخدمات</a>
+          <a href="halls.html" data-i18n="nav.halls">القاعات</a>
+          <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
           <a href="#contact">تواصل</a>
         </div>
         <div>
@@ -1608,6 +1626,25 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 document.addEventListener("DOMContentLoaded", route);
+</script>
+<script>
+(function(){
+  if (!window.I18N) return;
+  const flags = { ar:"🇪🇬", en:"🇬🇧", zh:"🇨🇳", ja:"🇯🇵", hi:"🇮🇳" };
+  const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), flag = document.getElementById("langFlag");
+  if (btn && menu){
+    btn.addEventListener("click", function(e){ e.stopPropagation(); const open = !menu.hidden; menu.hidden = open; btn.setAttribute("aria-expanded", String(!open)); });
+    document.addEventListener("click", function(){ if (!menu.hidden) { menu.hidden = true; btn.setAttribute("aria-expanded","false"); } });
+    menu.addEventListener("click", function(e){
+      const b = e.target.closest("[data-lang]"); if (!b) return;
+      I18N.setLang(b.getAttribute("data-lang"));
+      menu.hidden = true;
+      if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬";
+    });
+  }
+  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬"; });
+  I18N.init().then(function(){ if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬"; });
+})();
 </script>
 </body>
 </html>
