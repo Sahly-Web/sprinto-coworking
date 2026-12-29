@@ -2,6 +2,9 @@
 (function(){
   const DICT = {
     ar: {
+      "adm.viewSite":"عرض الموقع",
+      "adm.notLinked":"غير مربوط",
+      "adm.refresh":"تحديث",
       "hero.title":"مساحة عمل <em>تشبه طموحك</em>",
       "adm.title":"لوحة تحكم سبرينتو",
       "adm.sub":"ادخل كلمة السر للوصول للمحتوى والمؤشرات.",
@@ -112,6 +115,9 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "adm.viewSite":"View site",
+      "adm.notLinked":"Not linked",
+      "adm.refresh":"Refresh",
       "hero.title":"A workspace that <em>matches your ambition</em>",
       "adm.title":"Sprinto dashboard",
       "adm.sub":"Enter the password to reach the content and the figures.",
@@ -222,6 +228,9 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "adm.viewSite":"查看网站",
+      "adm.notLinked":"未连接",
+      "adm.refresh":"刷新",
       "hero.title":"与你的雄心<em>相配的工作空间</em>",
       "adm.title":"Sprinto 管理后台",
       "adm.sub":"输入密码以查看内容与数据。",
@@ -332,6 +341,9 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "adm.viewSite":"サイトを見る",
+      "adm.notLinked":"未連携",
+      "adm.refresh":"更新",
       "hero.title":"あなたの野心に<em>ふさわしい空間</em>",
       "adm.title":"Sprinto 管理画面",
       "adm.sub":"パスワードを入力するとコンテンツと数値にアクセスできます。",
@@ -442,6 +454,9 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "adm.viewSite":"साइट देखें",
+      "adm.notLinked":"लिंक नहीं",
+      "adm.refresh":"रिफ़्रेश",
       "hero.title":"आपकी महत्वाकांक्षा से <em>मेल खाती जगह</em>",
       "adm.title":"Sprinto डैशबोर्ड",
       "adm.sub":"सामग्री और आंकड़े देखने के लिए पासवर्ड डालें।",
