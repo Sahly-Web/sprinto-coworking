@@ -27,7 +27,7 @@
       <a class="brand" href="index.html" aria-label="Sprinto CoWorking Space">
         <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space">
       </a>
-      <nav class="nav-links" id="navLinks"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="halls.html">القاعات</a><a href="courses.html">الكورسات</a><a href="events.html">الأكتيفيتي</a><a href="prices.html">الأسعار</a><a href="account.html">حسابي</a></nav>
+      <nav class="nav-links" id="navLinks"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="halls.html">القاعات</a><a href="courses.html">الكورسات</a><a href="events.html">الأكتيفيتي</a><a href="prices.html">الأسعار</a><a href="account.html">حسابي</a></nav><div class="lang-wrap"><button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button><div class="lang-menu" id="langMenu" hidden><button data-lang="ar"><span>🇪🇬</span> العربية</button><button data-lang="en"><span>🇬🇧</span> English</button><button data-lang="zh"><span>🇨🇳</span> 中文</button><button data-lang="ja"><span>🇯🇵</span> 日本語</button><button data-lang="hi"><span>🇮🇳</span> हिन्दी</button></div></div>
       <div class="nav-tools">
 
         <a class="btn btn-primary" href="account.html">انضم لعيلة سبرينتو</a>
@@ -38,7 +38,7 @@
     </div>
   </header>
 <main>
-<section class="page-hero"><div class="wrap"><h1>الخدمات</h1><p>كل اللي بنقدّمه في المكان، بالتفصيل.</p></div></section>
+<section class="page-hero"><div class="wrap"><h1><span data-i18n="page.services.h1"></h1></span></h1><p><span data-i18n="sec.services.lead">كل اللي بنقدّمه في المكان، بالتفصيل.</span></p></div></section>
 <section class="band"><div class="wrap"><div class="grid g3" id="grid"></div></div></section>
 </main>
 
@@ -78,6 +78,8 @@
       </div>
     </div>
   </footer>
+<script src="i18n.js"></script>
+<script>(function(){var f={ar:"\uD83C\uDDEA\uD83C\uDDEA",en:"\uD83C\uDDEC\uD83C\uDDE7",zh:"\uD83C\uDDE8\uD83C\uDDF3",ja:"\uD83C\uDDEF\uD83C\uDDF5",hi:"\uD83C\uDDEE\uD83C\uDDF3"};function wire(){var b=document.getElementById("langBtn"),m=document.getElementById("langMenu"),fl=document.getElementById("langFlag");if(!b||!m)return;b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;});document.addEventListener("click",function(){m.hidden=true;});m.addEventListener("click",function(e){var t=e.target.closest("[data-lang]");if(!t)return;I18N.setLang(t.getAttribute("data-lang"));m.hidden=true;if(fl)fl.textContent=f[I18N.lang]||"";});document.addEventListener("i18n:changed",function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});I18N.init().then(function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});}wire();})();</script>
 <script>
 const SB = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
 async function sbGet(path){
@@ -86,14 +88,17 @@ async function sbGet(path){
   return r.json();
 }
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const LANG = () => (window.I18N && I18N.lang) || "ar";
+const nm = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
 
 sbGet("services?select=*&visible=eq.true&order=sort.asc").then(rows=>{
   const photos = {1:"work-area-45388150.jpg",2:"lounge-554fae19.jpg",3:"meeting-room-4a81f117.jpg",4:"lecture-room-f68fe21b.jpg",5:"shared-area-f440a2f7.jpg"};
   document.getElementById("grid").innerHTML = rows.map((x,i)=>`
     <article class="card area">
-      <div class="ph">${photos[x.sort]?`<img src="${photos[x.sort]}" alt="${esc(x.title_ar)}" loading="lazy">`:``}</div>
-      <div class="body"><h3>${esc(x.title_ar)}</h3><p>${esc(x.desc_ar)}</p></div>
+      <div class="ph">${photos[x.sort]?`<img src="${photos[x.sort]}" alt="${esc(nm(x))}" loading="lazy">`:``}</div>
+      <div class="body"><h3>${esc(nm(x))}</h3><p>${esc(x.desc_ar)}</p></div>
     </article>`).join("");
 }).catch(e=>{document.getElementById("grid").innerHTML='<div class="empty-state">الخدمات بتتحدّث من لوحة التحكم.</div>';});
 

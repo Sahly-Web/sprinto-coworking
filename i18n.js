@@ -2,6 +2,14 @@
 (function(){
   const DICT = {
     ar: {
+      "page.services.h1":"الخدمات",
+      "page.halls.h1":"القاعات",
+      "page.courses.h1":"الكورسات",
+      "page.events.h1":"الأكتيفيتي والإيفنتس",
+      "page.prices.h1":"الأسعار",
+      "page.course.h1":"تفاصيل الكورس",
+      "page.account.h1":"حسابي",
+      "nav.partners":"الشراكات","nav.contact":"تواصل",
       "lang.name":"العربية","lang.other":"English","lang.label":"اللغة",
       "nav.home":"الرئيسية","nav.services":"الخدمات","nav.halls":"القاعات","nav.courses":"الكورسات",
       "nav.events":"الأكتيفيتي","nav.prices":"الأسعار","nav.account":"حسابي","nav.join":"انضم لعيلة سبرينتو",
@@ -22,6 +30,14 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "page.services.h1":"Services",
+      "page.halls.h1":"Rooms",
+      "page.courses.h1":"Courses",
+      "page.events.h1":"Events",
+      "page.prices.h1":"Prices",
+      "page.course.h1":"Course details",
+      "page.account.h1":"My account",
+      "nav.partners":"Partners","nav.contact":"Contact",
       "lang.name":"English","lang.other":"العربية","lang.label":"Language",
       "nav.home":"Home","nav.services":"Services","nav.halls":"Rooms","nav.courses":"Courses",
       "nav.events":"Events","nav.prices":"Prices","nav.account":"My account","nav.join":"Join Sprinto",
@@ -42,6 +58,14 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "page.services.h1":"服务",
+      "page.halls.h1":"场地",
+      "page.courses.h1":"课程",
+      "page.events.h1":"活动",
+      "page.prices.h1":"价格",
+      "page.course.h1":"课程详情",
+      "page.account.h1":"我的账户",
+      "nav.partners":"合作伙伴","nav.contact":"联系我们",
       "lang.name":"中文","lang.other":"العربية","lang.label":"语言",
       "nav.home":"首页","nav.services":"服务","nav.halls":"场地","nav.courses":"课程",
       "nav.events":"活动","nav.prices":"价格","nav.account":"我的账户","nav.join":"加入 Sprinto",
@@ -62,6 +86,14 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "page.services.h1":"サービス",
+      "page.halls.h1":"スペース",
+      "page.courses.h1":"コース",
+      "page.events.h1":"イベント",
+      "page.prices.h1":"料金",
+      "page.course.h1":"コース詳細",
+      "page.account.h1":"マイページ",
+      "nav.partners":"パートナー","nav.contact":"お問い合わせ",
       "lang.name":"日本語","lang.other":"العربية","lang.label":"言語",
       "nav.home":"ホーム","nav.services":"サービス","nav.halls":"スペース","nav.courses":"コース",
       "nav.events":"イベント","nav.prices":"料金","nav.account":"マイページ","nav.join":"Sprinto に参加",
@@ -82,6 +114,14 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "page.services.h1":"सेवाएँ",
+      "page.halls.h1":"कमरे",
+      "page.courses.h1":"कोर्स",
+      "page.events.h1":"इवेंट",
+      "page.prices.h1":"कीमतें",
+      "page.course.h1":"कोर्स विवरण",
+      "page.account.h1":"मेरा खाता",
+      "nav.partners":"साझेदार","nav.contact":"संपर्क",
       "lang.name":"हिन्दी","lang.other":"العربية","lang.label":"भाषा",
       "nav.home":"होम","nav.services":"सेवाएँ","nav.halls":"कमरे","nav.courses":"कोर्स",
       "nav.events":"इवेंट","nav.prices":"कीमतें","nav.account":"मेरा खाता","nav.join":"Sprinto से जुड़ें",
