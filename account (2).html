@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SprintO | VIP Card Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Tajawal:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --sprinto-purple: #7b3291;
+            --sprinto-purple-dark: #4c1d95;
+            --sprinto-purple-light: #c084fc;
+            --gold-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --gold-card: linear-gradient(135deg, #a9852f 0%, #e8d9a6 25%, #9c7526 50%, #efe4bd 75%, #8f6417 100%);
+            --silver-card: linear-gradient(135deg, #8a95a5 0%, #cfd9df 35%, #e2e8f0 50%, #64748b 100%);
+            --purple-card: linear-gradient(135deg, #581c87 0%, #7b3291 50%, #3b0764 100%);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(123, 50, 145, 0.35) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(76, 29, 149, 0.35) 0%, transparent 40%);
+            background-attachment: fixed;
+            margin: 0;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: #030712;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .splash-logo {
+            animation: float-pulse 2.5s infinite ease-in-out;
+            width: 140px;
+            margin-bottom: 24px;
+        }
+
+        @keyframes float-pulse {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                filter: drop-shadow(0 0 20px rgba(123, 50, 145, 0.5));
+            }
+
+            50% {
+                transform: translateY(-10px) scale(1.05);
+                filter: drop-shadow(0 0 40px rgba(192, 132, 252, 0.8));
+            }
+        }
+
+        .wordmark {
+            font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+            font-style: italic;
+            font-weight: 900;
+            letter-spacing: -0.045em;
+            color: #ffffff;
+            text-shadow: 0 0 28px rgba(192, 132, 252, 0.55);
+            line-height: 1;
+        }
+
+        .start-achieve-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            background: linear-gradient(90deg, #e9d5ff, #c084fc, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+        }
+
+        .dream-text-ar {
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-top: 6px;
+        }
+
+        .splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        /* Main Card Form Glass Container */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 50px rgba(123, 50, 145, 0.2);
+            animation: card-entry 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes card-entry {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Input Controls */
+        .input-modern {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(15, 23, 42, 0.6);
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .input-modern:focus {
+            border-color: var(--sprinto-purple-light);
+            background: rgba(30, 41, 59, 0.9);
+            box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.25), 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        select.input-modern {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23c084fc'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 1rem center;
+            background-size: 1.15rem;
+        }
+
+        select.input-modern option {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .label-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 7px;
+            padding: 0 4px;
+        }
+
+        .label-ar {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #f1f5f9;
+        }
+
+        .label-en {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem;
+            color: #a855f7;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Futuristic Action Button */
+        .btn-modern {
+            background: linear-gradient(135deg, #7b3291 0%, #581c87 100%);
+            color: white;
+            border-radius: 18px;
+            font-weight: 800;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -5px rgba(123, 50, 145, 0.6);
+        }
+
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn-modern:hover::before {
+            left: 100%;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 20px 40px -5px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn-modern:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .section-box {
+            background: rgba(123, 50, 145, 0.12);
+            border: 1px solid rgba(192, 132, 252, 0.25);
+            border-radius: 20px;
+            padding: 1.5rem;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HIGH-END 3D VIP CARD ANIMATIONS & DESIGN ===== */
+        .card-wrapper-3d {
+            perspective: 1000px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .card-ambient-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+            filter: blur(30px);
+            z-index: 0;
+            animation: ambient-pulse 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes ambient-pulse {
+            0% {
+                opacity: 0.5;
+                transform: scale(0.95);
+            }
+
+            100% {
+                opacity: 0.9;
+                transform: scale(1.05);
+            }
+        }
+
+        #member-card {
+            position: relative;
+            z-index: 1;
+            border-radius: 1.75rem;
+            padding: 2.2rem 2.2rem;
+            color: white;
+            overflow: hidden;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Holographic Light Sweep Sweep FX */
+        .card-hologram-overlay {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                    transparent 45%,
+                    rgba(255, 255, 255, 0.18) 50%,
+                    transparent 55%);
+            transform: rotate(25deg);
+            animation: sweep 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes sweep {
+            0% {
+                transform: translateY(-100%) rotate(25deg);
+            }
+
+            20% {
+                transform: translateY(100%) rotate(25deg);
+            }
+
+            100% {
+                transform: translateY(100%) rotate(25deg);
+            }
+        }
+
+        /* Smart Plastic Chip & NFC Icon */
+        .chip-nfc-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-chip {
+            width: 42px;
+            height: 30px;
+            background: linear-gradient(135deg, #d8c9a6 0%, #b0985f 50%, #7d6738 100%);
+            border-radius: 7px;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-chip::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .nfc-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.75;
+        }
+
+        /* Card Theme Tiers */
+        .card-purple {
+            background: var(--purple-card);
+        }
+
+        .card-gold {
+            background: var(--gold-card);
+            color: #1a0f00;
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .card-gold .nfc-icon path {
+            fill: #1a0f00;
+        }
+
+        .card-silver {
+            background: var(--silver-card);
+            color: #0f172a;
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .card-silver .nfc-icon path {
+            fill: #0f172a;
+        }
+
+        #card-english-name {
+            word-wrap: break-word;
+            line-height: 1.25;
+            font-size: 1.45rem;
+            font-weight: 900;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.03em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-logo-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -0.05em;
+        }
+
+        #qrcode-container {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            display: inline-flex;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        #qrcode-container:hover {
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-logo wordmark" style="font-size:2.4rem;text-align:center">SprintO</div>
+        <div class="start-achieve-text">Start To Achieve</div>
+        <div class="dream-text-ar">اسبق حلمك</div>
+    </div>
+
+
+
+    <div id="main-container" class="w-full max-w-2xl glass-card rounded-[3rem] overflow-hidden my-6">
+
+        <!-- Header / Logo -->
+        <div class="pt-12 pb-4 text-center relative">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-28 bg-purple-600/30 blur-3xl rounded-full pointer-events-none">
+            </div>
+            <div class="wordmark" style="font-size:2.2rem;text-align:center">SprintO</div>
+        </div>
+
+        <div id="registration-form-container" class="px-6 sm:px-14 pb-14">
+            <form id="registration-form" onsubmit="return handleFormSubmit(event);" novalidate>
+
+                <input type="hidden" id="timestamp" name="timestamp">
+                <input type="hidden" id="customerCode" name="customerCode">
+                <input type="hidden" id="roleEnglish" name="role">
+
+                <input type="hidden" id="hiddenCourseName" name="courseName">
+                <input type="hidden" id="hiddenParentName" name="parentName">
+                <input type="hidden" id="hiddenParentPhone" name="parentPhone">
+                <input type="hidden" id="hiddenTraineeName" name="traineeName">
+                <input type="hidden" id="hiddenTraineePhone" name="traineePhone">
+
+                <!-- نوع العضوية -->
+                <div class="mt-4">
+                    <div class="label-wrap"><span class="label-ar">نوع العضوية</span><span
+                            class="label-en">Membership</span></div>
+                    <select id="roleDisplay" class="input-modern font-bold cursor-pointer" onchange="updateMainRole()">
+                        <option value="Student">طالب | Student</option>
+                        <option value="Course Student">فئات الكورسات | Course Student</option>
+                        <option value="Freelancer">مُستقل | Freelancer</option>
+                        <option value="Start up">شركة ناشئة | Start up</option>
+                        <option value="Company">شركة | Company</option>
+                        <option value="Trainer">مُدرب | Trainer</option>
+                        <option value="Governmental organization">مؤسسة حكومية | Gov</option>
+                        <option value="Non governmental organization">مؤسسة غير حكومية | NGO</option>
+                        <option value="Store">متجر | Store</option>
+                        <option value="Parent">ولي أمر | Parent</option>
+                        <option value="Other">آخر | Other</option>
+                    </select>
+                </div>
+
+                <!-- الحقول الرئيسية -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                    <div id="field-nameArabic">
+                        <div class="label-wrap"><span class="label-ar">الاسم بالكامل</span><span class="label-en">Ar
+                                Name</span></div>
+                        <input type="text" id="nameArabic" name="nameArabic" required class="input-modern"
+                            placeholder="أدخل الاسم الرباعي" oninput="handleArabicNameInput(this)">
+                        <p id="nameArabic-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ أرجو إدخال الاسم باللغة العربية فقط</p>
+                    </div>
+                    
+                    <div id="field-phonePrimary">
+                        <div class="label-wrap"><span class="label-ar">رقم التليفون</span><span
+                                class="label-en">Mobile</span></div>
+                        <input type="tel" id="phonePrimary" name="phonePrimary" required maxlength="11" inputmode="numeric" class="input-modern text-left"
+                            dir="ltr" placeholder="01xxxxxxxxx (11 رقم)" oninput="handlePhoneInput(this, 'phonePrimary-error')">
+                        <p id="phonePrimary-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ رقم التليفون يجب أن يكون 11 رقم بالضبط</p>
+                    </div>
+                    <div id="field-phoneSecondary">
+                        <div class="label-wrap"><span class="label-ar">رقم احتياطي</span><span class="label-en">Alt
+                                Phone</span></div>
+                        <input type="tel" id="phoneSecondary" name="phoneSecondary" maxlength="11" inputmode="numeric" class="input-modern text-left"
+                            dir="ltr" placeholder="01xxxxxxxxx (11 رقم)" oninput="handlePhoneInput(this, 'phoneSecondary-error', true)">
+                        <p id="phoneSecondary-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ رقم التليفون الاحتياطي يجب أن يكون 11 رقم بالضبط</p>
+                    </div>
+                    <div>
+                        <div class="label-wrap"><span class="label-ar">الجنس</span><span class="label-en">Gender</span>
+                        </div>
+                        <select id="gender" name="gender" required class="input-modern font-bold cursor-pointer">
+                            <option value="" disabled selected>اختر الجنس...</option>
+                            <option value="Male">ذكر | Male</option>
+                            <option value="Female">أنثى | Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="label-wrap"><span class="label-ar">العنوان (اختياري)</span><span
+                                class="label-en">Address</span></div>
+                        <input type="text" id="address" name="address" class="input-modern"
+                            placeholder="القاهرة، مدينة نصر...">
+                    </div>
+                </div>
+
+                <!-- قسم فئات الكورسات -->
+                <div id="course-branch-box" class="hidden mt-6 section-box">
+                    <h3 class="text-md font-extrabold text-purple-300 mb-4 text-center tracking-wide">تفاصيل كورس
+                        التدريب</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <div class="label-wrap"><span class="label-ar">اسم الكورس</span><span
+                                    class="label-en">Course Name</span></div>
+                            <input type="text" id="courseName" placeholder="اكتب اسم الكورس..." class="input-modern">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">اسم ولي الأمر</span><span
+                                    class="label-en">Parent Name</span></div>
+                            <input type="text" id="parentName" placeholder="اسم ولي الأمر الكامل" class="input-modern">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">رقم تليفون ولي الأمر</span><span
+                                    class="label-en">Parent Phone</span></div>
+                            <input type="tel" id="parentPhone" placeholder="01xxxxxxxxx" class="input-modern text-left"
+                                dir="ltr">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">اسم المتدرب</span><span
+                                    class="label-en">Trainee Name</span></div>
+                            <input type="text" id="traineeName" placeholder="اسم المتدرب الثلاثي" class="input-modern">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">رقم تليفون المتدرب</span><span
+                                    class="label-en">Trainee Phone</span></div>
+                            <input type="tel" id="traineePhone" placeholder="01xxxxxxxxx" class="input-modern text-left"
+                                dir="ltr">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم الطلاب -->
+                <div id="student-branch-box" class="hidden mt-6 section-box">
+                    <div class="label-wrap"><span class="label-ar">المرحلة الدراسية</span><span class="label-en">Study
+                            Level</span></div>
+                    <select id="studyLevel" class="input-modern font-bold cursor-pointer"
+                        onchange="updateStudentLevel()">
+                        <option value="">اختر المرحلة الدراسية...</option>
+                        <option value="HighSchool">ثانوي</option>
+                        <option value="University">جامعة</option>
+                        <option value="OtherS">أخرى</option>
+                    </select>
+                    <div id="highschool-box" class="hidden mt-4">
+                        <select id="hsType" class="input-modern">
+                            <option value="علمي">علمي</option>
+                            <option value="أدبي">أدبي</option>
+                        </select>
+                    </div>
+                    <div id="university-box" class="hidden mt-4">
+                        <input type="text" id="facultyInput" placeholder="اكتب اسم كليتك وتخصصك" class="input-modern">
+                    </div>
+                    <div id="other-stud-box" class="hidden mt-4">
+                        <input type="text" id="otherStudInput" placeholder="اكتب مرحلتك الدراسية التفصيلية"
+                            class="input-modern">
+                    </div>
+                </div>
+
+                <!-- حقول ديناميكية -->
+                <div id="dynamic-field-box" class="hidden mt-6">
+                    <div class="label-wrap"><span id="dyn-ar" class="label-ar">اسم الكيان</span><span id="dyn-en"
+                            class="label-en">Entity Name</span></div>
+                    <input type="text" id="dynamicInfo" name="dynamicInfo" class="input-modern">
+                </div>
+
+                <!-- البريد الإلكتروني -->
+                <div id="email-box" class="mt-6 hidden">
+                    <div class="label-wrap"><span class="label-ar">البريد الإلكتروني</span><span class="label-en">Email
+                            Address</span></div>
+                    <input type="email" id="email" name="email" class="input-modern text-left" dir="ltr"
+                        placeholder="name@domain.com">
+                </div>
+
+                <!-- رسالة الخطأ -->
+                <div id="form-error-box" class="hidden mt-6 p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-bold text-center"></div>
+
+                <!-- زر الإرسال -->
+                <button type="submit" id="submit-btn"
+                    class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase">
+                    Complete Registration
+                </button>
+            </form>
+        </div>
+
+        <!-- شاشة النجاح -->
+        <div id="success-container" class="hidden p-8 sm:p-14 text-center bg-slate-950/90 text-white">
+            <div
+                class="w-20 h-20 bg-purple-500/20 border border-purple-500/40 text-purple-300 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-extrabold shadow-[0_0_40px_rgba(168,85,247,0.5)] animate-bounce">
+                ✓
+            </div>
+            <h2 class="text-3xl font-black mb-1 text-white">تم التسجيل بنجاح!</h2>
+            <p class="text-slate-400 text-sm mb-6">تم إصدار بطاقة العضوية الرقمية الخاصة بك</p>
+
+            <!-- Card 3D Wrapper -->
+            <div class="card-wrapper-3d">
+                <div class="card-ambient-glow"></div>
+
+                <div id="member-card" class="card-purple text-right">
+                    <!-- Hologram Light Layer -->
+                    <div class="card-hologram-overlay"></div>
+
+                    <div class="flex justify-between items-start mb-3 relative z-10">
+                        <span class="card-logo-text drop-shadow-md">SprintO</span>
+                        <span id="card-tier-text"
+                            class="bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/30 shadow-sm">
+                            Official Member
+                        </span>
+                    </div>
+
+                    <!-- Chip & Wireless Icon -->
+                    <div class="chip-nfc-container relative z-10">
+                        <div class="card-chip"></div>
+                        <svg class="nfc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" />
+                            <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" />
+                            <path d="M12 12H12.01" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <div class="mb-5 relative z-10">
+                        <p id="card-membership-type"
+                            class="text-[11px] opacity-80 mb-0.5 uppercase font-extrabold tracking-wider"></p>
+                        <p id="card-english-name"></p>
+                    </div>
+
+                    <div class="flex justify-between items-end relative z-10">
+                        <div id="qrcode-container"></div>
+                        <div class="text-left">
+                            <p class="text-[10px] opacity-75 mb-0.5 uppercase font-bold tracking-widest">Member ID</p>
+                            <p id="display-code" class="text-3xl font-black tracking-wider font-mono drop-shadow-md">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="download-card-btn"
+                class="w-full max-w-sm mx-auto mt-8 btn-modern py-4 text-base font-bold shadow-2xl">
+                تحميل البطاقة كصورة
+            </button>
+
+            <div class="mt-6">
+                <button onclick="window.location.reload()"
+                    class="text-xs font-bold text-slate-500 hover:text-purple-400 transition-colors uppercase tracking-widest">
+                    + تسجيل جديد
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <script>
+        // Splash Screen Auto Hide
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash-screen').classList.add('splash-hidden');
+            }, 2500);
+        });
+
+        let isSubmitting = false;
+        let isSubmitted = false;
+        const currentSubmissionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : ('sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10));
+
+        function normalizeDigits(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+                .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+        }
+
+
+        // ---------- Arabic -> Latin transliteration (deterministic) ----------
+        const AR_NAME_PAIRS = [
+            ['محمد','Mohamed'],['احمد','Ahmed'],['محمود','Mahmoud'],['مصطفي','Mostafa'],['يوسف','Yousef'],
+            ['علي','Ali'],['حسن','Hassan'],['حسين','Hussein'],['ابراهيم','Ibrahim'],['اسماعيل','Ismail'],
+            ['عبد','Abd'],['الله','Allah'],['الرحمن','Rahman'],['الرحيم','Rahim'],['العزيز','Aziz'],
+            ['عبدالله','Abdullah'],['عبدالرحمن','Abdulrahman'],['عبدالعزيز','Abdulaziz'],['الدين','Eldin'],
+            ['خالد','Khaled'],['طارق','Tarek'],['عمرو','Amr'],['عمر','Omar'],['اسامه','Osama'],['اسامه','Osama'],
+            ['كريم','Karim'],['شريف','Sherif'],['هشام','Hesham'],['وليد','Walid'],['سيد','Sayed'],['سعيد','Saeed'],
+            ['صلاح','Salah'],['سمير','Samir'],['سامي','Samy'],['نادر','Nader'],['رامي','Ramy'],['مينا','Mina'],
+            ['مريم','Mariam'],['ماريان','Marian'],['ساره','Sara'],['نورهان','Nourhan'],['نور','Nour'],['هبه','Heba'],
+            ['هدي','Hoda'],['سلمي','Salma'],['مني','Mona'],['ايمان','Eman'],['اميره','Amira'],['دعاء','Duaa'],
+            ['اسماء','Asmaa'],['فاطمه','Fatma'],['زينب','Zeinab'],['ايه','Aya'],['مي','Mai'],['مياده','Mayada'],
+            ['جمال','Gamal'],['فتحي','Fathy'],['رجب','Ragab'],['صابر','Saber'],['سماح','Samah'],['امل','Amal'],
+            ['سعد','Saad'],['شعبان','Shaban'],['رمضان','Ramadan'],['سليمان','Soliman'],['ياسر','Yasser'],
+            ['ياسين','Yassin'],['يحيي','Yehia'],['زكريا','Zakaria'],['مجدي','Magdy'],['نبيل','Nabil'],
+            ['عادل','Adel'],['عاطف','Atef'],['عصام','Essam'],['عزيز','Aziz'],['فاتن','Faten'],['قاسم','Kassem'],
+            ['كمال','Kamal'],['لطفي','Lotfy'],['مدحت','Medhat'],['مرفت','Mervat'],['مروان','Marwan'],
+            ['معتز','Moataz'],['منال','Manal'],['منصور','Mansour'],['مؤمن','Momen'],['ناديه','Nadia'],
+            ['ناهد','Nahed'],['نرمين','Nermin'],['نيفين','Nevin'],['هاني','Hany'],['هاله','Hala'],['وسام','Wesam'],
+            ['وفاء','Wafaa'],['يسري','Yousry'],['يمني','Yomna'],['اشرف','Ashraf'],['بهاء','Bahaa'],['تامر','Tamer'],
+            ['ثابت','Thabet'],['جابر','Gaber'],['حامد','Hamed'],['حمدي','Hamdy'],['رشاد','Rashad'],['رضا','Reda'],
+            ['رفعت','Refaat'],['رمزي','Ramzy'],['زكي','Zaki'],['سامح','Sameh'],['سيف','Seif'],['شادي','Shady'],
+            ['صفاء','Safaa'],['ضياء','Diaa'],['علاء','Alaa'],['عوض','Awad'],['غاده','Ghada'],['فؤاد','Fouad'],
+            ['ماهر','Maher'],['مختار','Mokhtar'],['ناجي','Nagy'],['نصر','Nasr'],['هيثم','Haitham'],
+            ['ولاء','Walaa'],['ياسمين','Yasmin'],['ادهم','Adham'],['اروي','Arwa'],['اسراء','Esraa'],['انس','Anas'],
+            ['ايمن','Ayman'],['بسام','Bassam'],['بلال','Bilal'],['توفيق','Tawfik'],['حاتم','Hatem'],['حازم','Hazem'],
+            ['حسام','Hossam'],['حنان','Hanan'],['خديجه','Khadija'],['داليا','Dalia'],['رانيا','Rania'],['رشا','Rasha'],
+            ['ريهام','Reham'],['سعاد','Soad'],['شيماء','Shaimaa'],['عبير','Abeer'],['عفاف','Afaf'],['فرح','Farah'],
+            ['لبني','Lobna'],['لمياء','Lamia'],['ليلي','Laila'],['ماجده','Magda'],['يارا','Yara'],
+            ['رشدي','Roshdy'],['فتحي','Fathy'],['رمضان','Ramadan'],['القصاص','Elkassas'],['مصري','Masry'],['غريب','Ghareeb'],['سيد','Sayed'],['حسن','Hassan']
+        ];
+        const AR_NAME_MAP = {};
+        AR_NAME_PAIRS.forEach(function (p) { AR_NAME_MAP[normAr(p[0])] = p[1]; });
+
+        function normAr(str) {
+            return String(str || '')
+                .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ى/g, 'ي')
+                .replace(/ة/g, 'ه')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        const AR_LETTERS = {
+            'ا':'a','ب':'b','ت':'t','ث':'th','ج':'g','ح':'h','خ':'kh','د':'d','ذ':'th','ر':'r','ز':'z',
+            'س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k',
+            'ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ء':'','ئ':'y','ؤ':'w'
+        };
+        function latinFallback(word) {
+            let out = '';
+            for (const ch of word) { if (AR_LETTERS[ch] !== undefined) out += AR_LETTERS[ch]; }
+            if (!out) return '';
+            const units = out.match(/kh|sh|th|gh|[a-z]/g) || [];
+            let res = '', run = 0;
+            units.forEach(function (u) {
+                res += u;
+                if (/^(kh|sh|th|gh|[bcdfghjklmnpqrstvwxyz])$/.test(u)) {
+                    run++;
+                    if (run === 2) { res += 'a'; run = 0; }
+                } else { run = 0; }
+            });
+            if (!/[aeiou]/.test(res)) res += 'a';
+            return res.charAt(0).toUpperCase() + res.slice(1);
+        }
+        function arabicToLatin(name) {
+            const words = normAr(name).split(' ').filter(Boolean);
+            const parts = words.map(function (w) {
+                if (AR_NAME_MAP[w]) return AR_NAME_MAP[w];
+                const stripped = w.replace(/^ال/, '');
+                if (AR_NAME_MAP[stripped]) return 'El ' + AR_NAME_MAP[stripped];
+                return latinFallback(w);
+            });
+            return parts.join(' ').replace(/\s+/g, ' ').trim();
+        }
+
+        // ---------- name plausibility ----------
+        function isPlausibleArabicName(name) {
+            const n = normAr(name);
+            if (!/^[\u0621-\u064A\s]+$/.test(n)) return false;
+            const words = n.split(' ').filter(Boolean);
+            if (!words.length || words.some(function (w) { return w.length < 2; })) return false;
+            const letters = n.replace(/\s/g, '');
+            const knownSingle = (words.length === 1 && !!AR_NAME_MAP[words[0]]);
+            if (letters.length < (knownSingle ? 3 : 4)) return false;
+            if (words.length === 1 && !knownSingle && letters.length < 5) return false;
+            if (new Set(letters.split('')).size < 3) return false;
+            if (/(.)\1\1/.test(letters)) return false;
+            if (/^(.{1,2})\1{2,}$/.test(letters)) return false;
+            if (words.length >= 2 && words.every(function (w) { return w === words[0]; })) return false;
+            const runs = ['ابتثجحخدذرزسشصضطظعغفقكلمنهوي', 'هوزحطيكلمنسعفصقرشتثخذضظغ'];
+            for (const r of runs) {
+                for (let i = 0; i + 3 <= r.length; i++) {
+                    if (letters.indexOf(r.slice(i, i + 3)) !== -1) return false;
+                }
+            }
+            const bad = ['تجربه', 'اختبار', 'تجريبي', 'اسم', 'اسمك', 'كلمه', 'مستخدم', 'يوزر', 'تست', 'ممم', 'ههه'];
+            if (words.some(function (w) { return bad.indexOf(w) !== -1; })) return false;
+            return true;
+        }
+
+        // ---------- egyptian mobile check ----------
+        function isJunkPhone(d) {
+            if (!/^01[0125][0-9]{8}$/.test(d)) return true;
+            if (/^(\d)\1{10}$/.test(d)) return true;
+            if (/^(\d{2,5})\1+$/.test(d)) return true;
+            const asc = '012345678901234567890';
+            if (asc.indexOf(d) !== -1 || asc.split('').reverse().join('').indexOf(d) !== -1) return true;
+            const diffs = [];
+            for (let i = 1; i < d.length; i++) diffs.push(Number(d[i]) - Number(d[i - 1]));
+            if (diffs.every(function (x) { return x === 1; }) || diffs.every(function (x) { return x === -1; })) return true;
+            if (d.slice(3).split('').every(function (c) { return c === d[3]; })) return true;
+            if (/^(.{1,4})\1+$/.test(d.slice(3))) return true;
+            if (new Set(d.slice(3).split('')).size < 3) return true;
+            return false;
+        }
+
+        function handleArabicNameInput(input) {
+            const raw = input.value;
+            const hasInvalidChars = /[^\u0621-\u064A\u0671-\u06D3\s]/.test(raw);
+            const errEl = document.getElementById('nameArabic-error');
+            if (hasInvalidChars) {
+                input.value = raw.replace(/[^\u0621-\u064A\u0671-\u06D3\s]/g, '');
+                errEl.innerText = '⚠️ أرجو إدخال الاسم باللغة العربية فقط';
+                errEl.classList.remove('hidden');
+                input.style.borderColor = '#ef4444';
+            } else {
+                errEl.classList.add('hidden');
+                input.style.borderColor = '';
+            }
+        }
+
+        function handlePhoneInput(input, errorId, isOptional = false) {
+            const normalized = normalizeDigits(input.value).replace(/\D/g, '').slice(0, 11);
+            input.value = normalized;
+            const errEl = document.getElementById(errorId);
+            if (!errEl) return;
+            if (normalized.length === 0 && isOptional) {
+                errEl.classList.add('hidden');
+                input.style.borderColor = '';
+            } else if (normalized.length > 0 && normalized.length !== 11) {
+                errEl.classList.remove('hidden');
+                input.style.borderColor = '#ef4444';
+            } else {
+                errEl.classList.add('hidden');
+                input.style.borderColor = '';
+            }
+        }
+
+
+
+        function showFormError(msg) {
+            const box = document.getElementById('form-error-box');
+            box.innerText = '⚠️ ' + msg;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function clearFormError() {
+            const box = document.getElementById('form-error-box');
+            box.classList.add('hidden');
+            box.innerText = '';
+        }
+
+        // Interactive 3D Card Tilt Effect
+        const card = document.getElementById('member-card');
+        document.addEventListener('mousemove', (e) => {
+            if (!card || card.offsetParent === null) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+
+            if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                card.style.transform = `rotateY(${x / 12}deg) rotateX(${-y / 12}deg) scale(1.03)`;
+            } else {
+                card.style.transform = `rotateY(0deg) rotateX(0deg) scale(1)`;
+            }
+        });
+
+        function updateMainRole() {
+            const role = document.getElementById('roleDisplay').value;
+            const sBox = document.getElementById('student-branch-box');
+            const cBox = document.getElementById('course-branch-box');
+            const dBox = document.getElementById('dynamic-field-box');
+            const eBox = document.getElementById('email-box');
+            const arL = document.getElementById('dyn-ar');
+            const enL = document.getElementById('dyn-en');
+
+            const fieldArName = document.getElementById('field-nameArabic');
+            const fieldPhonePrimary = document.getElementById('field-phonePrimary');
+            const fieldPhoneSecondary = document.getElementById('field-phoneSecondary');
+
+            sBox.classList.add('hidden');
+            cBox.classList.add('hidden');
+            dBox.classList.add('hidden');
+            eBox.classList.add('hidden');
+
+            if (role === 'Course Student') {
+                fieldArName.classList.add('hidden');
+                fieldPhonePrimary.classList.add('hidden');
+                fieldPhoneSecondary.classList.add('hidden');
+
+                document.getElementById('nameArabic').required = false;
+                document.getElementById('phonePrimary').required = false;
+
+                document.getElementById('courseName').required = true;
+                document.getElementById('parentName').required = true;
+                document.getElementById('parentPhone').required = true;
+                document.getElementById('traineeName').required = true;
+                document.getElementById('traineePhone').required = true;
+
+                cBox.classList.remove('hidden');
+            } else {
+                fieldArName.classList.remove('hidden');
+                fieldPhonePrimary.classList.remove('hidden');
+                fieldPhoneSecondary.classList.remove('hidden');
+
+                document.getElementById('nameArabic').required = true;
+                document.getElementById('phonePrimary').required = true;
+
+                document.getElementById('courseName').required = false;
+                document.getElementById('parentName').required = false;
+                document.getElementById('parentPhone').required = false;
+                document.getElementById('traineeName').required = false;
+                document.getElementById('traineePhone').required = false;
+
+                if (role === 'Student') {
+                    sBox.classList.remove('hidden');
+                } else if (role === 'Other') {
+                    dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
+                    arL.innerText = 'وضح من فضلك'; enL.innerText = 'Please Specify';
+                } else if (role !== 'Parent') {
+                    dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
+                    arL.innerText = (role === 'Freelancer') ? 'مجال العمل' : (role === 'Trainer' ? 'مجال التدريب' : 'اسم الكيان');
+                    enL.innerText = (role === 'Freelancer') ? 'Profession' : (role === 'Trainer' ? 'Training Area' : 'Entity Name');
+                }
+                if (role !== 'Student') eBox.classList.remove('hidden');
+            }
+        }
+
+        function updateStudentLevel() {
+            const level = document.getElementById('studyLevel').value;
+            document.getElementById('highschool-box').classList.add('hidden');
+            document.getElementById('university-box').classList.add('hidden');
+            document.getElementById('other-stud-box').classList.add('hidden');
+            if (level === 'HighSchool') document.getElementById('highschool-box').classList.remove('hidden');
+            if (level === 'University') document.getElementById('university-box').classList.remove('hidden');
+            if (level === 'OtherS') document.getElementById('other-stud-box').classList.remove('hidden');
+        }
+
+        async function handleFormSubmit(e) {
+            if (e && e.preventDefault) e.preventDefault();
+
+            // منع الإرسال المتكرر نهائياً
+            if (isSubmitting || isSubmitted) {
+                return false;
+            }
+
+            clearFormError();
+
+            const role = document.getElementById('roleDisplay').value;
+                        // الاسم بالإنجليزي بيتولد من العربي — مفيش إدخال من العميل
+
+            let nameArabic = document.getElementById('nameArabic').value.trim();
+            let phone = document.getElementById('phonePrimary').value.trim();
+            let phoneSecondary = document.getElementById('phoneSecondary').value.trim();
+            let dynamicInfo = document.getElementById('dynamicInfo').value.trim();
+            const gender = document.getElementById('gender').value;
+            const address = document.getElementById('address').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            let courseName = '', parentName = '', parentPhone = '', traineeName = '', traineePhone = '';
+
+            if (role === 'Course Student') {
+                courseName = document.getElementById('courseName').value.trim();
+                parentName = document.getElementById('parentName').value.trim();
+                parentPhone = document.getElementById('parentPhone').value.trim();
+                traineeName = document.getElementById('traineeName').value.trim();
+                traineePhone = document.getElementById('traineePhone').value.trim();
+
+                if (!courseName || !parentName || !parentPhone || !traineeName || !traineePhone) {
+                    showFormError('يرجى استكمال جميع بيانات الكورس والمتدرب وولي الأمر.');
+                    return false;
+                }
+                if (!/^[\u0621-\u064A\u0671-\u06D3\s]+$/.test(traineeName) || traineeName.replace(/\s/g, '').length < 2) {
+                    showFormError('أرجو إدخال اسم المتدرب باللغة العربية فقط.');
+                    document.getElementById('traineeName').focus();
+                    return false;
+                }
+
+                nameArabic = traineeName;
+                phone = parentPhone;
+                dynamicInfo = `الكورس: ${courseName} | ولي الأمر: ${parentName} (${parentPhone}) | المتدرب: ${traineeName} (${traineePhone})`;
+            } else {
+                const arErrorEl = document.getElementById('nameArabic-error');
+                if (!/^[\u0621-\u064A\u0671-\u06D3\s]+$/.test(nameArabic) || nameArabic.replace(/\s/g, '').length < 2) {
+                    arErrorEl.innerText = '⚠️ أرجو إدخال الاسم باللغة العربية فقط (حرفين على الأقل)';
+                    arErrorEl.classList.remove('hidden');
+                    document.getElementById('nameArabic').style.borderColor = '#ef4444';
+                    document.getElementById('nameArabic').focus();
+                    showFormError('أرجو إدخال الاسم بالكامل باللغة العربية فقط');
+                    return false;
+                }
+                arErrorEl.classList.add('hidden');
+                document.getElementById('nameArabic').style.borderColor = '';
+                if (role === 'Student') {
+                    const level = document.getElementById('studyLevel').value;
+                    if (level === 'HighSchool') dynamicInfo = "ثانوي - " + document.getElementById('hsType').value;
+                    else if (level === 'University') dynamicInfo = "جامعة - كلية " + document.getElementById('facultyInput').value;
+                    else if (level === 'OtherS') dynamicInfo = "طالب أخرى - " + document.getElementById('otherStudInput').value;
+                }
+            }
+
+            if (!isPlausibleArabicName(nameArabic)) {
+                showFormError('الاسم غير مقبول — اكتب الاسم الحقيقي كامل (الاسم الأول والعائلة على الأقل).');
+                return false;
+            }
+            if (!gender) {
+                showFormError('يرجى اختيار الجنس.');
+                document.getElementById('gender').focus();
+                return false;
+            }
+
+            // إجبار رقم التليفون على أن يكون 11 رقم بالضبط
+            const cleanPhoneDigits = normalizeDigits(phone).replace(/\D/g, '');
+            if (cleanPhoneDigits.length !== 11 || isJunkPhone(cleanPhoneDigits)) {
+                showFormError('يرجى إدخال رقم موبايل مصري صحيح (010 / 011 / 012 / 015 + 8 أرقام)، ومش رقم وهمي.');
+                const targetPhoneEl = (role === 'Course Student')
+                    ? document.getElementById('parentPhone')
+                    : document.getElementById('phonePrimary');
+                targetPhoneEl.style.borderColor = '#ef4444';
+                targetPhoneEl.focus();
+                return false;
+            }
+
+            if (phoneSecondary) {
+                const cleanSecDigits = normalizeDigits(phoneSecondary).replace(/\D/g, '');
+                if (cleanSecDigits.length !== 11 || isJunkPhone(cleanSecDigits)) {
+                    showFormError('رقم التليفون الاحتياطي مش صحيح.');
+                    document.getElementById('phoneSecondary').style.borderColor = '#ef4444';
+                    document.getElementById('phoneSecondary').focus();
+                    return false;
+                }
+            }
+
+            // الاسم بالإنجليزي: تحويل صوتي ثابت من العربي
+            const nameEn = arabicToLatin(nameArabic);
+            // توليد الكود بنفس الصيغة المعتمدة مع ضمان 4 أرقام بعد الداش
+            const cleanWords = nameEn.replace(/[^A-Za-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+            const firstChar = (cleanWords[0]?.[0] || 'X').toUpperCase();
+            const secondChar = (cleanWords.length > 1 ? cleanWords[1][0] : (cleanWords[0]?.[1] || 'Y')).toUpperCase();
+            const lastFour = cleanPhoneDigits.slice(-4);
+            const code = `${firstChar}${secondChar}-${lastFour}`;
+
+            const timestamp = new Date().toISOString();
+
+            // قفل الزر فوراً لمنع الضغط المتكرر
+            isSubmitting = true;
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-60', 'cursor-not-allowed', 'pointer-events-none');
+            submitBtn.innerText = 'جاري الحفظ... Saving...';
+
+            const payload = {
+                submissionId: currentSubmissionId,
+                timestamp,
+                customerCode: code,
+                role,
+                nameArabic,
+                nameEnglish: nameEn.toUpperCase(),
+                phonePrimary: normalizeDigits(phone).trim(),
+                phoneSecondary: normalizeDigits(phoneSecondary).trim(),
+                gender,
+                address,
+                email,
+                dynamicInfo,
+                courseName,
+                parentName,
+                parentPhone: normalizeDigits(parentPhone).trim(),
+                traineeName,
+                traineePhone: normalizeDigits(traineePhone).trim()
+            };
+
+            window.tempData = {
+                name: nameEn.toUpperCase(),
+                code: code,
+                roleLabel: document.getElementById('roleDisplay').options[document.getElementById('roleDisplay').selectedIndex].text.split(' | ')[1],
+                roleValue: role
+            };
+
+            try {
+                // Supabase بدل Google Apps Script — نفس الحقول ونفس الكود
+                const SUPA_URL = 'https://kkaqclszrwiawcevqhxo.supabase.co';
+                const SUPA_KEY = 'sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL';
+                const tier = ['Company', 'Start up', 'Trainer', 'Store'].includes(role) ? 'gold'
+                           : ['Governmental organization', 'Non governmental organization'].includes(role) ? 'silver'
+                           : 'purple';
+                const response = await fetch(SUPA_URL + '/rest/v1/vip_cards', {
+                    method: 'POST',
+                    headers: {
+                        'apikey': SUPA_KEY,
+                        'Authorization': 'Bearer ' + SUPA_KEY,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify({
+                        submission_id: payload.submissionId,
+                        name_ar: payload.nameArabic,
+                        name_en: payload.nameEnglish,
+                        phone: payload.phonePrimary,
+                        phone2: payload.phoneSecondary || null,
+                        role: payload.role,
+                        gender: payload.gender,
+                        address: payload.address || null,
+                        email: payload.email || null,
+                        dynamic_info: payload.dynamicInfo || null,
+                        course_name: payload.courseName || null,
+                        parent_name: payload.parentName || null,
+                        parent_phone: payload.parentPhone || null,
+                        trainee_name: payload.traineeName || null,
+                        trainee_phone: payload.traineePhone || null,
+                        tier: tier,
+                        code: payload.customerCode
+                    })
+                });
+                if (!response.ok) {
+                    if (response.status === 409) {
+                        throw new Error('الرقم ده متسجل بالفعل. لو محتاج كودك تاني كلّم الاستقبال في المكان.');
+                    }
+                    let msg = 'تعذر حفظ البيانات، يرجى المحاولة مرة أخرى.';
+                    try {
+                        const j = await response.json();
+                        if (j && j.message) msg = j.message;
+                    } catch (e) {}
+                    throw new Error(msg);
+                }
+                window.tempData.tier = tier;
+                isSubmitted = true;
+                showSuccess();
+            } catch (err) {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'pointer-events-none');
+                submitBtn.innerText = 'Complete Registration';
+                showFormError(err.message || 'حدث خطأ أثناء الاتصال بالخادم، يرجى المحاولة مرة أخرى.');
+            }
+
+            return false;
+        }
+
+        function showSuccess() {
+            document.getElementById('registration-form-container').classList.add('hidden');
+            document.getElementById('success-container').classList.remove('hidden');
+            const data = window.tempData;
+            const cardElement = document.getElementById('member-card');
+
+            document.getElementById('display-code').innerText = data.code;
+            document.getElementById('card-english-name').innerText = data.name;
+            document.getElementById('card-membership-type').innerText = data.roleLabel;
+
+            cardElement.className = "";
+            if (['Company', 'Start up', 'Trainer', 'Store'].includes(data.roleValue)) {
+                cardElement.classList.add('card-gold');
+                document.getElementById('card-tier-text').innerText = "GOLD MEMBER";
+            }
+            else if (['Governmental organization', 'Non governmental organization'].includes(data.roleValue)) {
+                cardElement.classList.add('card-silver');
+                document.getElementById('card-tier-text').innerText = "SILVER MEMBER";
+            }
+            else {
+                cardElement.classList.add('card-purple');
+                document.getElementById('card-tier-text').innerText = "OFFICIAL MEMBER";
+            }
+
+            document.getElementById("qrcode-container").innerHTML = "";
+            new QRCode(document.getElementById("qrcode-container"), { text: data.code, width: 75, height: 75, colorDark: "#0b0612", colorLight: "#ffffff" });
+
+            document.getElementById('download-card-btn').onclick = function () {
+                html2canvas(cardElement, { scale: 3, backgroundColor: null }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `SprintO_${data.code}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', updateMainRole);
+    </script>
+</body>
+
+</html>
