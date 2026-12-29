@@ -91,14 +91,16 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 
 const LANG = () => (window.I18N && I18N.lang) || "ar";
 const nm = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x.title_en || x.name_en || x.title_ar || x.name_ar || "");
+const DCOL = x => LANG() === "ar" ? (x.desc_ar || "") : (x["desc_" + LANG()] || x.desc_en || x.desc_ar || "");
+const TCOL = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x["title_" + LANG()] || x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
 
 sbGet("services?select=*&visible=eq.true&order=sort.asc").then(rows=>{
   const photos = {1:"work-area-45388150.jpg",2:"lounge-554fae19.jpg",3:"meeting-room-4a81f117.jpg",4:"lecture-room-f68fe21b.jpg",5:"shared-area-f440a2f7.jpg"};
   document.getElementById("grid").innerHTML = rows.map((x,i)=>`
     <article class="card area">
-      <div class="ph">${photos[x.sort]?`<img src="${photos[x.sort]}" alt="${esc(nm(x))}" loading="lazy">`:``}</div>
-      <div class="body"><h3>${esc(nm(x))}</h3><p>${esc(x.desc_ar)}</p></div>
+      <div class="ph">${photos[x.sort]?`<img src="${photos[x.sort]}" alt="${esc(TCOL(x))}" loading="lazy">`:``}</div>
+      <div class="body"><h3>${esc(TCOL(x))}</h3><p>${esc(DCOL(x))}</p></div>
     </article>`).join("");
 }).catch(e=>{document.getElementById("grid").innerHTML='<div class="empty-state">الخدمات بتتحدّث من لوحة التحكم.</div>';});
 
