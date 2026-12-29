@@ -2,6 +2,9 @@
 (function(){
   const DICT = {
     ar: {
+      "hero.rating.line":"4.8 من 95 تقييم على جوجل",
+      "why.h":"ليه سبرينتو؟",
+      "foot.contact":"تواصل",
       "nav.card":"بطاقة العضوية",
       "foot.links":"روابط",
       "foot.whatsapp":"واتساب",
@@ -44,6 +47,9 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "hero.rating.line":"4.8 from 95 Google reviews",
+      "why.h":"Why Sprinto?",
+      "foot.contact":"Contact",
       "nav.card":"Membership card",
       "foot.links":"Links",
       "foot.whatsapp":"WhatsApp",
@@ -86,6 +92,9 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "hero.rating.line":"谷歌评分 4.8，共 95 条评价",
+      "why.h":"为什么选择 Sprinto？",
+      "foot.contact":"联系我们",
       "nav.card":"会员卡",
       "foot.links":"链接",
       "foot.whatsapp":"WhatsApp",
@@ -128,6 +137,9 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "hero.rating.line":"Google の評価 4.8（95 件）",
+      "why.h":"Sprinto が選ばれる理由",
+      "foot.contact":"お問い合わせ",
       "nav.card":"メンバーカード",
       "foot.links":"リンク",
       "foot.whatsapp":"WhatsApp",
@@ -170,6 +182,9 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "hero.rating.line":"Google पर 4.8, 95 समीक्षाओं से",
+      "why.h":"Sprinto ही क्यों?",
+      "foot.contact":"संपर्क",
       "nav.card":"सदस्यता कार्ड",
       "foot.links":"लिंक",
       "foot.whatsapp":"WhatsApp",
