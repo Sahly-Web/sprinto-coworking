@@ -883,9 +883,9 @@ async function sbPublicData(){
   ]);
   const vis = (v) => (v === false ? 0 : 1);
   return {
-    services: services.map(s => ({ id:s.id, brand:s.brand, title_ar:s.title_ar, title_en:s.title_en, desc_ar:s.desc_ar, icon:s.icon, image_url:s.image_url, sort:s.sort, visible:vis(s.visible) })),
-    halls: halls.map(h => ({ id:h.id, brand:h.brand, name_ar:h.name_ar, name_en:h.name_en, desc_ar:h.desc_ar, capacity:(h.capacity == null ? "" : h.capacity), price:h.price, image_url:h.image_url, sort:h.sort, visible:vis(h.visible) })),
-    courses: courses.map(c => ({ id:c.id, brand:c.brand, title_ar:c.title_ar, desc_ar:c.desc_ar, instructor:c.instructor, price:(c.price == null ? "" : String(c.price)), duration:c.duration, image_url:c.image_url, sort:c.sort, visible:vis(c.visible) })),
+    services: services.map(s => ({ id:s.id, brand:s.brand, title_ar:s.title_ar, title_en:s.title_en, desc_ar:s.desc_ar, desc_en:s.desc_en, desc_zh:s.desc_zh, desc_ja:s.desc_ja, desc_hi:s.desc_hi, icon:s.icon, image_url:s.image_url, sort:s.sort, visible:vis(s.visible) })),
+    halls: halls.map(h => ({ id:h.id, brand:h.brand, name_ar:h.name_ar, name_en:h.name_en, desc_ar:h.desc_ar, desc_en:h.desc_en, desc_zh:h.desc_zh, desc_ja:h.desc_ja, desc_hi:h.desc_hi, capacity:(h.capacity == null ? "" : h.capacity), price:h.price, image_url:h.image_url, sort:h.sort, visible:vis(h.visible) })),
+    courses: courses.map(c => ({ id:c.id, brand:c.brand, title_ar:c.title_ar, title_en:c.title_en, title_zh:c.title_zh, title_ja:c.title_ja, title_hi:c.title_hi, desc_ar:c.desc_ar, instructor:c.instructor, price:(c.price == null ? "" : String(c.price)), duration:c.duration, image_url:c.image_url, sort:c.sort, visible:vis(c.visible) })),
     companies: companies.map(c => ({ id:c.id, brand:c.brand, name:c.name, desc_ar:c.desc_ar, logo_url:c.logo_url, url:c.url, sector:c.sector, sort:c.sort, visible:vis(c.visible) }))
   };
 }
@@ -1037,7 +1037,7 @@ function renderPublic(){
   document.body.setAttribute("data-brand", STATE.brand);
   // services
   $("#servicesGrid").innerHTML = `<div class="svc-list">` + visible(d.services).map(x=>`
-    <div class="svc-row"><b>${esc(x.title_ar)}</b><span>${esc(x.desc_ar||"")}</span></div>`).join("") + `</div>`;
+    <div class="svc-row"><b>${esc(TCOL(x))}</b><span>${esc(x.desc_ar||"")}</span></div>`).join("") + `</div>`;
 
   // halls
   $("#hallsGrid").innerHTML = visible(d.halls).map(x=>`
@@ -1048,7 +1048,7 @@ function renderPublic(){
       <div class="body">
         <h3>${esc(x.name_ar)}</h3>
         ${x.capacity?`<span class="cap">تستوعب ${esc(x.capacity)} فرد</span>`:``}
-        <p>${esc(x.desc_ar)}</p>
+        <p>${esc(DCOL(x))}</p>
       </div>
     </article>`).join("");
 
@@ -1056,9 +1056,9 @@ function renderPublic(){
   const cs = visible(d.courses);
   $("#coursesGrid").innerHTML = cs.map(x=>`
     <article class="card">
-      ${safeUrl(x.image_url)?`<div style="margin:-22px -22px 16px; border-radius:16px 16px 0 0; overflow:hidden"><img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.title_ar)}" style="height:150px; width:100%; object-fit:cover" loading="lazy"></div>`:""}
-      <h3>${esc(x.title_ar)}</h3>
-      <p>${esc(x.desc_ar)}</p>
+      ${safeUrl(x.image_url)?`<div style="margin:-22px -22px 16px; border-radius:16px 16px 0 0; overflow:hidden"><img src="${esc(safeUrl(x.image_url))}" alt="${esc(TCOL(x))}" style="height:150px; width:100%; object-fit:cover" loading="lazy"></div>`:""}
+      <h3>${esc(TCOL(x))}</h3>
+      <p>${esc(DCOL(x))}</p>
       <div style="display:flex; gap:14px; margin-top:14px; font-size:12.5px; color:var(--muted)">
         ${x.instructor?`<span>👤 ${esc(x.instructor)}</span>`:""}
         ${x.duration?`<span>⏱ ${esc(x.duration)}</span>`:""}
