@@ -711,7 +711,7 @@ function signupForm(v){
     (role !== "Student" && role !== "Course Student" && role !== "Parent" ? '<div class="mt-5">' +
       '<div class="label-wrap"><span class="label-ar">' + (role==="Freelancer" ? "مجال العمل" : role==="Trainer" ? "مجال التدريب" : "اسم الكيان") + '</span><span class="label-en">Details</span></div>' +
       '<input id="dynamicInfo" class="input-modern" value="' + esc(v.dynamic_info||"") + '"></div>' : "") +
-    '<div class="mt-4">' + inputField("email", "البريد الإلكتروني *", "Email", "email", v.email || "", 'required placeholder="name@domain.com"') + "</div>" +
+    '<div class="mt-4">' + inputField("email", "البريد الإلكتروني (اختياري)", "Email", "email", v.email || "", 'placeholder="name@domain.com"') + "</div>" +
     '<button type="submit" class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + ">" + (S.busy ? "جاري الحفظ..." : "إنشاء الحساب واستلام البطاقة") + "</button>" +
     '<p class="text-center text-[11px] text-slate-500 mt-4">الكود بيتكوّن من أول حرفين من اسمك بالإنجليزي + آخر 4 أرقام من موبايلك.</p>' +
     "</form>";
@@ -844,7 +844,7 @@ function collect(){
   if (f.phone2 && (!/^01[0125][0-9]{8}$/.test(f.phone2) || isJunkPhone(f.phone2))) return { error: "الرقم الاحتياطي مش صحيح." };
   if (!f.gender) return { error: "اختر الجنس." };
   if (!f.address || f.address.length < 5) return { error: "اكتب العنوان بالتفصيل." };
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email)) return { error: "اكتب بريد إلكتروني صحيح." };
+  if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email)) return { error: "اكتب بريد إلكتروني صحيح أو اتركه فاضي." };
   if (role === "Student" && !val("studyLevel")) return { error: "اختر المرحلة الدراسية." };
   if (role === "Student" && val("studyLevel") === "University" && !val("facultyInput")) return { error: "اكتب اسم الكلية والتخصص." };
   if (role === "Student" && val("studyLevel") === "OtherS" && !val("otherStudInput")) return { error: "اكتب مرحلتك الدراسية." };

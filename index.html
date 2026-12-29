@@ -36,7 +36,7 @@
   --line:#DCE6E8; --line-strong:#C9D6D9;
   --text:#132E39; --muted:#637880; --dim:#8FA1A8;
   --brand:#813E98; --brand-2:#6B3379; --brand-soft:#F4EAF7; --brand-line:#D8BFE2;
-  --accent:#FDD700; --accent-2:#E9C600; --accent-ink:#1B1400;
+  --accent:#F2C94C; --accent-2:#E9C600; --accent-ink:#1B1400;
   --ink:#2E1638;
   --radius:16px; --radius-sm:10px; --maxw:1180px;
   --shadow:0 18px 40px -26px rgba(19,46,57,.28);
@@ -212,6 +212,21 @@ section.band{padding:64px 0; border-top:1px solid var(--line)}
 .price-card .btn{margin-top:auto}
 
 /* buffet */
+.rating-strip{margin:18px auto 0; text-align:center; font-weight:800; color:var(--text); font-size:14.5px}
+.svc-list{display:grid; gap:0; border-top:1px solid var(--line)}
+.svc-row{display:flex; justify-content:space-between; gap:18px; align-items:baseline; padding:15px 4px; border-bottom:1px solid var(--line)}
+.svc-row b{font-size:16.5px; font-weight:800}
+.svc-row span{color:var(--muted); font-size:13.5px; text-align:left}
+.wallband{padding:44px 0; background:#1B1220; color:#F4EAF7; text-align:center}
+.wallband ul{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+.wallband li{font-weight:800; letter-spacing:.02em; font-size:clamp(15px,2.2vw,22px); opacity:.92}
+.event-card{border:1px solid var(--line); border-radius:20px; padding:clamp(20px,3vw,34px); background:var(--surface); display:grid; gap:14px}
+.event-card h3{margin:0; font-size:clamp(21px,2.6vw,28px); font-weight:800}
+.event-card .meta{display:flex; gap:10px; flex-wrap:wrap}
+.event-card .meta span{font-size:12.5px; padding:6px 12px; border-radius:999px; background:var(--brand-soft); color:var(--brand); font-weight:800}
+.event-card .slogan{font-weight:800; color:var(--brand)}
+#pricingGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){ #pricingGrid{grid-template-columns:1fr} }
 .split{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center}
 .price-list{display:grid; gap:2px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface)}
 .price-row{display:flex; justify-content:space-between; gap:14px; padding:13px 18px; border-bottom:1px solid var(--line); font-size:14px}
@@ -329,10 +344,16 @@ pre.code{background:var(--navy); border:1px solid var(--line); border-radius:12p
   .foot-grid{grid-template-columns:1fr}
 }
 /* ===== two brands ===== */
-.brand-split{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-.brand-card{position:relative; overflow:hidden; border-radius:22px; padding:28px 26px 26px; border:1px solid var(--line); background:var(--surface); display:flex; flex-direction:column; gap:14px; transition:transform .18s ease, box-shadow .18s ease}
-.brand-card:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
-.brand-card::before{content:""; position:absolute; inset-inline:0; top:0; height:5px; background:linear-gradient(90deg,var(--bc),var(--bc-accent))}
+.brand-split{display:grid; grid-template-columns:1fr 1fr; gap:0; width:100vw; margin-inline:calc(50% - 50vw); border-block:1px solid var(--line)}
+.brand-card{position:relative; overflow:hidden; border-radius:0; padding:clamp(26px,4vw,52px) clamp(20px,3.4vw,44px); border:0; box-shadow:none; display:flex; flex-direction:column; gap:14px; min-height:clamp(340px,58vh,560px); justify-content:flex-end; background:var(--surface)}
+.brand-card:hover{transform:none; box-shadow:none}
+.brand-card.coworking{background:#F6EFE1; color:#2A1B2E}
+.brand-card.business{background:#6F3C7E; color:#fff}
+.brand-card.business .bc-en,.brand-card.business p{color:rgba(255,255,255,.82)}
+.brand-card .bc-en{color:inherit}
+.bh-lockup{display:flex; align-items:center; gap:10px; align-self:flex-start}
+.bh-lockup img{height:34px; width:auto; display:block}
+.bh-lockup .bh-box{background:var(--accent); color:#1B1400; font-weight:900; font-size:13px; letter-spacing:.14em; text-transform:uppercase; padding:9px 12px; border-radius:8px; line-height:1}
 .brand-card.coworking{--bc:#823D98; --bc-accent:#FBD504}
 .brand-card.business{--bc:#6F3C7E; --bc-accent:#F0C22E}
 .brand-card .bc-logo{height:46px; max-width:100%; width:auto; align-self:flex-start; object-fit:contain; background:#fff; padding:7px 11px; border-radius:12px; box-sizing:content-box}
@@ -349,9 +370,9 @@ pre.code{background:var(--navy); border:1px solid var(--line); border-radius:12p
 .brand-tabs button[aria-selected="true"]{background:var(--brand); color:#fff}
 .brand-tabs button:hover{color:var(--text)}
 .brand-note{font-size:13px; color:var(--muted); margin:-6px 0 16px}
-body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2ECF4; --brand-line:#D9C7DE; --accent:#F0C22E; --accent-2:#D9AE1F; --accent-ink:#1B1400}
+body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2ECF4; --brand-line:#D9C7DE; --accent:#F2C94C; --accent-2:#D9AE1F; --accent-ink:#1B1400}
 @media (max-width:820px){
-  .brand-split{grid-template-columns:1fr 1fr; gap:10px}
+  .brand-split{grid-template-columns:1fr; gap:0}
   .brand-card{padding:16px 14px 16px; border-radius:16px; gap:8px}
   .brand-card .bc-logo{height:28px; padding:4px 7px; border-radius:9px}
   .brand-card.business .bc-logo{height:32px}
@@ -390,9 +411,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <a href="account.html">بطاقة العضوية</a>
       </nav>
       <div class="nav-tools">
-        <button class="icon-btn" id="themeBtn" title="تبديل الوضع الليلي" aria-label="تبديل الوضع">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
+
         <a class="btn btn-primary" href="account.html">انضم لعيلة سبرينتو</a>
         <button class="icon-btn burger" id="burger" aria-label="القائمة">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -403,16 +422,12 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 
   <main id="top">
     <!-- BRANDS FIRST: the page opens on the two halves -->
-    <section class="band band-brands" id="brands">
+    <section class="band band-brands" id="brands" style="padding-bottom:0">
+      <div class="wrap" style="display:none">
+      </div>
+      <div class="brand-split" id="brandSplit"></div>
       <div class="wrap">
-        <div class="sec-head">
-          <div class="t">
-            <span class="sec-tag">المكان</span>
-            <h2>مساحتان تحت سقف واحد</h2>
-            <p>سبرينتو مقسومة لنصين: Business Hub للمكاتب الخاصة والاجتماعات، وCo-working للشغل اليومي والكورسات. كل نص بخدماته وقاعاته.</p>
-          </div>
-        </div>
-        <div class="brand-split" id="brandSplit"></div>
+        <div class="rating-strip" id="ratingStrip">4.8 من 95 تقييم على جوجل</div>
       </div>
     </section>
 
@@ -561,6 +576,39 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       </div>
     </section>
 
+    <!-- WALL LINES -->
+    <section class="wallband" id="walllines">
+      <div class="wrap">
+        <ul>
+          <li>Our people are our brand</li>
+          <li>Do something. Make your life count</li>
+          <li>Sip · Work · Enjoy</li>
+          <li>TEAMWORK makes THE DREAM WORK</li>
+          <li>From another point of view</li>
+          <li>IDEA generator</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EVENT -->
+    <section class="band" id="events">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="t">
+            <span class="sec-tag">الفعاليات</span>
+            <h2>فعاليات في المكان</h2>
+          </div>
+        </div>
+        <article class="event-card">
+          <h3>The Success Formula 2026 — Decode Your Future</h3>
+          <div class="meta"><span>الجمعة 4 – 10 مساءً</span><span>في Sprinto Space</span><span>لخريجي الثانوية</span></div>
+          <p style="margin:0; color:var(--muted)">المسارات: Career Paths · Freelancing · AI Tools · CV &amp; HR Tips · Marketing · Networking</p>
+          <p class="slogan" style="margin:0">Your future. Your choice. Your formula.</p>
+          <div><a class="btn btn-primary" href="account.html">سجّل في الفعالية</a></div>
+        </article>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section class="band" id="contact">
       <div class="wrap">
@@ -576,7 +624,9 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <ul class="info-list">
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>العنوان</b><small id="infoAddress"></small></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b>تليفون / واتساب</b><small id="infoPhone"></small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b>خط أرضي</b><small>03 43 89 792</small></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>المواعيد</b><small id="infoHours"></small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>على الخريطة</b><small>طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
             </ul>
             <div class="map">
               <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع سبرينتو على الخريطة"></iframe>
@@ -619,7 +669,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space" style="height:46px; background:#fff; padding:7px 11px; border-radius:12px; box-sizing:content-box">
           </a>
           <p id="footAbout" style="max-width:38ch"></p>
-          <img class="hub-logo" src="hub.png" alt="Sprinto Business Hub" style="margin-top:12px">
+          <div class="bh-lockup" style="margin-top:12px"><img src="logo-mark.png" alt="Sprinto"><span class="bh-box">Business HUB</span></div>
         </div>
         <div>
           <h4>روابط</h4>
@@ -707,13 +757,13 @@ const SEED = {
     phone: "01272955838",
     whatsapp: "201272955838",
     address: "العجمي، أبو يوسف، عمارة البيت الأبيض، الدور الثاني، بجوار مدرسة الأورمان — الإسكندرية",
-    hours: "",
+    hours: "8 الصبح – 10 بالليل، كل يوم",
     dayPass: 35,
-    officeMonth: 1050,
+    officeMonth: 1000,
     officeQuarter: 800,
-    buffetMin: 2,
-    buffetMax: 25,
-    about: "مساحة عمل مشتركة تجمع أصحاب الأفكار المختلفة والمبدعين، ونوفر لهم كل ما يلزم من دعم ومساندة. سبرينتو في العجمي منذ 2019.",
+    buffetMin: 25,
+    buffetMax: 60,
+    about: "أول مساحة عمل مشتركة حاضنة للـ Startups و Freelancers في العجمي وغرب الإسكندرية. بنوفر مساحة تجمع أصحاب الأفكار المختلفة والمبدعين والراغبين في تطوير أنفسهم، وكل ما يلزم من دعم ومساندة.",
     mapQuery: "Sprinto Coworking Space, Al Agamy, Abu Yousef, Alexandria, Egypt"
   },
   services: [
@@ -753,7 +803,7 @@ const SEED = {
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = (v) => String(v==null?"":v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = (n) => { const v = Number(n); return (n===null||n===""||!Number.isFinite(v)) ? "—" : v.toLocaleString("ar-EG",{maximumFractionDigits:0}) + " ج.م"; };
+const money = (n) => { const v = Number(n); return (n===null||n===""||!Number.isFinite(v)) ? "—" : Math.round(v).toLocaleString("en-US") + " ج.م"; };
 const todayISO = () => new Date().toISOString().slice(0,10);
 /* الشيت بيرجّع الأرقام كأرقام فالصفر بيضيع — نرجّعه */
 const phoneOf = (v) => {
@@ -897,6 +947,17 @@ applyTheme(localStorage.getItem("sprinto_theme") || "light");
 function visible(rows){ return (rows||[]).filter(r => String(r.visible ?? "1") !== "0").sort((a,b)=>(+a.sort||0)-(+b.sort||0)); }
 
 /* النصين: Business Hub وCo-working */
+const BUFFET_MENU = [
+  { name_ar: "كاكاو", price: 27 }, { name_ar: "سحلب مكسرات وفواكه", price: 45 },
+  { name_ar: "مانجو", price: 45 }, { name_ar: "زبادي", price: 40 }, { name_ar: "موز", price: 40 },
+  { name_ar: "جوافة", price: 40 }, { name_ar: "ليمون", price: 25 }, { name_ar: "ليمون بالنعناع", price: 30 },
+  { name_ar: "كوكتيل", price: 50 }, { name_ar: "بلح", price: 40 }, { name_ar: "أوريو", price: 45 },
+  { name_ar: "آيس كوفي", price: 40 }, { name_ar: "آيس شوكليت", price: 40 },
+  { name_ar: "أم علي سادة", price: 45 }, { name_ar: "أم علي مكسرات", price: 55 },
+  { name_ar: "أم علي مكسرات وفواكه", price: 60 }
+];
+const PARTNERS = ["SANNAD Business Solutions", "Media Builders Marketing Agency", "Cake Lovers", "Gateway"];
+
 const BRANDS = {
   coworking: { key:"coworking", ar:"Sprinto Co-working", en:"Co-working Space", logo:"logo-full.png",
     tag:"الشغل اليومي: مساحة مشتركة، مكاتب، كورسات وورش، وبوفيه في المكان.",
@@ -948,33 +1009,24 @@ function renderPublic(){
   if (split){
     split.innerHTML = Object.keys(BRANDS).map(k=>{
       const b = BRANDS[k];
-      const n = visible(d.services).filter(r=>brandOf(r)===k).length + visible(d.halls).filter(r=>brandOf(r)===k).length;
+      const logo = (k === "business")
+        ? `<div class="bh-lockup"><img src="logo-mark.png" alt="Sprinto"><span class="bh-box">Business HUB</span></div>`
+        : `<img class="bc-logo" src="logo-full.png" alt="Sprinto Co-working" loading="lazy">`;
       return `<article class="brand-card ${k}">
-        <img class="bc-logo" src="${esc(b.logo)}" alt="${esc(b.ar)}" loading="lazy">
+        ${logo}
         <h3>${esc(b.ar)}<span class="bc-en">${esc(b.en)}</span></h3>
         <p>${esc(b.tag)}</p>
         <div class="bc-list">${b.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
-        <span class="bc-count">${n} عنصر في النص ده</span>
-        <button class="btn ${k==="coworking"?"btn-primary":"btn-ghost"}" type="button" data-brand-tab="${k}" data-scroll="services">اتفرج على خدمات ${k==="coworking"?"Co-working":"Business Hub"}</button>
       </article>`;
     }).join("");
   }
   document.body.setAttribute("data-brand", STATE.brand);
-  brandTabs($("#svcTabs"), "services");
-  brandTabs($("#hallTabs"), "halls");
-
   // services
-  const svcNote = $("#svcNote");
-  if (svcNote) svcNote.textContent = STATE.brand === "business" ? "خدمات Sprinto Business Hub بس" : "خدمات Sprinto Co-working بس";
-  $("#servicesGrid").innerHTML = visible(d.services).filter(byBrand).map(x=>`
-    <article class="card">
-      <div class="ic">${icon(x.icon)}</div>
-      <h3>${esc(x.title_ar)}${x.title_en?`<span class="en">${esc(x.title_en)}</span>`:""}</h3>
-      <p>${esc(x.desc_ar)}</p>
-    </article>`).join("") || `<div class="empty-state">خدمات ${esc(BRANDS[STATE.brand].ar)} لسه بتتضاف — بتتحدّث من لوحة التحكم.</div>`;
+  $("#servicesGrid").innerHTML = `<div class="svc-list">` + visible(d.services).map(x=>`
+    <div class="svc-row"><b>${esc(x.title_ar)}</b><span>${esc(x.desc_ar||"")}</span></div>`).join("") + `</div>`;
 
   // halls
-  $("#hallsGrid").innerHTML = visible(d.halls).filter(byBrand).map(x=>`
+  $("#hallsGrid").innerHTML = visible(d.halls).map(x=>`
     <article class="card hall">
       <div class="ph">${safeUrl(x.image_url)
         ? `<img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.name_ar)}" loading="lazy">`
@@ -984,7 +1036,7 @@ function renderPublic(){
         ${x.capacity?`<span class="cap">تستوعب ${esc(x.capacity)} فرد</span>`:`<span class="cap">${esc(x.name_en||"")}</span>`}
         <p>${esc(x.desc_ar)}</p>
       </div>
-    </article>`).join("") || `<div class="empty-state">قاعات ${esc(BRANDS[STATE.brand].ar)} لسه بتتضاف — بتتحدّث من لوحة التحكم.</div>`;
+    </article>`).join("");
 
   // courses
   const cs = visible(d.courses);
@@ -1001,11 +1053,9 @@ function renderPublic(){
     </article>`).join("") || `<div class="empty-state">الكورسات بتتحدّث من لوحة التحكم.</div>`;
 
   // buffet
-  const bf = visible(d.buffet);
-  $("#buffetRange").textContent = (s.buffetMin && s.buffetMax) ? `${s.buffetMin} – ${s.buffetMax}` : "—";
-  $("#buffetList").innerHTML = bf.length
-    ? bf.map(x=>`<div class="price-row"><span>${esc(x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join("")
-    : `<div class="price-row"><span>قائمة البوفيه بتتحدّث يوميًا — اسألنا على واتساب</span><span class="p">${(s.buffetMin&&s.buffetMax)?`${s.buffetMin}–${s.buffetMax} ج.م`:""}</span></div>`;
+  const bf = (visible(d.buffet).length ? visible(d.buffet) : BUFFET_MENU);
+  $("#buffetRange").textContent = "25 – 60";
+  $("#buffetList").innerHTML = bf.map(x=>`<div class="price-row"><span>${esc(x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join("");
 
   // pricing
   const cards = [
@@ -1028,7 +1078,7 @@ function renderPublic(){
     if (!list.length){ sec.hidden = true; return; }
     sec.hidden = false; $(id+"Grid").innerHTML = html(list);
   };
-  toggle("#partners", d.partnerships, list => list.map(x=>`
+  toggle("#partners", (d.partnerships && d.partnerships.length ? d.partnerships : PARTNERS.map(n=>({name:n}))), list => list.map(x=>`
     <article class="card"><h3>${esc(x.name)}</h3><p>${esc(x.desc_ar||"")}</p></article>`).join(""));
   toggle("#companies", d.companies, list => list.map(x=>`
     <article class="card"><h3>${esc(x.name)}</h3><p>${esc(x.desc_ar||"")}</p></article>`).join(""));
@@ -1111,9 +1161,7 @@ const SETTINGS_FIELDS = [
 
 function toast(msg){ const m=$("#modalBox"); }
 
-$("#themeBtn").addEventListener("click", ()=>{
-  applyTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
-});
+
 document.addEventListener("click", (e)=>{
   const b = e.target.closest("[data-brand-tab]");
   if (!b) return;
