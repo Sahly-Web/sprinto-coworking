@@ -2,6 +2,7 @@
 (function(){
   const DICT = {
     ar: {
+      "sec.partners":"الشراكات",
       "sec.gallery":"الصور",
       "sec.companies":"الشركات",
       "cta.prices":"شوف الأسعار",
