@@ -827,7 +827,7 @@ const SEED = {
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = (v) => String(v==null?"":v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = (n) => { const v = Number(n); return (n===null||n===""||!Number.isFinite(v)) ? "—" : Math.round(v).toLocaleString("en-US") + " ج.م"; };
+const money = (n) => { const v = Number(n); return (n===null||n===""||!Number.isFinite(v)) ? "—" : Math.round(v).toLocaleString("en-US") + ((window.I18N && I18N.lang !== "ar") ? " EGP" : " ج.م"); };
 const todayISO = () => new Date().toISOString().slice(0,10);
 /* الشيت بيرجّع الأرقام كأرقام فالصفر بيضيع — نرجّعه */
 const phoneOf = (v) => {
