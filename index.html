@@ -787,13 +787,42 @@ const safeUrl = (u) => {
 
 const STATE = { data: null, authed: sessionStorage.getItem("sprinto_auth")==="1", view:"dash", contentTab:"Services", live:false, loadError:"", pages:{}, brand:"coworking" };
 
+/* ---------------- Supabase public data ---------------- */
+const SB = {
+  url: "https://kkaqclszrwiawcevqhxo.supabase.co",
+  key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL"
+};
+async function sbGet(path){
+  const r = await fetch(SB.url + "/rest/v1/" + path, {
+    headers: { apikey: SB.key, Authorization: "Bearer " + SB.key },
+    cache: "no-store"
+  });
+  if (!r.ok) throw new Error("Supabase " + r.status);
+  return r.json();
+}
+async function sbPublicData(){
+  const [services, halls, courses, companies] = await Promise.all([
+    sbGet("services?select=*&order=sort.asc"),
+    sbGet("halls?select=*&order=sort.asc"),
+    sbGet("courses?select=*&order=sort.asc"),
+    sbGet("companies?select=*&order=sort.asc")
+  ]);
+  const vis = (v) => (v === false ? 0 : 1);
+  return {
+    services: services.map(s => ({ id:s.id, brand:s.brand, title_ar:s.title_ar, title_en:s.title_en, desc_ar:s.desc_ar, icon:s.icon, image_url:s.image_url, sort:s.sort, visible:vis(s.visible) })),
+    halls: halls.map(h => ({ id:h.id, brand:h.brand, name_ar:h.name_ar, name_en:h.name_en, desc_ar:h.desc_ar, capacity:(h.capacity == null ? "" : h.capacity), price:h.price, image_url:h.image_url, sort:h.sort, visible:vis(h.visible) })),
+    courses: courses.map(c => ({ id:c.id, brand:c.brand, title_ar:c.title_ar, desc_ar:c.desc_ar, instructor:c.instructor, price:(c.price == null ? "" : String(c.price)), duration:c.duration, image_url:c.image_url, sort:c.sort, visible:vis(c.visible) })),
+    companies: companies.map(c => ({ id:c.id, brand:c.brand, name:c.name, desc_ar:c.desc_ar, logo_url:c.logo_url, url:c.url, sector:c.sector, sort:c.sort, visible:vis(c.visible) }))
+  };
+}
+
 /* ---------------- data layer ---------------- */
 async function loadData(force){
   if (!force && STATE.data && STATE.loadedAt && (Date.now() - STATE.loadedAt) < 60000) return STATE.data;
   if (apiSet()){
     try{
-      const r = await fetch(apiBase() + (apiBase().includes("?")?"&":"?") + "action=public", {cache:"no-store"});
-      const j = await r.json();
+      /* القراءة العامة بقت من Supabase — نفس شكل الرد بالظبط */
+      const j = { ok: true, data: await sbPublicData() };
       if (j && j.ok && j.data){
         const merged = Object.assign({}, SEED, j.data);
         merged.settings = Object.assign({}, SEED.settings, j.data.settings || {});
