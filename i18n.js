@@ -2,6 +2,20 @@
 (function(){
   const DICT = {
     ar: {
+      "hero.title":"مساحة عمل <em>تشبه طموحك</em>",
+      "adm.title":"لوحة تحكم سبرينتو",
+      "adm.sub":"ادخل كلمة السر للوصول للمحتوى والمؤشرات.",
+      "adm.password":"كلمة السر",
+      "adm.login":"دخول",
+      "adm.dash":"لوحة المؤشرات",
+      "adm.dashSub":"كل الأرقام جاية من Google Sheets — لو مفيش بيانات بتظهر فاضية.",
+      "adm.content":"المحتوى",
+      "adm.bookings":"الحجوزات",
+      "adm.money":"الأعضاء والإيرادات",
+      "adm.settings":"الإعدادات",
+      "adm.setup":"الربط بـ Google Sheets",
+      "adm.logout":"خروج",
+      "adm.note":"اللوحة بتتصل بـ Google Sheets عن طريق Apps Script. لو لسه مش مربوط، اضغط <a href=\"#admin/setup\" style=\"color:var(--brand)\">إعداد الربط</a>.",
       "co.title":"شركات وبيزنسات في المكان",
       "gallery.title":"من جوه المكان",
       "price.from":"من",
@@ -98,6 +112,20 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "hero.title":"A workspace that <em>matches your ambition</em>",
+      "adm.title":"Sprinto dashboard",
+      "adm.sub":"Enter the password to reach the content and the figures.",
+      "adm.password":"Password",
+      "adm.login":"Sign in",
+      "adm.dash":"Dashboard",
+      "adm.dashSub":"All figures come from Google Sheets. If there is no data, the page shows empty.",
+      "adm.content":"Content",
+      "adm.bookings":"Bookings",
+      "adm.money":"Members and revenue",
+      "adm.settings":"Settings",
+      "adm.setup":"Google Sheets link",
+      "adm.logout":"Sign out",
+      "adm.note":"The dashboard reads from Google Sheets through Apps Script. If it is not linked yet, open <a href=\"#admin/setup\" style=\"color:var(--brand)\">the link setup</a>.",
       "co.title":"Companies and businesses on site",
       "gallery.title":"Inside the space",
       "price.from":"From",
@@ -194,6 +222,20 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "hero.title":"与你的雄心<em>相配的工作空间</em>",
+      "adm.title":"Sprinto 管理后台",
+      "adm.sub":"输入密码以查看内容与数据。",
+      "adm.password":"密码",
+      "adm.login":"登录",
+      "adm.dash":"数据面板",
+      "adm.dashSub":"所有数字来自 Google Sheets；没有数据时页面显示为空。",
+      "adm.content":"内容",
+      "adm.bookings":"预订",
+      "adm.money":"会员与收入",
+      "adm.settings":"设置",
+      "adm.setup":"连接 Google Sheets",
+      "adm.logout":"退出",
+      "adm.note":"后台通过 Apps Script 读取 Google Sheets。若尚未连接，请打开<a href=\"#admin/setup\" style=\"color:var(--brand)\">连接设置</a>。",
       "co.title":"园区内的公司与商户",
       "gallery.title":"空间实景",
       "price.from":"起",
@@ -290,6 +332,20 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "hero.title":"あなたの野心に<em>ふさわしい空間</em>",
+      "adm.title":"Sprinto 管理画面",
+      "adm.sub":"パスワードを入力するとコンテンツと数値にアクセスできます。",
+      "adm.password":"パスワード",
+      "adm.login":"ログイン",
+      "adm.dash":"ダッシュボード",
+      "adm.dashSub":"数値はすべて Google Sheets から取得します。データがない場合は空で表示されます。",
+      "adm.content":"コンテンツ",
+      "adm.bookings":"予約",
+      "adm.money":"会員と売上",
+      "adm.settings":"設定",
+      "adm.setup":"Google Sheets 連携",
+      "adm.logout":"ログアウト",
+      "adm.note":"管理画面は Apps Script 経由で Google Sheets を読みます。未連携の場合は<a href=\"#admin/setup\" style=\"color:var(--brand)\">連携設定</a>を開いてください。",
       "co.title":"入居している企業とお店",
       "gallery.title":"館内の様子",
       "price.from":"〜",
@@ -386,6 +442,20 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "hero.title":"आपकी महत्वाकांक्षा से <em>मेल खाती जगह</em>",
+      "adm.title":"Sprinto डैशबोर्ड",
+      "adm.sub":"सामग्री और आंकड़े देखने के लिए पासवर्ड डालें।",
+      "adm.password":"पासवर्ड",
+      "adm.login":"साइन इन",
+      "adm.dash":"डैशबोर्ड",
+      "adm.dashSub":"सभी आंकड़े Google Sheets से आते हैं। डेटा न हो तो पेज खाली दिखेगा।",
+      "adm.content":"सामग्री",
+      "adm.bookings":"बुकिंग",
+      "adm.money":"सदस्य और राजस्व",
+      "adm.settings":"सेटिंग्स",
+      "adm.setup":"Google Sheets लिंक",
+      "adm.logout":"साइन आउट",
+      "adm.note":"डैशबोर्ड Apps Script के ज़रिए Google Sheets से पढ़ता है। अभी लिंक नहीं है तो <a href=\"#admin/setup\" style=\"color:var(--brand)\">लिंक सेटअप</a> खोलें।",
       "co.title":"परिसर की कंपनियाँ और व्यवसाय",
       "gallery.title":"परिसर के अंदर",
       "price.from":"से",
@@ -513,6 +583,9 @@
       document.querySelectorAll("[data-i18n-attr]").forEach(el => {
         const parts = el.getAttribute("data-i18n-attr").split(":");
         if (parts.length === 2) el.setAttribute(parts[0], this.t(parts[1]));
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = this.t(el.getAttribute("data-i18n-html"));
       });
       document.querySelectorAll("[data-i18n-ph]").forEach(el => {
         el.setAttribute("placeholder", this.t(el.getAttribute("data-i18n-ph")));
