@@ -2,6 +2,8 @@
 (function(){
   const DICT = {
     ar: {
+      "co.title":"شركات وبيزنسات في المكان",
+      "gallery.title":"من جوه المكان",
       "price.from":"من",
       "price.free":"مجانًا",
       "price.dayPass":"تذكرة اليوم الكامل",
@@ -96,6 +98,8 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "co.title":"Companies and businesses on site",
+      "gallery.title":"Inside the space",
       "price.from":"From",
       "price.free":"Free",
       "price.dayPass":"Full day pass",
@@ -190,6 +194,8 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "co.title":"园区内的公司与商户",
+      "gallery.title":"空间实景",
       "price.from":"起",
       "price.free":"免费",
       "price.dayPass":"全天通票",
@@ -284,6 +290,8 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "co.title":"入居している企業とお店",
+      "gallery.title":"館内の様子",
       "price.from":"〜",
       "price.free":"無料",
       "price.dayPass":"終日パス",
@@ -378,6 +386,8 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "co.title":"परिसर की कंपनियाँ और व्यवसाय",
+      "gallery.title":"परिसर के अंदर",
       "price.from":"से",
       "price.free":"मुफ़्त",
       "price.dayPass":"पूरे दिन का पास",
