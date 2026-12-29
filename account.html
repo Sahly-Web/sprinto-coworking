@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprinto — حسابي</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{--p:#813E98;--y:#FDD700;--ink:#1B1220;--mut:#6E6376;--bg:#F6F4F8;--line:#E7E1EC;--ok:#1F7A4D;--bad:#B3261E}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+button{font:inherit;cursor:pointer}
+input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid rgba(129,62,152,.18);border-color:var(--p)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--p);border-color:var(--p);color:#fff}
+.btn.yellow{background:var(--y);border-color:var(--y);color:#1B1220}
+.btn.sm{padding:7px 12px;font-size:13.5px}
+.btn:disabled{opacity:.55;cursor:default}
+.wrap{max-width:680px;margin:0 auto;padding:22px 16px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--y)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+h1{font-size:21px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 14px}
+p.sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+.f{margin-bottom:13px}
+.f label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;background:#F1ECF5;color:#5C4A66}
+.pill.ok{background:#E4F3EA;color:var(--ok)}.pill.bad{background:#FBEAE8;color:var(--bad)}.pill.warn{background:#FFF6DA;color:#8A6A00}
+.err{background:#FBEAE8;color:var(--bad);padding:10px 12px;border-radius:10px;font-size:13.5px;margin-bottom:14px}
+.ok{background:#E4F3EA;color:var(--ok);padding:10px 12px;border-radius:10px;font-size:13.5px;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--mut)}
+ul.visits{list-style:none;padding:0;margin:0}
+ul.visits li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+ul.visits li:last-child{border-bottom:0}
+.muted{color:var(--mut);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="dot"></span><span>Sprinto</span></div>
+    <button class="btn sm" id="logoutBtn" style="display:none">خروج</button>
+  </div>
+  <div id="app"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var CFG = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
+var BRANDS = { coworking: "Sprinto Co-working", business: "Sprinto Business Hub" };
+var CARD_AR = { pending: "قيد المراجعة", active: "مفعّل", rejected: "مرفوض" };
+var S = { token:null, refresh:null, exp:0, uid:null, view:"signup", profile:null, visits:[], cards:[], err:"", msg:"", busy:false, loaded:false };
+
+function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function digits(v){ return String(v||"").replace(/\D/g,""); }
+function emailFor(phone){ return "p" + digits(phone) + "@visitors.sprinto.app"; }
+function when(v){ if(!v) return "—"; try { return new Date(v).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}); } catch(e){ return String(v); } }
+
+function saveSession(tok, ref, exp, uid){
+  S.token=tok; S.refresh=ref; S.exp=exp; S.uid=uid;
+  try{ localStorage.setItem("sprinto_visitor", JSON.stringify({token:tok,refresh:ref,exp:exp,uid:uid})); }catch(e){}
+}
+function clearSession(){
+  S.token=null;S.refresh=null;S.exp=0;S.uid=null;S.profile=null;S.visits=[];S.cards=[];S.loaded=false;
+  try{ localStorage.removeItem("sprinto_visitor"); }catch(e){}
+}
+function loadSession(){
+  try{
+    var d=JSON.parse(localStorage.getItem("sprinto_visitor")||"null");
+    if(d){ S.token=d.token; S.refresh=d.refresh; S.exp=d.exp||0; S.uid=d.uid; }
+  }catch(e){}
+}
+
+function authPost(path, body){
+  return fetch(CFG.url+"/auth/v1/"+path,{method:"POST",headers:{"apikey":CFG.key,"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){ return r.text().then(function(t){
+      var j={}; try{ j=JSON.parse(t); }catch(e){}
+      if(!r.ok) throw new Error(j.error_description||j.msg||j.message||("HTTP "+r.status));
+      return j;
+    });});
+}
+function refreshToken(){
+  if(!S.refresh) return Promise.reject(new Error("انتهت الجلسة"));
+  return authPost("token?grant_type=refresh_token",{refresh_token:S.refresh}).then(function(d){
+    saveSession(d.access_token,d.refresh_token,Date.now()+(d.expires_in||3600)*1000,(d.user&&d.user.id)||S.uid);
+  });
+}
+function ensureToken(){
+  if(S.token && S.exp-Date.now()>60000) return Promise.resolve(S.token);
+  return refreshToken().then(function(){ return S.token; });
+}
+function rest(path, opts){
+  opts=opts||{};
+  return ensureToken().then(function(tok){
+    var h={"apikey":CFG.key,"Authorization":"Bearer "+tok,"Content-Type":"application/json"};
+    if(opts.prefer) h["Prefer"]=opts.prefer;
+    return fetch(CFG.url+"/rest/v1/"+path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
+      .then(function(r){ return r.text().then(function(t){
+        if(r.status===401) return refreshToken().then(function(){ return rest(path,opts); });
+        var j=null; try{ j=t?JSON.parse(t):null; }catch(e){ j=t; }
+        if(!r.ok){ var m=(j&&(j.message||j.hint||j.error_description))||("HTTP "+r.status); var e=new Error(m); e.status=r.status; throw e; }
+        return j;
+      });});
+  });
+}
+
+function render(){
+  document.getElementById("logoutBtn").style.display = S.token ? "inline-flex" : "none";
+  document.getElementById("app").innerHTML = S.token ? profileView() : authView();
+}
+
+function authView(){
+  var isUp = S.view === "signup";
+  return '<div class="card">' +
+    '<h1>' + (isUp ? "افتح حساب في سبرينتو" : "دخول") + "</h1>" +
+    '<p class="sub">' + (isUp ? "الاسم والموبايل وكلمة سر — وبكده تقدر تطلب كارت الولاء وتشوف زياراتك." : "دخل بالموبايل وكلمة السر.") + "</p>" +
+    '<div class="tabs"><button class="tab ' + (isUp?"on":"") + '" data-act="tab" data-view="signup">حساب جديد</button>' +
+    '<button class="tab ' + (!isUp?"on":"") + '" data-act="tab" data-view="login">عندي حساب</button></div>' +
+    (S.err ? '<div class="err">' + esc(S.err) + "</div>" : "") +
+    '<form data-act="' + (isUp?"signup":"login") + '">' +
+    (isUp ? '<div class="f"><label for="full_name">الاسم</label><input id="full_name" name="full_name" required autocomplete="name"></div>' : "") +
+    '<div class="f"><label for="phone">الموبايل</label><input id="phone" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
+    '<div class="f"><label for="password">كلمة السر</label><input id="password" name="password" type="password" required minlength="6" autocomplete="' + (isUp?"new-password":"current-password") + '"></div>' +
+    '<button class="btn primary" type="submit" style="width:100%;margin-top:4px"' + (S.busy?" disabled":"") + ">" + (S.busy?"…":(isUp?"إنشاء الحساب":"دخول")) + "</button>" +
+    "</form></div>" +
+    '<p class="muted" style="text-align:center">بياناتك بتتخزن في حسابك بس، ومحدش يشوفها غيرك.</p>';
+}
+
+function cardBlock(){
+  var card = (S.cards||[])[0];
+  if(!card){
+    return '<div class="card"><h2>كارت الولاء</h2>' +
+      '<p class="sub">اطلب كارت الولاء، والاستقبال بيراجعه ويفعّله.</p>' +
+      '<form data-act="requestCard"><div class="f"><label for="brand">البراند</label><select id="brand" name="brand">' +
+      Object.keys(BRANDS).map(function(k){ return '<option value="' + k + '">' + esc(BRANDS[k]) + "</option>"; }).join("") +
+      '</select></div><button class="btn yellow" type="submit">اطلب الكارت</button></form></div>';
+  }
+  var cls = card.status==="active"?"ok":card.status==="rejected"?"bad":"warn";
+  return '<div class="card"><h2>كارت الولاء</h2>' +
+    '<div class="kv"><span>الحالة</span><span><span class="pill ' + cls + '">' + esc(CARD_AR[card.status]||card.status) + "</span></span></div>" +
+    '<div class="kv"><span>البراند</span><span>' + esc(BRANDS[card.brand]||card.brand) + "</span></div>" +
+    (card.card_no ? '<div class="kv"><span>رقم الكارت</span><span>' + esc(card.card_no) + "</span></div>" : "") +
+    '<div class="kv"><span>تاريخ الطلب</span><span>' + when(card.requested_at) + "</span></div>" +
+    (card.status==="rejected" && card.note ? '<div class="kv"><span>السبب</span><span>' + esc(card.note) + "</span></div>" : "") +
+    "</div>";
+}
+
+function profileView(){
+  var p = S.profile || {};
+  var visits = (S.visits||[]).slice(0,20).map(function(v){
+    return "<li><span>" + esc(v.path || "/") + "</span><span class=\"muted\">" + when(v.created_at) + "</span></li>";
+  }).join("");
+  return '<div class="card"><h1>أهلاً ' + esc(p.full_name || "بك") + "</h1>" +
+    '<p class="sub">ده حسابك في سبرينتو — بياناتك وزياراتك وكارت الولاء.</p>' +
+    (S.err ? '<div class="err">' + esc(S.err) + "</div>" : "") +
+    (S.msg ? '<div class="ok">' + esc(S.msg) + "</div>" : "") +
+    '<form data-act="saveProfile">' +
+    '<div class="f"><label for="p_name">الاسم</label><input id="p_name" name="full_name" value="' + esc(p.full_name||"") + '" required></div>' +
+    '<div class="f"><label for="p_phone">الموبايل</label><input id="p_phone" name="phone" value="' + esc(p.phone||"") + '" required inputmode="tel"></div>' +
+    '<div class="f"><label for="p_brand">البراند المفضل</label><select id="p_brand" name="brand_pref">' +
+    '<option value="">—</option>' + Object.keys(BRANDS).map(function(k){
+      return '<option value="' + k + '"' + (p.brand_pref===k?" selected":"") + ">" + esc(BRANDS[k]) + "</option>";
+    }).join("") + '</select></div>' +
+    '<button class="btn" type="submit">حفظ البيانات</button></form></div>' +
+    cardBlock() +
+    '<div class="card"><h2>زياراتك</h2>' + (visits ? '<ul class="visits">' + visits + "</ul>" : '<p class="muted">لسه مفيش زيارات مسجلة.</p>') + "</div>";
+}
+
+function loadMe(){
+  if(!S.token) return Promise.resolve();
+  return rest("profiles?id=eq."+S.uid+"&select=*").then(function(rows){
+    S.profile = (rows && rows[0]) || null;
+    return Promise.all([
+      rest("visits?profile_id=eq."+S.uid+"&select=*&order=created_at.desc&limit=20").then(function(v){ S.visits=v||[]; }),
+      rest("loyalty_cards?profile_id=eq."+S.uid+"&select=*&order=requested_at.desc").then(function(c){ S.cards=c||[]; })
+    ]);
+  }).then(function(){
+    if(!S.loaded){
+      S.loaded = true;
+      return rest("visits",{method:"POST",body:{profile_id:S.uid,path:location.pathname+location.hash},prefer:"return=minimal"}).catch(function(){});
+    }
+  }).then(render).catch(function(e){
+    S.err = e.message;
+    if(e.status===401 || /JWT|token/i.test(e.message)){ clearSession(); }
+    render();
+  });
+}
+
+document.addEventListener("click", function(ev){
+  var el = ev.target.closest("[data-act]");
+  if(!el) return;
+  var act = el.getAttribute("data-act");
+  if(act==="tab"){ S.view = el.getAttribute("data-view"); S.err=""; render(); return; }
+  if(act==="logout"){ clearSession(); S.view="login"; render(); return; }
+});
+document.getElementById("logoutBtn").addEventListener("click", function(){ clearSession(); S.view="login"; render(); });
+
+document.addEventListener("submit", function(ev){
+  var f = ev.target, act = f.getAttribute("data-act");
+  if(!act) return;
+  ev.preventDefault();
+  S.err=""; S.msg="";
+
+  if(act==="signup"){
+    var name=f.elements.full_name.value.trim(), phone=digits(f.elements.phone.value), pw=f.elements.password.value;
+    if(phone.length<10){ S.err="اكتب رقم موبايل صحيح"; render(); return; }
+    if(pw.length<6){ S.err="كلمة السر 6 حروف على الأقل"; render(); return; }
+    S.busy=true; render();
+    authPost("signup",{email:emailFor(phone),password:pw}).then(function(d){
+      if(!d.access_token) throw new Error("الحساب اتعمل بس محتاج تأكيد — كلّم الاستقبال.");
+      saveSession(d.access_token,d.refresh_token,Date.now()+(d.expires_in||3600)*1000,d.user.id);
+      return rest("profiles",{method:"POST",prefer:"return=representation",body:{id:d.user.id,full_name:name,phone:phone,email:emailFor(phone)}});
+    }).then(function(){ S.busy=false; S.msg="تم إنشاء الحساب."; return loadMe(); })
+      .catch(function(e){
+        S.busy=false;
+        S.err = /already|exists|registered/i.test(e.message) ? "الرقم ده عليه حساب بالفعل — جرّب الدخول." : e.message;
+        render();
+      });
+    return;
+  }
+
+  if(act==="login"){
+    var ph=digits(f.elements.phone.value), p2=f.elements.password.value;
+    S.busy=true; render();
+    authPost("token?grant_type=password",{email:emailFor(ph),password:p2}).then(function(d){
+      saveSession(d.access_token,d.refresh_token,Date.now()+(d.expires_in||3600)*1000,d.user&&d.user.id);
+      S.busy=false; return loadMe();
+    }).catch(function(e){
+      S.busy=false;
+      S.err = /Invalid login/i.test(e.message) ? "الرقم أو كلمة السر غلط" : e.message;
+      render();
+    });
+    return;
+  }
+
+  if(act==="saveProfile"){
+    var body={full_name:f.elements.full_name.value.trim(),phone:digits(f.elements.phone.value),brand_pref:f.elements.brand_pref.value||null};
+    rest("profiles?id=eq."+S.uid,{method:"PATCH",body:body,prefer:"return=representation"}).then(function(){
+      S.msg="اتحفظ."; return loadMe();
+    }).catch(function(e){ S.err=e.message; render(); });
+    return;
+  }
+
+  if(act==="requestCard"){
+    rest("loyalty_cards",{method:"POST",prefer:"return=representation",body:{profile_id:S.uid,brand:f.elements.brand.value,status:"pending"}})
+      .then(function(){ S.msg="طلبك وصل — الاستقبال هيراجعه."; return loadMe(); })
+      .catch(function(e){ S.err=/duplicate|unique/i.test(e.message)?"عندك طلب كارت بالفعل.":e.message; render(); });
+    return;
+  }
+});
+
+loadSession();
+if(S.token){ loadMe(); } else { S.view="signup"; render(); }
+})();
+</script>
+</body>
+</html>
