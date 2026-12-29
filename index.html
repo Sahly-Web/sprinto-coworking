@@ -326,6 +326,29 @@ pre.code{background:var(--navy); border:1px solid var(--line); border-radius:12p
   section.band{padding:44px 0}
   .foot-grid{grid-template-columns:1fr}
 }
+/* ===== two brands ===== */
+.brand-split{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.brand-card{position:relative; overflow:hidden; border-radius:22px; padding:28px 26px 26px; border:1px solid var(--line); background:var(--surface); display:flex; flex-direction:column; gap:14px; transition:transform .18s ease, box-shadow .18s ease}
+.brand-card:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+.brand-card::before{content:""; position:absolute; inset-inline:0; top:0; height:5px; background:linear-gradient(90deg,var(--bc),var(--bc-accent))}
+.brand-card.coworking{--bc:#823D98; --bc-accent:#FBD504}
+.brand-card.business{--bc:#6F3C7E; --bc-accent:#F0C22E}
+.brand-card .bc-logo{height:56px; width:auto; align-self:flex-start; object-fit:contain}
+.brand-card h3{margin:0; font-size:23px; line-height:1.25}
+.brand-card .bc-en{display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-top:2px}
+.brand-card p{margin:0; color:var(--muted); font-size:14px; line-height:1.7}
+.brand-card .bc-list{display:flex; flex-wrap:wrap; gap:8px}
+.brand-card .bc-list span{font-size:12px; padding:5px 11px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--text)}
+.brand-card .btn{align-self:flex-start; margin-top:6px}
+.brand-card .bc-count{font-size:12px; color:var(--dim)}
+.brand-tabs{display:inline-flex; gap:4px; padding:5px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; margin-bottom:18px}
+.brand-tabs button{border:0; background:transparent; padding:9px 18px; border-radius:999px; font:inherit; font-weight:800; font-size:13px; color:var(--muted); cursor:pointer; transition:background .15s ease,color .15s ease}
+.brand-tabs button[aria-selected="true"]{background:var(--brand); color:#fff}
+.brand-tabs button:hover{color:var(--text)}
+.brand-note{font-size:13px; color:var(--muted); margin:-6px 0 16px}
+body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2ECF4; --brand-line:#D9C7DE; --accent:#F0C22E; --accent-2:#D9AE1F; --accent-ink:#1B1400}
+@media (max-width:820px){ .brand-split{grid-template-columns:1fr} }
+
 /* pager */
 .pager{display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 0 2px; font-size:12.5px; color:var(--muted); flex-wrap:wrap}
 .pager .btn[disabled]{opacity:.45; cursor:not-allowed}
@@ -389,6 +412,20 @@ pre.code{background:var(--navy); border:1px solid var(--line); border-radius:12p
       </div>
     </div>
 
+    <!-- BRANDS -->
+    <section class="band" id="brands">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="t">
+            <span class="sec-tag">المكان</span>
+            <h2>مساحتان تحت سقف واحد</h2>
+            <p>سبرينتو مقسومة لنصين: Business Hub للمكاتب الخاصة والاجتماعات، وCo-working للشغل اليومي والكورسات. كل نص بخدماته وقاعاته.</p>
+          </div>
+        </div>
+        <div class="brand-split" id="brandSplit"></div>
+      </div>
+    </section>
+
     <!-- SERVICES -->
     <section class="band" id="services">
       <div class="wrap">
@@ -399,6 +436,8 @@ pre.code{background:var(--navy); border:1px solid var(--line); border-radius:12p
             <p>من مكتب خاص تقعد فيه لوحدك، لقاعة محاضرات تعمل فيها تدريب — كله تحت سقف واحد.</p>
           </div>
         </div>
+        <div class="brand-tabs" id="svcTabs"></div>
+        <p class="brand-note" id="svcNote"></p>
         <div class="grid g3" id="servicesGrid"></div>
       </div>
     </section>
@@ -413,6 +452,7 @@ pre.code{background:var(--navy); border:1px solid var(--line); border-radius:12p
             <p id="hallsNote">كل قاعة بمساحتها وإمكاناتها. الصور بتتحدّث من لوحة التحكم.</p>
           </div>
         </div>
+        <div class="brand-tabs" id="hallTabs"></div>
         <div class="grid g3" id="hallsGrid"></div>
       </div>
     </section>
@@ -725,7 +765,7 @@ const safeUrl = (u) => {
   return /^https:\/\/[^\s"'<>]+$/i.test(v) ? v : "";
 };
 
-const STATE = { data: null, authed: sessionStorage.getItem("sprinto_auth")==="1", view:"dash", contentTab:"Services", live:false, loadError:"", pages:{} };
+const STATE = { data: null, authed: sessionStorage.getItem("sprinto_auth")==="1", view:"dash", contentTab:"Services", live:false, loadError:"", pages:{}, brand:"coworking" };
 
 /* ---------------- data layer ---------------- */
 async function loadData(force){
@@ -807,6 +847,37 @@ applyTheme(localStorage.getItem("sprinto_theme") || "light");
 /* ---------------- public rendering ---------------- */
 function visible(rows){ return (rows||[]).filter(r => String(r.visible ?? "1") !== "0").sort((a,b)=>(+a.sort||0)-(+b.sort||0)); }
 
+/* النصين: Business Hub وCo-working */
+const BRANDS = {
+  coworking: { key:"coworking", ar:"Sprinto Co-working", en:"Co-working Space", logo:"logo-mark.png",
+    tag:"الشغل اليومي: مساحة مشتركة، مكاتب، كورسات وورش، وبوفيه في المكان.",
+    chips:["مساحة مشتركة","مكاتب خاصة","كورسات وورش","واي فاي وبوفيه"] },
+  business: { key:"business", ar:"Sprinto Business Hub", en:"Business Hub", logo:"hub.png",
+    tag:"نص الاجتماعات والشغل الرسمي: قاعات اجتماعات، قاعة محاضرات، ومكاتب بباب.",
+    chips:["قاعات اجتماعات","قاعة محاضرات","مكاتب بباب","استقبال العملاء"] }
+};
+function brandOf(row){
+  const b = String(row && row.brand || "").trim().toLowerCase();
+  if (b === "business" || b === "hub" || b === "business hub") return "business";
+  if (b === "coworking" || b === "co-working" || b === "co") return "coworking";
+  const hay = String(row && row.name_ar || "") + " " + String(row && row.name_en || "") + " " + String(row && row.title_ar || "");
+  return /business\s*hub/i.test(hay) ? "business" : "coworking";
+}
+function byBrand(row){ return brandOf(row) === STATE.brand; }
+function setBrand(k, scroll){
+  if (!BRANDS[k]) return;
+  STATE.brand = k;
+  document.body.setAttribute("data-brand", k);
+  renderPublic();
+  if (scroll){ const el = document.getElementById(scroll); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+function brandTabs(el, target){
+  if (!el) return;
+  el.innerHTML = Object.keys(BRANDS).map(k =>
+    `<button type="button" data-brand-tab="${k}" data-scroll="${target}" aria-selected="${STATE.brand===k}">${esc(BRANDS[k].ar)}</button>`
+  ).join("");
+}
+
 function waLink(text){
   const s = STATE.data?.settings || SEED.settings;
   const n = waOf(s.whatsapp);
@@ -823,16 +894,38 @@ function renderPublic(){
     ["مجانًا", "واي فاي + بوفيه"]
   ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
 
+  // brand chooser
+  const split = $("#brandSplit");
+  if (split){
+    split.innerHTML = Object.keys(BRANDS).map(k=>{
+      const b = BRANDS[k];
+      const n = visible(d.services).filter(r=>brandOf(r)===k).length + visible(d.halls).filter(r=>brandOf(r)===k).length;
+      return `<article class="brand-card ${k}">
+        <img class="bc-logo" src="${esc(b.logo)}" alt="${esc(b.ar)}" loading="lazy">
+        <h3>${esc(b.ar)}<span class="bc-en">${esc(b.en)}</span></h3>
+        <p>${esc(b.tag)}</p>
+        <div class="bc-list">${b.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
+        <span class="bc-count">${n} عنصر في النص ده</span>
+        <button class="btn ${k==="coworking"?"btn-primary":"btn-ghost"}" type="button" data-brand-tab="${k}" data-scroll="services">اتفرج على خدمات ${k==="coworking"?"Co-working":"Business Hub"}</button>
+      </article>`;
+    }).join("");
+  }
+  document.body.setAttribute("data-brand", STATE.brand);
+  brandTabs($("#svcTabs"), "services");
+  brandTabs($("#hallTabs"), "halls");
+
   // services
-  $("#servicesGrid").innerHTML = visible(d.services).map(x=>`
+  const svcNote = $("#svcNote");
+  if (svcNote) svcNote.textContent = STATE.brand === "business" ? "خدمات Sprinto Business Hub بس" : "خدمات Sprinto Co-working بس";
+  $("#servicesGrid").innerHTML = visible(d.services).filter(byBrand).map(x=>`
     <article class="card">
       <div class="ic">${icon(x.icon)}</div>
       <h3>${esc(x.title_ar)}${x.title_en?`<span class="en">${esc(x.title_en)}</span>`:""}</h3>
       <p>${esc(x.desc_ar)}</p>
-    </article>`).join("") || `<div class="empty-state">الخدمات بتتحدّث من لوحة التحكم.</div>`;
+    </article>`).join("") || `<div class="empty-state">خدمات ${esc(BRANDS[STATE.brand].ar)} لسه بتتضاف — بتتحدّث من لوحة التحكم.</div>`;
 
   // halls
-  $("#hallsGrid").innerHTML = visible(d.halls).map(x=>`
+  $("#hallsGrid").innerHTML = visible(d.halls).filter(byBrand).map(x=>`
     <article class="card hall">
       <div class="ph">${safeUrl(x.image_url)
         ? `<img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.name_ar)}" loading="lazy">`
@@ -842,7 +935,7 @@ function renderPublic(){
         ${x.capacity?`<span class="cap">تستوعب ${esc(x.capacity)} فرد</span>`:`<span class="cap">${esc(x.name_en||"")}</span>`}
         <p>${esc(x.desc_ar)}</p>
       </div>
-    </article>`).join("") || `<div class="empty-state">القاعات بتتحدّث من لوحة التحكم.</div>`;
+    </article>`).join("") || `<div class="empty-state">قاعات ${esc(BRANDS[STATE.brand].ar)} لسه بتتضاف — بتتحدّث من لوحة التحكم.</div>`;
 
   // courses
   const cs = visible(d.courses);
@@ -972,6 +1065,13 @@ function toast(msg){ const m=$("#modalBox"); }
 $("#themeBtn").addEventListener("click", ()=>{
   applyTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 });
+document.addEventListener("click", (e)=>{
+  const b = e.target.closest("[data-brand-tab]");
+  if (!b) return;
+  e.preventDefault();
+  setBrand(b.dataset.brandTab, b.dataset.scroll);
+});
+
 $("#burger").addEventListener("click", ()=>{
   const n = $("#navLinks");
   n.style.display = (n.style.display==="flex") ? "none" : "flex";
