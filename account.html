@@ -812,7 +812,10 @@ function doSignup(){
       .then(function(){ S.busy = false; S.msg = "تم إنشاء الحساب وإصدار البطاقة."; return loadMine(); });
   }).catch(function(e){
     S.busy = false;
-    S.err = /already|registered|exists/i.test(e.message + " " + (e.code||""))
+    var sig = (e.message||"") + " " + (e.code||"") + " " + (e.status||"");
+    S.err = /rate limit|too many|429|over_email_send_rate_limit/i.test(sig)
+      ? "الخدمة بتبعت رسالة تأكيد على البريد، والحد الحالي رسالتين في الساعة. استنى شوية وجرّب تاني، أو كلّم الاستقبال يعملّك الحساب."
+      : /already|registered|exists/i.test(e.message + " " + (e.code||""))
       ? "الرقم ده عليه حساب بالفعل — اضغط «دخول» واستخدم كلمة السر."
       : (e.message || "حصل خطأ، جرّب تاني.");
     render();
