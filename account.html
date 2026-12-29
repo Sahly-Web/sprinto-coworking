@@ -3,263 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprinto — حسابي</title>
+<title>SprintO — بطاقة العضوية</title>
 <link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--p:#813E98;--y:#FDD700;--ink:#1B1220;--mut:#6E6376;--bg:#F6F4F8;--line:#E7E1EC;--ok:#1F7A4D;--bad:#B3261E}
+:root{--p:#813E98;--p-dark:#4C1D95;--y:#FDD700;--ink:#030712}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
-button{font:inherit;cursor:pointer}
-input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-input:focus,select:focus{outline:2px solid rgba(129,62,152,.18);border-color:var(--p)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.btn.primary{background:var(--p);border-color:var(--p);color:#fff}
-.btn.yellow{background:var(--y);border-color:var(--y);color:#1B1220}
-.btn.sm{padding:7px 12px;font-size:13.5px}
-.btn:disabled{opacity:.55;cursor:default}
-.wrap{max-width:680px;margin:0 auto;padding:22px 16px 70px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700}
-.dot{width:11px;height:11px;border-radius:50%;background:var(--y)}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
-h1{font-size:21px;margin:0 0 4px}
-h2{font-size:16px;margin:0 0 14px}
-p.sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+body{
+  font-family:'Tajawal',"Segoe UI",Tahoma,system-ui,sans-serif;
+  background:#030712;
+  background-image:radial-gradient(circle at 12% 18%,rgba(129,62,152,.38) 0,transparent 42%),
+                   radial-gradient(circle at 88% 82%,rgba(76,29,149,.38) 0,transparent 42%);
+  background-attachment:fixed;color:#f8fafc;min-height:100vh;
+  display:flex;align-items:flex-start;justify-content:center;padding:26px 14px 60px;
+}
+.wrap{width:100%;max-width:620px}
+.glass{background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.18);border-radius:26px;backdrop-filter:blur(14px);overflow:hidden}
+.head{text-align:center;padding:30px 20px 6px;position:relative}
+.head .glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:220px;height:110px;background:rgba(129,62,152,.45);filter:blur(46px);border-radius:999px;pointer-events:none}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:26px;letter-spacing:-.5px;position:relative;z-index:2}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--y);display:inline-block}
+.tag{color:#c084fc;font-size:11.5px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin-top:6px}
+.tag-ar{font-size:15px;font-weight:900;margin-top:2px;color:#fff}
+.body{padding:22px 22px 30px}
+h1{font-size:21px;margin:0 0 4px;font-weight:900}
+.sub{color:#94a3b8;font-size:13.5px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f{margin-bottom:13px}
-.f label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
-.tabs{display:flex;gap:8px;margin-bottom:18px}
-.tab{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff}
-.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;background:#F1ECF5;color:#5C4A66}
-.pill.ok{background:#E4F3EA;color:var(--ok)}.pill.bad{background:#FBEAE8;color:var(--bad)}.pill.warn{background:#FFF6DA;color:#8A6A00}
-.err{background:#FBEAE8;color:var(--bad);padding:10px 12px;border-radius:10px;font-size:13.5px;margin-bottom:14px}
-.ok{background:#E4F3EA;color:var(--ok);padding:10px 12px;border-radius:10px;font-size:13.5px;margin-bottom:14px}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.kv:last-child{border-bottom:0}
-.kv span:first-child{color:var(--mut)}
-ul.visits{list-style:none;padding:0;margin:0}
-ul.visits li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-ul.visits li:last-child{border-bottom:0}
-.muted{color:var(--mut);font-size:13.5px}
+.f.full{grid-column:1/-1}
+label{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:2px solid rgba(148,163,184,.16);background:rgba(2,6,23,.6);color:#f8fafc;font:inherit;font-size:14.5px}
+input::placeholder{color:#64748b}
+input:focus,select:focus{outline:0;border-color:var(--p);background:rgba(2,6,23,.85)}
+.ltr{direction:ltr;text-align:left}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border-radius:14px;border:0;font:inherit;font-weight:900;font-size:16px;cursor:pointer;background:var(--p);color:#fff;box-shadow:0 10px 24px rgba(129,62,152,.35)}
+.btn:hover{background:#6F337F}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;border:1px solid rgba(148,163,184,.3);color:#cbd5e1;box-shadow:none;font-size:14px;padding:12px;font-weight:700}
+.err{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);color:#fca5a5;padding:11px 13px;border-radius:11px;font-size:13px;font-weight:700;margin-bottom:14px}
+.hint{color:#64748b;font-size:12px;margin-top:10px;text-align:center}
+.ok-circle{width:74px;height:74px;border-radius:50%;background:rgba(129,62,152,.22);border:1px solid rgba(192,132,252,.45);color:#d8b4fe;display:grid;place-items:center;margin:0 auto 14px;font-size:32px;font-weight:900;box-shadow:0 0 40px rgba(168,85,247,.45)}
+.ok-title{font-size:25px;font-weight:900;margin:0 0 4px}
+.ok-sub{color:#94a3b8;font-size:13.5px;margin:0 0 22px}
+.card{
+  position:relative;border-radius:22px;padding:22px;color:#fff;text-align:right;
+  background:linear-gradient(135deg,#581c87 0%,#813E98 52%,#3b0764 100%);
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 24px 60px rgba(59,7,100,.6);
+  overflow:hidden;
+}
+.card:before{content:"";position:absolute;inset:-40% -10% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 62%);pointer-events:none}
+.card .row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.logo-txt{font-size:23px;font-weight:900;font-style:italic;letter-spacing:-.5px}
+.tier{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);padding:5px 12px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.chip{width:42px;height:30px;border-radius:6px;background:linear-gradient(135deg,#e7c873,#b9922f);margin:16px 0 14px;position:relative;z-index:2}
+.mtype{font-size:10.5px;opacity:.85;text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin:0 0 2px}
+.cname{font-size:20px;font-weight:900;letter-spacing:.02em;direction:ltr;text-align:left;margin:0;position:relative;z-index:2}
+.card .bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;position:relative;z-index:2;gap:12px}
+.clabel{font-size:9.5px;opacity:.8;text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin:0 0 3px}
+.ccode{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;letter-spacing:.06em;direction:ltr}
+#qr{background:#fff;padding:6px;border-radius:10px;width:86px;height:86px;display:grid;place-items:center}
+#qr img{width:74px;height:74px;display:block}
+.note{color:#94a3b8;font-size:12.5px;text-align:center;margin:16px 0 18px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.body{padding:18px 16px 26px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div class="brand"><span class="dot"></span><span>Sprinto</span></div>
-    <button class="btn sm" id="logoutBtn" style="display:none">خروج</button>
+  <div class="glass">
+    <div class="head">
+      <div class="glow"></div>
+      <div class="brand"><i></i>SprintO</div>
+      <div class="tag">Start To Achieve</div>
+      <div class="tag-ar">اسبق حلمك</div>
+    </div>
+    <div class="body" id="app"></div>
   </div>
-  <div id="app"></div>
 </div>
 <script>
 (function(){
 "use strict";
-var CFG = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
-var BRANDS = { coworking: "Sprinto Co-working", business: "Sprinto Business Hub" };
-var CARD_AR = { pending: "قيد المراجعة", active: "مفعّل", rejected: "مرفوض" };
-var S = { token:null, refresh:null, exp:0, uid:null, view:"signup", profile:null, visits:[], cards:[], err:"", msg:"", busy:false, loaded:false };
+var CFG = { url:"https://kkaqclszrwiawcevqhxo.supabase.co", key:"sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
+var ROLES = ["فري لانسر","شركة","مدرب","طالب"];
+var S = { busy:false, err:"", card:null };
 
 function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function digits(v){ return String(v||"").replace(/\D/g,""); }
-function emailFor(phone){ return "p" + digits(phone) + "@visitors.sprinto.app"; }
-function when(v){ if(!v) return "—"; try { return new Date(v).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}); } catch(e){ return String(v); } }
+function normDigits(s){
+  return String(s||"").replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); })
+                     .replace(/[\u06F0-\u06F9]/g,function(d){ return String(d.charCodeAt(0)-0x06F0); });
+}
+function onlyDigits(s){ return normDigits(s).replace(/\D/g,""); }
+function makeCode(nameEn, phone){
+  var w = String(nameEn||"").replace(/[^A-Za-z\s'-]/g," ").trim().split(/\s+/).filter(Boolean);
+  var a = (w[0] && w[0][0] ? w[0][0] : "X").toUpperCase();
+  var b = (w.length>1 ? w[1][0] : (w[0] && w[0][1] ? w[0][1] : "Y")).toUpperCase();
+  return a + b + "-" + onlyDigits(phone).slice(-4);
+}
+function saveLocal(card){ try{ localStorage.setItem("sprinto_card", JSON.stringify(card)); }catch(e){} }
+function loadLocal(){ try{ return JSON.parse(localStorage.getItem("sprinto_card")||"null"); }catch(e){ return null; } }
 
-function saveSession(tok, ref, exp, uid){
-  S.token=tok; S.refresh=ref; S.exp=exp; S.uid=uid;
-  try{ localStorage.setItem("sprinto_visitor", JSON.stringify({token:tok,refresh:ref,exp:exp,uid:uid})); }catch(e){}
-}
-function clearSession(){
-  S.token=null;S.refresh=null;S.exp=0;S.uid=null;S.profile=null;S.visits=[];S.cards=[];S.loaded=false;
-  try{ localStorage.removeItem("sprinto_visitor"); }catch(e){}
-}
-function loadSession(){
-  try{
-    var d=JSON.parse(localStorage.getItem("sprinto_visitor")||"null");
-    if(d){ S.token=d.token; S.refresh=d.refresh; S.exp=d.exp||0; S.uid=d.uid; }
-  }catch(e){}
+function formView(){
+  return '<h1>بطاقة العضوية الرقمية</h1>' +
+    '<p class="sub">سجّل بياناتك مرة واحدة، وهتطلعلك بطاقة العضوية بالكود بتاعك على طول.</p>' +
+    (S.err ? '<div class="err">' + esc(S.err) + "</div>" : "") +
+    '<form id="reg">' +
+    '<div class="grid">' +
+      '<div class="f"><label for="name_ar">الاسم بالكامل (بالعربي) *</label><input id="name_ar" name="name_ar" required placeholder="يوسف غريب" autocomplete="name"></div>' +
+      '<div class="f"><label for="name_en">Full Name (English) *</label><input id="name_en" name="name_en" required class="ltr" placeholder="Yousef Ghareeb" autocomplete="off"></div>' +
+      '<div class="f"><label for="phone">رقم الهاتف الأساسي *</label><input id="phone" name="phone" required inputmode="numeric" maxlength="14" placeholder="010XXXXXXXX" autocomplete="tel"></div>' +
+      '<div class="f"><label for="phone2">رقم الهاتف الاحتياطي</label><input id="phone2" name="phone2" inputmode="numeric" maxlength="14" placeholder="011XXXXXXXX"></div>' +
+      '<div class="f full"><label for="role">نوع العضوية</label><select id="role" name="role">' +
+        ROLES.map(function(r){ return '<option value="' + r + '">' + r + "</option>"; }).join("") +
+      "</select></div>" +
+    "</div>" +
+    '<button class="btn" type="submit"' + (S.busy?" disabled":"") + ">" + (S.busy?"جاري الحفظ…":"تأكيد التسجيل") + "</button>" +
+    '<p class="hint">الكود بيتكوّن من أول حرفين من اسمك بالإنجليزي + آخر 4 أرقام من موبايلك.</p>' +
+    "</form>";
 }
 
-function authPost(path, body){
-  return fetch(CFG.url+"/auth/v1/"+path,{method:"POST",headers:{"apikey":CFG.key,"Content-Type":"application/json"},body:JSON.stringify(body)})
-    .then(function(r){ return r.text().then(function(t){
-      var j={}; try{ j=JSON.parse(t); }catch(e){}
-      if(!r.ok) throw new Error(j.error_description||j.msg||j.message||("HTTP "+r.status));
-      return j;
-    });});
-}
-function refreshToken(){
-  if(!S.refresh) return Promise.reject(new Error("انتهت الجلسة"));
-  return authPost("token?grant_type=refresh_token",{refresh_token:S.refresh}).then(function(d){
-    saveSession(d.access_token,d.refresh_token,Date.now()+(d.expires_in||3600)*1000,(d.user&&d.user.id)||S.uid);
-  });
-}
-function ensureToken(){
-  if(S.token && S.exp-Date.now()>60000) return Promise.resolve(S.token);
-  return refreshToken().then(function(){ return S.token; });
-}
-function rest(path, opts){
-  opts=opts||{};
-  return ensureToken().then(function(tok){
-    var h={"apikey":CFG.key,"Authorization":"Bearer "+tok,"Content-Type":"application/json"};
-    if(opts.prefer) h["Prefer"]=opts.prefer;
-    return fetch(CFG.url+"/rest/v1/"+path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
-      .then(function(r){ return r.text().then(function(t){
-        if(r.status===401) return refreshToken().then(function(){ return rest(path,opts); });
-        var j=null; try{ j=t?JSON.parse(t):null; }catch(e){ j=t; }
-        if(!r.ok){ var m=(j&&(j.message||j.hint||j.error_description))||("HTTP "+r.status); var e=new Error(m); e.status=r.status; throw e; }
-        return j;
-      });});
-  });
+function cardView(){
+  var c = S.card;
+  var qr = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(c.code);
+  return '<div style="text-align:center">' +
+    '<div class="ok-circle">✓</div>' +
+    '<h2 class="ok-title">تم التسجيل بنجاح!</h2>' +
+    '<p class="ok-sub">تم إصدار بطاقة العضوية الرقمية الخاصة بك</p></div>' +
+    '<div class="card">' +
+      '<div class="row"><span class="logo-txt">SprintO</span><span class="tier">Official Member</span></div>' +
+      '<div class="chip"></div>' +
+      '<p class="mtype">' + esc(c.role || "Member") + "</p>" +
+      '<p class="cname">' + esc((c.name_en || "").toUpperCase()) + "</p>" +
+      '<div class="bottom"><div><p class="clabel">Member ID</p><div class="ccode">' + esc(c.code) + '</div></div>' +
+      '<div id="qr"><img src="' + qr + '" alt="QR" onerror="this.parentNode.style.display=\'none\'"></div></div>' +
+    "</div>" +
+    '<p class="note">احتفظ بالكود ده — بتستخدمه عند الدخول للمكان. صوّر البطاقة أو خد سكرين شوت.</p>' +
+    '<button class="btn ghost" type="button" id="again">تسجيل مستخدم جديد</button>';
 }
 
 function render(){
-  document.getElementById("logoutBtn").style.display = S.token ? "inline-flex" : "none";
-  document.getElementById("app").innerHTML = S.token ? profileView() : authView();
-}
-
-function authView(){
-  var isUp = S.view === "signup";
-  return '<div class="card">' +
-    '<h1>' + (isUp ? "افتح حساب في سبرينتو" : "دخول") + "</h1>" +
-    '<p class="sub">' + (isUp ? "الاسم والموبايل وكلمة سر — وبكده تقدر تطلب كارت الولاء وتشوف زياراتك." : "دخل بالموبايل وكلمة السر.") + "</p>" +
-    '<div class="tabs"><button class="tab ' + (isUp?"on":"") + '" data-act="tab" data-view="signup">حساب جديد</button>' +
-    '<button class="tab ' + (!isUp?"on":"") + '" data-act="tab" data-view="login">عندي حساب</button></div>' +
-    (S.err ? '<div class="err">' + esc(S.err) + "</div>" : "") +
-    '<form data-act="' + (isUp?"signup":"login") + '">' +
-    (isUp ? '<div class="f"><label for="full_name">الاسم</label><input id="full_name" name="full_name" required autocomplete="name"></div>' : "") +
-    '<div class="f"><label for="phone">الموبايل</label><input id="phone" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
-    '<div class="f"><label for="password">كلمة السر</label><input id="password" name="password" type="password" required minlength="6" autocomplete="' + (isUp?"new-password":"current-password") + '"></div>' +
-    '<button class="btn primary" type="submit" style="width:100%;margin-top:4px"' + (S.busy?" disabled":"") + ">" + (S.busy?"…":(isUp?"إنشاء الحساب":"دخول")) + "</button>" +
-    "</form></div>" +
-    '<p class="muted" style="text-align:center">بياناتك بتتخزن في حسابك بس، ومحدش يشوفها غيرك.</p>';
-}
-
-function cardBlock(){
-  var card = (S.cards||[])[0];
-  if(!card){
-    return '<div class="card"><h2>كارت الولاء</h2>' +
-      '<p class="sub">اطلب كارت الولاء، والاستقبال بيراجعه ويفعّله.</p>' +
-      '<form data-act="requestCard"><div class="f"><label for="brand">البراند</label><select id="brand" name="brand">' +
-      Object.keys(BRANDS).map(function(k){ return '<option value="' + k + '">' + esc(BRANDS[k]) + "</option>"; }).join("") +
-      '</select></div><button class="btn yellow" type="submit">اطلب الكارت</button></form></div>';
-  }
-  var cls = card.status==="active"?"ok":card.status==="rejected"?"bad":"warn";
-  return '<div class="card"><h2>كارت الولاء</h2>' +
-    '<div class="kv"><span>الحالة</span><span><span class="pill ' + cls + '">' + esc(CARD_AR[card.status]||card.status) + "</span></span></div>" +
-    '<div class="kv"><span>البراند</span><span>' + esc(BRANDS[card.brand]||card.brand) + "</span></div>" +
-    (card.card_no ? '<div class="kv"><span>رقم الكارت</span><span>' + esc(card.card_no) + "</span></div>" : "") +
-    '<div class="kv"><span>تاريخ الطلب</span><span>' + when(card.requested_at) + "</span></div>" +
-    (card.status==="rejected" && card.note ? '<div class="kv"><span>السبب</span><span>' + esc(card.note) + "</span></div>" : "") +
-    "</div>";
-}
-
-function profileView(){
-  var p = S.profile || {};
-  var visits = (S.visits||[]).slice(0,20).map(function(v){
-    return "<li><span>" + esc(v.path || "/") + "</span><span class=\"muted\">" + when(v.created_at) + "</span></li>";
-  }).join("");
-  return '<div class="card"><h1>أهلاً ' + esc(p.full_name || "بك") + "</h1>" +
-    '<p class="sub">ده حسابك في سبرينتو — بياناتك وزياراتك وكارت الولاء.</p>' +
-    (S.err ? '<div class="err">' + esc(S.err) + "</div>" : "") +
-    (S.msg ? '<div class="ok">' + esc(S.msg) + "</div>" : "") +
-    '<form data-act="saveProfile">' +
-    '<div class="f"><label for="p_name">الاسم</label><input id="p_name" name="full_name" value="' + esc(p.full_name||"") + '" required></div>' +
-    '<div class="f"><label for="p_phone">الموبايل</label><input id="p_phone" name="phone" value="' + esc(p.phone||"") + '" required inputmode="tel"></div>' +
-    '<div class="f"><label for="p_brand">البراند المفضل</label><select id="p_brand" name="brand_pref">' +
-    '<option value="">—</option>' + Object.keys(BRANDS).map(function(k){
-      return '<option value="' + k + '"' + (p.brand_pref===k?" selected":"") + ">" + esc(BRANDS[k]) + "</option>";
-    }).join("") + '</select></div>' +
-    '<button class="btn" type="submit">حفظ البيانات</button></form></div>' +
-    cardBlock() +
-    '<div class="card"><h2>زياراتك</h2>' + (visits ? '<ul class="visits">' + visits + "</ul>" : '<p class="muted">لسه مفيش زيارات مسجلة.</p>') + "</div>";
-}
-
-function loadMe(){
-  if(!S.token) return Promise.resolve();
-  return rest("profiles?id=eq."+S.uid+"&select=*").then(function(rows){
-    S.profile = (rows && rows[0]) || null;
-    return Promise.all([
-      rest("visits?profile_id=eq."+S.uid+"&select=*&order=created_at.desc&limit=20").then(function(v){ S.visits=v||[]; }),
-      rest("loyalty_cards?profile_id=eq."+S.uid+"&select=*&order=requested_at.desc").then(function(c){ S.cards=c||[]; })
-    ]);
-  }).then(function(){
-    if(!S.loaded){
-      S.loaded = true;
-      return rest("visits",{method:"POST",body:{profile_id:S.uid,path:location.pathname+location.hash},prefer:"return=minimal"}).catch(function(){});
-    }
-  }).then(render).catch(function(e){
-    S.err = e.message;
-    if(e.status===401 || /JWT|token/i.test(e.message)){ clearSession(); }
-    render();
+  var app = document.getElementById("app");
+  app.innerHTML = S.card ? cardView() : formView();
+  var again = document.getElementById("again");
+  if (again) again.addEventListener("click", function(){
+    try{ localStorage.removeItem("sprinto_card"); }catch(e){}
+    S.card = null; S.err = ""; render();
   });
 }
 
-document.addEventListener("click", function(ev){
-  var el = ev.target.closest("[data-act]");
-  if(!el) return;
-  var act = el.getAttribute("data-act");
-  if(act==="tab"){ S.view = el.getAttribute("data-view"); S.err=""; render(); return; }
-  if(act==="logout"){ clearSession(); S.view="login"; render(); return; }
-});
-document.getElementById("logoutBtn").addEventListener("click", function(){ clearSession(); S.view="login"; render(); });
-
 document.addEventListener("submit", function(ev){
-  var f = ev.target, act = f.getAttribute("data-act");
-  if(!act) return;
+  var f = ev.target;
+  if (f.id !== "reg") return;
   ev.preventDefault();
-  S.err=""; S.msg="";
+  S.err = "";
 
-  if(act==="signup"){
-    var name=f.elements.full_name.value.trim(), phone=digits(f.elements.phone.value), pw=f.elements.password.value;
-    if(phone.length<10){ S.err="اكتب رقم موبايل صحيح"; render(); return; }
-    if(pw.length<6){ S.err="كلمة السر 6 حروف على الأقل"; render(); return; }
-    S.busy=true; render();
-    authPost("signup",{email:emailFor(phone),password:pw}).then(function(d){
-      if(!d.access_token) throw new Error("الحساب اتعمل بس محتاج تأكيد — كلّم الاستقبال.");
-      saveSession(d.access_token,d.refresh_token,Date.now()+(d.expires_in||3600)*1000,d.user.id);
-      return rest("profiles",{method:"POST",prefer:"return=representation",body:{id:d.user.id,full_name:name,phone:phone,email:emailFor(phone)}});
-    }).then(function(){ S.busy=false; S.msg="تم إنشاء الحساب."; return loadMe(); })
-      .catch(function(e){
-        S.busy=false;
-        S.err = /already|exists|registered/i.test(e.message) ? "الرقم ده عليه حساب بالفعل — جرّب الدخول." : e.message;
-        render();
-      });
-    return;
+  var nameAr = f.elements.name_ar.value.trim();
+  var nameEn = f.elements.name_en.value.trim();
+  var phone = onlyDigits(f.elements.phone.value);
+  var phone2 = onlyDigits(f.elements.phone2.value);
+  var role = f.elements.role.value;
+
+  if (!/^[\u0621-\u064A\u0671-\u06D3\s]+$/.test(nameAr) || nameAr.replace(/\s/g,"").length < 2) {
+    S.err = "اكتب الاسم بالعربي بس (حروف عربية)."; render(); return;
+  }
+  if (!/^[A-Za-z][A-Za-z\s'-]*$/.test(nameEn) || nameEn.replace(/[^A-Za-z]/g,"").length < 2) {
+    S.err = "اكتب الاسم بالإنجليزي بس (حروف إنجليزية)."; render(); return;
+  }
+  if (phone.length !== 11) {
+    S.err = "رقم الموبايل لازم يكون 11 رقم بالظبط."; render(); return;
   }
 
-  if(act==="login"){
-    var ph=digits(f.elements.phone.value), p2=f.elements.password.value;
-    S.busy=true; render();
-    authPost("token?grant_type=password",{email:emailFor(ph),password:p2}).then(function(d){
-      saveSession(d.access_token,d.refresh_token,Date.now()+(d.expires_in||3600)*1000,d.user&&d.user.id);
-      S.busy=false; return loadMe();
-    }).catch(function(e){
-      S.busy=false;
-      S.err = /Invalid login/i.test(e.message) ? "الرقم أو كلمة السر غلط" : e.message;
+  var code = makeCode(nameEn, phone);
+  S.busy = true; render();
+
+  fetch(CFG.url + "/rest/v1/vip_cards", {
+    method:"POST",
+    headers:{ "apikey":CFG.key, "Authorization":"Bearer "+CFG.key, "Content-Type":"application/json", "Prefer":"return=minimal" },
+    body: JSON.stringify({ name_ar:nameAr, name_en:nameEn.toUpperCase(), phone:phone, phone2:phone2||null, role:role, code:code })
+  }).then(function(r){
+    return r.text().then(function(t){
+      if (!r.ok) {
+        var m = t;
+        try { m = JSON.parse(t).message || t; } catch(e){}
+        throw new Error(m);
+      }
+      S.busy = false;
+      S.card = { name_ar:nameAr, name_en:nameEn, code:code, role:role, phone:phone };
+      saveLocal(S.card);
       render();
     });
-    return;
-  }
-
-  if(act==="saveProfile"){
-    var body={full_name:f.elements.full_name.value.trim(),phone:digits(f.elements.phone.value),brand_pref:f.elements.brand_pref.value||null};
-    rest("profiles?id=eq."+S.uid,{method:"PATCH",body:body,prefer:"return=representation"}).then(function(){
-      S.msg="اتحفظ."; return loadMe();
-    }).catch(function(e){ S.err=e.message; render(); });
-    return;
-  }
-
-  if(act==="requestCard"){
-    rest("loyalty_cards",{method:"POST",prefer:"return=representation",body:{profile_id:S.uid,brand:f.elements.brand.value,status:"pending"}})
-      .then(function(){ S.msg="طلبك وصل — الاستقبال هيراجعه."; return loadMe(); })
-      .catch(function(e){ S.err=/duplicate|unique/i.test(e.message)?"عندك طلب كارت بالفعل.":e.message; render(); });
-    return;
-  }
+  }).catch(function(e){
+    S.busy = false;
+    S.err = "تعذّر حفظ البيانات: " + e.message + " — جرّب تاني.";
+    render();
+  });
 });
 
-loadSession();
-if(S.token){ loadMe(); } else { S.view="signup"; render(); }
+var saved = loadLocal();
+if (saved && saved.code) { S.card = saved; }
+render();
 })();
 </script>
 </body>
