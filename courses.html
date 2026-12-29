@@ -85,14 +85,16 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 
 const LANG = () => (window.I18N && I18N.lang) || "ar";
 const nm = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x.title_en || x.name_en || x.title_ar || x.name_ar || "");
+const DCOL = x => LANG() === "ar" ? (x.desc_ar || "") : (x["desc_" + LANG()] || x.desc_en || x.desc_ar || "");
+const TCOL = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x["title_" + LANG()] || x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
 
 sbGet("courses?select=*&visible=eq.true&order=sort.asc").then(rows=>{
   document.getElementById("grid").innerHTML = rows.map(x=>`
     <a class="area-link" href="course.html?id=${encodeURIComponent(x.id)}">
       <article class="card area">
-        <div class="ph"><div class="tile-type">${esc(nm(x))}</div></div>
-        <div class="body"><h3>${esc(nm(x))}</h3><p>${esc(x.instructor||"")}</p></div>
+        <div class="ph"><div class="tile-type">${esc(TCOL(x))}</div></div>
+        <div class="body"><h3>${esc(TCOL(x))}</h3><p>${esc(x.instructor||"")}</p></div>
       </article>
     </a>`).join("");
 }).catch(e=>{document.getElementById("grid").innerHTML='<div class="empty-state">الكورسات بتتحدّث من لوحة التحكم.</div>';});
