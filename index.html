@@ -645,11 +645,11 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="contact-grid">
           <div>
             <ul class="info-list">
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>العنوان</b><small id="infoAddress"></small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b>تليفون / واتساب</b><small id="infoPhone"></small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b>خط أرضي</b><small>03 43 89 792</small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>المواعيد</b><small id="infoHours"></small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>على الخريطة</b><small>طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.addr">العنوان</b><small id="infoAddress"></small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><small id="infoPhone"></small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.land">خط أرضي</b><small>03 43 89 792</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c.hours">المواعيد</b><small id="infoHours"></small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small>طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
             </ul>
             <div class="map">
               <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع سبرينتو على الخريطة"></iframe>
@@ -657,11 +657,11 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
           </div>
           <form class="book" id="bookForm" novalidate>
             <div class="f-row">
-              <div class="field"><label for="bkName">الاسم</label><input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></div>
-              <div class="field"><label for="bkPhone">الموبايل</label><input id="bkPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+              <div class="field"><label for="bkName" data-i18n="form.name">الاسم</label><input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></div>
+              <div class="field"><label for="bkPhone" data-i18n="form.mobile">الموبايل</label><input id="bkPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
             </div>
             <div class="f-row">
-              <div class="field"><label for="bkService">الطلب</label>
+              <div class="field"><label for="bkService" data-i18n="form.request">الطلب</label>
                 <select id="bkService" name="service">
                   <option value="زيارة / تذكرة يوم">زيارة / تذكرة يوم</option>
                   <option value="مكتب خاص">مكتب خاص</option>
@@ -672,10 +672,10 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
                   <option value="استفسار">استفسار</option>
                 </select>
               </div>
-              <div class="field"><label for="bkDate">اليوم المناسب</label><input id="bkDate" name="date" type="date"></div>
+              <div class="field"><label for="bkDate" data-i18n="form.day">اليوم المناسب</label><input id="bkDate" name="date" type="date"></div>
             </div>
-            <div class="field"><label for="bkNotes">تفاصيل إضافية</label><textarea id="bkNotes" name="notes" placeholder="مثلاً: عدد الأفراد، المدة، أو أي طلب خاص"></textarea></div>
-            <button class="btn btn-primary" type="submit" style="width:100%" id="bkSubmit">ابعت الطلب</button>
+            <div class="field"><label for="bkNotes" data-i18n="form.notes">تفاصيل إضافية</label><textarea id="bkNotes" name="notes" placeholder="مثلاً: عدد الأفراد، المدة، أو أي طلب خاص"></textarea></div>
+            <button class="btn btn-primary" type="submit" style="width:100%" id="bkSubmit" data-i18n="form.send">ابعت الطلب</button>
             <p class="note">بالضغط على «ابعت الطلب» بياناتك بتوصل لفريق سبرينتو للتواصل معاك. مفيش أي دفع أونلاين.</p>
             <div class="form-msg" id="bkMsg"></div>
           </form>
