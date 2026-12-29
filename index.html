@@ -489,7 +489,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="sec-head">
           <div class="t">
             <span class="sec-tag">الخدمات</span>
-            <h2>كل اللي المكان بيقدمه</h2>
+            <h2 data-i18n="sec.services.h2">كل اللي المكان بيقدمه</h2>
             <p>من مكتب خاص تقعد فيه لوحدك، لقاعة محاضرات تعمل فيها تدريب — كله تحت سقف واحد.</p>
           </div>
         </div>
@@ -505,7 +505,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="sec-head">
           <div class="t">
             <span class="sec-tag">القاعات</span>
-            <h2>القاعات والمساحات</h2>
+            <h2 data-i18n="sec.halls.h2">القاعات والمساحات</h2>
             <p id="hallsNote">كل قاعة بمساحتها وإمكاناتها. الصور بتتحدّث من لوحة التحكم.</p>
           </div>
         </div>
@@ -520,7 +520,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="sec-head">
           <div class="t">
             <span class="sec-tag">الكورسات</span>
-            <h2>كورسات وورش</h2>
+            <h2 data-i18n="sec.courses.h2">كورسات وورش</h2>
             <p>بالشراكة مع أكاديميات ومدربين — من داخل المكان.</p>
           </div>
         </div>
@@ -550,7 +550,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="sec-head">
           <div class="t">
             <span class="sec-tag">الأسعار</span>
-            <h2>أسعار واضحة من غير مفاجآت</h2>
+            <h2 data-i18n="sec.prices.h2">أسعار واضحة من غير مفاجآت</h2>
             <p>الأسعار المنشورة للمساحة. أي عرض أو خصم جديد بيتحدّث من لوحة التحكم.</p>
           </div>
         </div>
@@ -564,7 +564,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="sec-head">
           <div class="t">
             <span class="sec-tag">الشراكات</span>
-            <h2>شركاء النجاح</h2>
+            <h2 data-i18n="sec.partners.h2">شركاء النجاح</h2>
             <p>الجهات والأكاديميات اللي بنشتغل معاها.</p>
           </div>
         </div>
@@ -619,7 +619,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="sec-head">
           <div class="t">
             <span class="sec-tag">الفعاليات</span>
-            <h2>فعاليات في المكان</h2>
+            <h2 data-i18n="sec.events.h2">فعاليات في المكان</h2>
           </div>
         </div>
         <article class="event-card">
@@ -638,7 +638,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="sec-head">
           <div class="t">
             <span class="sec-tag">تواصل وحجز</span>
-            <h2>تعالى شوف المكان بنفسك</h2>
+            <h2 data-i18n="sec.contact.h2">تعالى شوف المكان بنفسك</h2>
             <p>سيب بياناتك وهنكلمك، أو كلمنا على واتساب على طول.</p>
           </div>
         </div>
@@ -762,6 +762,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 
+<script>window.LANGX=function(){return (window.I18N && I18N.lang) || "ar";};</script>
 <script>
 /* =======================================================================
    Sprinto Coworking Space — site + admin
@@ -984,9 +985,13 @@ const PARTNERS = ["SANNAD Business Solutions", "Media Builders Marketing Agency"
 const BRANDS = {
   coworking: { key:"coworking", ar:"Sprinto Co-working", en:"Co-working Space", logo:"logo-full.png",
     tag:"الشغل اليومي: مساحة مشتركة، مكاتب، كورسات وورش، وبوفيه في المكان.",
+    tag_en:"Everyday work: shared desks, private offices, courses and a buffet in the space.",
+    chips_en:["Shared area","Private offices","Courses","Wi-Fi & buffet"],
     chips:["مساحة مشتركة","مكاتب خاصة","كورسات وورش","واي فاي وبوفيه"] },
   business: { key:"business", ar:"Sprinto Business Hub", en:"Business Hub", logo:"hub.png",
     tag:"نص الاجتماعات والشغل الرسمي: قاعات اجتماعات، قاعة محاضرات، ومكاتب بباب.",
+    tag_en:"Meetings and formal work: meeting rooms, a lecture room and private offices.",
+    chips_en:["Meeting rooms","Lecture room","Private offices","Client reception"],
     chips:["قاعات اجتماعات","قاعة محاضرات","مكاتب بباب","استقبال العملاء"] }
 };
 function brandOf(row){
@@ -1024,8 +1029,8 @@ function renderPublic(){
       return `<article class="brand-card ${k}">
         ${logo}
         <h3>${esc(b.ar)}<span class="bc-en">${esc(b.en)}</span></h3>
-        <p>${esc(b.tag)}</p>
-        <div class="bc-list">${b.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
+        <p>${esc(LANGX() === "ar" ? b.tag : (b.tag_en || b.tag))}</p>
+        <div class="bc-list">${(LANGX() === "ar" ? b.chips : (b.chips_en || b.chips)).map(c=>`<span>${esc(c)}</span>`).join("")}</div>
       </article>`;
     }).join("");
   }
