@@ -2,6 +2,13 @@
 (function(){
   const DICT = {
     ar: {
+      "hero.loc":"العجمي · أبو يوسف · الإسكندرية",
+      "hero.sub":"كووركينج، مكاتب خاصة، قاعات اجتماعات ومحاضرات، واي فاي سريع وبوفيه في مكان واحد. اشتغل، قابل عملاءك، وخد كورس من غير ما تسيب المكان.",
+      "why.4.t":"كورسات وورش",
+      "why.4.s":"بالشراكة مع أكاديميات ومدربين",
+      "buffet.pre":"البوفيه جوه المكان، وأسعاره من",
+      "buffet.post":"جنيه. تقدر تطلب وتستلم من غير ما تسيب شغلك، أو تطلب على واتساب ونجهزه لك.",
+      "foot.made":"تصميم وتطوير",
       "adm.viewSite":"عرض الموقع",
       "adm.notLinked":"غير مربوط",
       "adm.refresh":"تحديث",
@@ -115,6 +122,13 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "hero.loc":"El Agamy · Abu Yousef · Alexandria",
+      "hero.sub":"Coworking, private offices, meeting and lecture rooms, fast Wi-Fi and a buffet in one place. Work, meet your clients, and take a course without leaving the space.",
+      "why.4.t":"Courses and workshops",
+      "why.4.s":"With academies and trainers",
+      "buffet.pre":"The buffet is inside the space, with prices from",
+      "buffet.post":"EGP. Order and collect it without leaving your work, or order on WhatsApp and we will get it ready for you.",
+      "foot.made":"Design and build",
       "adm.viewSite":"View site",
       "adm.notLinked":"Not linked",
       "adm.refresh":"Refresh",
@@ -228,6 +242,13 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "hero.loc":"阿加米 · 阿布优素福 · 亚历山大",
+      "hero.sub":"联合办公、独立办公室、会议室与讲堂、高速 Wi-Fi 和自助餐，全在一个地方。工作、会见客户、上课，都不必离开。",
+      "why.4.t":"课程与工作坊",
+      "why.4.s":"与学院和讲师合作",
+      "buffet.pre":"自助餐就在场地内，价格从",
+      "buffet.post":"埃及镑起。可以不下工位就取餐，或在 WhatsApp 下单，我们为你准备好。",
+      "foot.made":"设计与开发",
       "adm.viewSite":"查看网站",
       "adm.notLinked":"未连接",
       "adm.refresh":"刷新",
@@ -341,6 +362,13 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "hero.loc":"エル＝アガミ · アブ・ユーセフ · アレクサンドリア",
+      "hero.sub":"コワーキング、個室オフィス、会議室・講義室、高速 Wi-Fi、ビュッフェが一か所に。働いて、お客様に会って、コースも受けられます。",
+      "why.4.t":"コースとワークショップ",
+      "why.4.s":"アカデミーと講師と提携",
+      "buffet.pre":"ビュッフェは館内にあり、価格は",
+      "buffet.post":"エジプトポンドから。席を立たずに受け取れます。WhatsApp で注文すれば用意します。",
+      "foot.made":"デザイン・開発",
       "adm.viewSite":"サイトを見る",
       "adm.notLinked":"未連携",
       "adm.refresh":"更新",
@@ -454,6 +482,13 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "hero.loc":"अल-अगामी · अबू यूसुफ · अलेक्ज़ेंड्रिया",
+      "hero.sub":"कोवर्किंग, निजी ऑफ़िस, मीटिंग और लेक्चर रूम, तेज़ वाई-फ़ाई और बुफ़े एक ही जगह। काम कीजिए, ग्राहकों से मिलिए, और कोर्स भी कीजिए।",
+      "why.4.t":"कोर्स और वर्कशॉप",
+      "why.4.s":"अकादमियों और ट्रेनरों के साथ",
+      "buffet.pre":"बुफ़े परिसर के अंदर है, कीमतें",
+      "buffet.post":"मिस्र पाउंड से। काम छोड़े बिना ले सकते हैं, या WhatsApp पर ऑर्डर करें और हम तैयार कर देंगे।",
+      "foot.made":"डिज़ाइन और डेवलपमेंट",
       "adm.viewSite":"साइट देखें",
       "adm.notLinked":"लिंक नहीं",
       "adm.refresh":"रिफ़्रेश",
