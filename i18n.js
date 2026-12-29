@@ -79,6 +79,7 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "sec.partners":"Partners",
       "sec.gallery":"Gallery",
       "sec.companies":"Companies",
       "cta.prices":"See prices",
@@ -155,6 +156,7 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "sec.partners":"合作伙伴",
       "sec.gallery":"实景照片",
       "sec.companies":"入驻公司",
       "cta.prices":"查看价格",
@@ -231,6 +233,7 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "sec.partners":"パートナー",
       "sec.gallery":"ギャラリー",
       "sec.companies":"入居企業",
       "cta.prices":"料金を見る",
@@ -307,6 +310,7 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "sec.partners":"साझेदार",
       "sec.gallery":"तस्वीरें",
       "sec.companies":"कंपनियाँ",
       "cta.prices":"कीमतें देखें",
