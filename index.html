@@ -401,7 +401,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=8"></script>
+<script src="i18n.js?v=9"></script>
 </head>
 
 <body>
@@ -742,7 +742,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       <button class="nav-item" data-view="setup" data-i18n="adm.setup">الربط بـ Google Sheets</button>
       <div class="spacer"></div>
       <button class="nav-item" id="logoutBtn" data-i18n="adm.logout">خروج</button>
-      <a class="nav-item" href="#" id="viewSite">عرض الموقع</a>
+      <a class="nav-item" href="#" id="viewSite" data-i18n="adm.viewSite">عرض الموقع</a>
     </aside>
     <div class="main">
       <div class="a-head">
@@ -751,8 +751,8 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
           <p id="aSub" data-i18n="adm.dashSub">كل الأرقام جاية من Google Sheets — لو مفيش بيانات بتظهر فاضية.</p>
         </div>
         <div style="display:flex; gap:8px; align-items:center">
-          <span class="pill off" id="apiPill">غير مربوط</span>
-          <button class="btn btn-ghost btn-sm" id="refreshBtn">تحديث</button>
+          <span class="pill off" id="apiPill" data-i18n="adm.notLinked">غير مربوط</span>
+          <button class="btn btn-ghost btn-sm" id="refreshBtn" data-i18n="adm.refresh">تحديث</button>
         </div>
       </div>
       <div id="adminBody"></div>
