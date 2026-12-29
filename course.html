@@ -82,6 +82,8 @@ async function sbGet(path){
   return r.json();
 }
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DCOL = x => LANG() === "ar" ? (x.desc_ar || "") : (x["desc_" + LANG()] || x.desc_en || x.desc_ar || "");
+const TCOL = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x["title_" + LANG()] || x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
 
 const id = new URLSearchParams(location.search).get("id");
@@ -91,7 +93,7 @@ sbGet("courses?select=*&id=eq." + encodeURIComponent(id)).then(rows=>{
   document.title = x.title_ar + " — Sprinto";
   document.getElementById("grid").innerHTML = `
     <article class="card" style="grid-column:1/-1">
-      <div class="body"><h3 style="font-size:22px">${esc(x.title_ar)}</h3>
+      <div class="body"><h3 style="font-size:22px">${esc(TCOL(x))}</h3>
       <p style="color:var(--muted)">${esc(x.instructor||"")}</p>
       <p>${esc(x.desc_ar||"")}</p>
       <p><a class="btn" href="account.html">سجّل في الكورس</a></p></div>
