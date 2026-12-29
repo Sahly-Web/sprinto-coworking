@@ -1,15 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SprintO | VIP Card Experience</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Tajawal:wght@400;500;700;800;900&display=swap"
-        rel="stylesheet">
-    <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SprintO — حسابي وبطاقة العضوية</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+
         :root {
             --sprinto-purple: #7b3291;
             --sprinto-purple-dark: #4c1d95;
@@ -413,284 +412,26 @@
         .hidden {
             display: none !important;
         }
-    </style>
+    
+</style>
 </head>
 
 <body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
-
-    <!-- Splash Screen -->
-    <div id="splash-screen">
-        <div class="splash-logo wordmark" style="font-size:2.4rem;text-align:center">SprintO</div>
-        <div class="start-achieve-text">Start To Achieve</div>
-        <div class="dream-text-ar">اسبق حلمك</div>
-    </div>
-
-
-
     <div id="main-container" class="w-full max-w-2xl glass-card rounded-[3rem] overflow-hidden my-6">
-
-        <!-- Header / Logo -->
         <div class="pt-12 pb-4 text-center relative">
-            <div
-                class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-28 bg-purple-600/30 blur-3xl rounded-full pointer-events-none">
-            </div>
-            <div class="wordmark" style="font-size:2.2rem;text-align:center">SprintO</div>
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-28 bg-purple-600/30 blur-3xl rounded-full pointer-events-none"></div>
+            <div class="wordmark" style="font-size:2.3rem;text-align:center;position:relative;z-index:10">SprintO</div>
+            <div class="start-achieve-text" style="margin-top:8px">Start To Achieve</div>
+            <div class="dream-text-ar" style="font-size:1rem">اسبق حلمك</div>
         </div>
-
-        <div id="registration-form-container" class="px-6 sm:px-14 pb-14">
-            <form id="registration-form" onsubmit="return handleFormSubmit(event);" novalidate>
-
-                <input type="hidden" id="timestamp" name="timestamp">
-                <input type="hidden" id="customerCode" name="customerCode">
-                <input type="hidden" id="roleEnglish" name="role">
-
-                <input type="hidden" id="hiddenCourseName" name="courseName">
-                <input type="hidden" id="hiddenParentName" name="parentName">
-                <input type="hidden" id="hiddenParentPhone" name="parentPhone">
-                <input type="hidden" id="hiddenTraineeName" name="traineeName">
-                <input type="hidden" id="hiddenTraineePhone" name="traineePhone">
-
-                <!-- نوع العضوية -->
-                <div class="mt-4">
-                    <div class="label-wrap"><span class="label-ar">نوع العضوية</span><span
-                            class="label-en">Membership</span></div>
-                    <select id="roleDisplay" class="input-modern font-bold cursor-pointer" onchange="updateMainRole()">
-                        <option value="Student">طالب | Student</option>
-                        <option value="Course Student">فئات الكورسات | Course Student</option>
-                        <option value="Freelancer">مُستقل | Freelancer</option>
-                        <option value="Start up">شركة ناشئة | Start up</option>
-                        <option value="Company">شركة | Company</option>
-                        <option value="Trainer">مُدرب | Trainer</option>
-                        <option value="Governmental organization">مؤسسة حكومية | Gov</option>
-                        <option value="Non governmental organization">مؤسسة غير حكومية | NGO</option>
-                        <option value="Store">متجر | Store</option>
-                        <option value="Parent">ولي أمر | Parent</option>
-                        <option value="Other">آخر | Other</option>
-                    </select>
-                </div>
-
-                <!-- الحقول الرئيسية -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-                    <div id="field-nameArabic">
-                        <div class="label-wrap"><span class="label-ar">الاسم بالكامل</span><span class="label-en">Ar
-                                Name</span></div>
-                        <input type="text" id="nameArabic" name="nameArabic" required class="input-modern"
-                            placeholder="أدخل الاسم الرباعي" oninput="handleArabicNameInput(this)">
-                        <p id="nameArabic-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ أرجو إدخال الاسم باللغة العربية فقط</p>
-                    </div>
-                    
-                    <div id="field-phonePrimary">
-                        <div class="label-wrap"><span class="label-ar">رقم التليفون</span><span
-                                class="label-en">Mobile</span></div>
-                        <input type="tel" id="phonePrimary" name="phonePrimary" required maxlength="11" inputmode="numeric" class="input-modern text-left"
-                            dir="ltr" placeholder="01xxxxxxxxx (11 رقم)" oninput="handlePhoneInput(this, 'phonePrimary-error')">
-                        <p id="phonePrimary-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ رقم التليفون يجب أن يكون 11 رقم بالضبط</p>
-                    </div>
-                    <div id="field-phoneSecondary">
-                        <div class="label-wrap"><span class="label-ar">رقم احتياطي</span><span class="label-en">Alt
-                                Phone</span></div>
-                        <input type="tel" id="phoneSecondary" name="phoneSecondary" maxlength="11" inputmode="numeric" class="input-modern text-left"
-                            dir="ltr" placeholder="01xxxxxxxxx (11 رقم)" oninput="handlePhoneInput(this, 'phoneSecondary-error', true)">
-                        <p id="phoneSecondary-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ رقم التليفون الاحتياطي يجب أن يكون 11 رقم بالضبط</p>
-                    </div>
-                    <div>
-                        <div class="label-wrap"><span class="label-ar">الجنس</span><span class="label-en">Gender</span>
-                        </div>
-                        <select id="gender" name="gender" required class="input-modern font-bold cursor-pointer">
-                            <option value="" disabled selected>اختر الجنس...</option>
-                            <option value="Male">ذكر | Male</option>
-                            <option value="Female">أنثى | Female</option>
-                        </select>
-                    </div>
-                    <div>
-                        <div class="label-wrap"><span class="label-ar">العنوان (اختياري)</span><span
-                                class="label-en">Address</span></div>
-                        <input type="text" id="address" name="address" class="input-modern"
-                            placeholder="القاهرة، مدينة نصر...">
-                    </div>
-                </div>
-
-                <!-- قسم فئات الكورسات -->
-                <div id="course-branch-box" class="hidden mt-6 section-box">
-                    <h3 class="text-md font-extrabold text-purple-300 mb-4 text-center tracking-wide">تفاصيل كورس
-                        التدريب</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="md:col-span-2">
-                            <div class="label-wrap"><span class="label-ar">اسم الكورس</span><span
-                                    class="label-en">Course Name</span></div>
-                            <input type="text" id="courseName" placeholder="اكتب اسم الكورس..." class="input-modern">
-                        </div>
-                        <div>
-                            <div class="label-wrap"><span class="label-ar">اسم ولي الأمر</span><span
-                                    class="label-en">Parent Name</span></div>
-                            <input type="text" id="parentName" placeholder="اسم ولي الأمر الكامل" class="input-modern">
-                        </div>
-                        <div>
-                            <div class="label-wrap"><span class="label-ar">رقم تليفون ولي الأمر</span><span
-                                    class="label-en">Parent Phone</span></div>
-                            <input type="tel" id="parentPhone" placeholder="01xxxxxxxxx" class="input-modern text-left"
-                                dir="ltr">
-                        </div>
-                        <div>
-                            <div class="label-wrap"><span class="label-ar">اسم المتدرب</span><span
-                                    class="label-en">Trainee Name</span></div>
-                            <input type="text" id="traineeName" placeholder="اسم المتدرب الثلاثي" class="input-modern">
-                        </div>
-                        <div>
-                            <div class="label-wrap"><span class="label-ar">رقم تليفون المتدرب</span><span
-                                    class="label-en">Trainee Phone</span></div>
-                            <input type="tel" id="traineePhone" placeholder="01xxxxxxxxx" class="input-modern text-left"
-                                dir="ltr">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- قسم الطلاب -->
-                <div id="student-branch-box" class="hidden mt-6 section-box">
-                    <div class="label-wrap"><span class="label-ar">المرحلة الدراسية</span><span class="label-en">Study
-                            Level</span></div>
-                    <select id="studyLevel" class="input-modern font-bold cursor-pointer"
-                        onchange="updateStudentLevel()">
-                        <option value="">اختر المرحلة الدراسية...</option>
-                        <option value="HighSchool">ثانوي</option>
-                        <option value="University">جامعة</option>
-                        <option value="OtherS">أخرى</option>
-                    </select>
-                    <div id="highschool-box" class="hidden mt-4">
-                        <select id="hsType" class="input-modern">
-                            <option value="علمي">علمي</option>
-                            <option value="أدبي">أدبي</option>
-                        </select>
-                    </div>
-                    <div id="university-box" class="hidden mt-4">
-                        <input type="text" id="facultyInput" placeholder="اكتب اسم كليتك وتخصصك" class="input-modern">
-                    </div>
-                    <div id="other-stud-box" class="hidden mt-4">
-                        <input type="text" id="otherStudInput" placeholder="اكتب مرحلتك الدراسية التفصيلية"
-                            class="input-modern">
-                    </div>
-                </div>
-
-                <!-- حقول ديناميكية -->
-                <div id="dynamic-field-box" class="hidden mt-6">
-                    <div class="label-wrap"><span id="dyn-ar" class="label-ar">اسم الكيان</span><span id="dyn-en"
-                            class="label-en">Entity Name</span></div>
-                    <input type="text" id="dynamicInfo" name="dynamicInfo" class="input-modern">
-                </div>
-
-                <!-- البريد الإلكتروني -->
-                <div id="email-box" class="mt-6 hidden">
-                    <div class="label-wrap"><span class="label-ar">البريد الإلكتروني</span><span class="label-en">Email
-                            Address</span></div>
-                    <input type="email" id="email" name="email" class="input-modern text-left" dir="ltr"
-                        placeholder="name@domain.com">
-                </div>
-
-                <!-- رسالة الخطأ -->
-                <div id="form-error-box" class="hidden mt-6 p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-bold text-center"></div>
-
-                <!-- زر الإرسال -->
-                <button type="submit" id="submit-btn"
-                    class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase">
-                    Complete Registration
-                </button>
-            </form>
-        </div>
-
-        <!-- شاشة النجاح -->
-        <div id="success-container" class="hidden p-8 sm:p-14 text-center bg-slate-950/90 text-white">
-            <div
-                class="w-20 h-20 bg-purple-500/20 border border-purple-500/40 text-purple-300 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-extrabold shadow-[0_0_40px_rgba(168,85,247,0.5)] animate-bounce">
-                ✓
-            </div>
-            <h2 class="text-3xl font-black mb-1 text-white">تم التسجيل بنجاح!</h2>
-            <p class="text-slate-400 text-sm mb-6">تم إصدار بطاقة العضوية الرقمية الخاصة بك</p>
-
-            <!-- Card 3D Wrapper -->
-            <div class="card-wrapper-3d">
-                <div class="card-ambient-glow"></div>
-
-                <div id="member-card" class="card-purple text-right">
-                    <!-- Hologram Light Layer -->
-                    <div class="card-hologram-overlay"></div>
-
-                    <div class="flex justify-between items-start mb-3 relative z-10">
-                        <span class="card-logo-text drop-shadow-md">SprintO</span>
-                        <span id="card-tier-text"
-                            class="bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/30 shadow-sm">
-                            Official Member
-                        </span>
-                    </div>
-
-                    <!-- Chip & Wireless Icon -->
-                    <div class="chip-nfc-container relative z-10">
-                        <div class="card-chip"></div>
-                        <svg class="nfc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" />
-                            <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" />
-                            <path d="M12 12H12.01" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                        </svg>
-                    </div>
-
-                    <div class="mb-5 relative z-10">
-                        <p id="card-membership-type"
-                            class="text-[11px] opacity-80 mb-0.5 uppercase font-extrabold tracking-wider"></p>
-                        <p id="card-english-name"></p>
-                    </div>
-
-                    <div class="flex justify-between items-end relative z-10">
-                        <div id="qrcode-container"></div>
-                        <div class="text-left">
-                            <p class="text-[10px] opacity-75 mb-0.5 uppercase font-bold tracking-widest">Member ID</p>
-                            <p id="display-code" class="text-3xl font-black tracking-wider font-mono drop-shadow-md">
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <button id="download-card-btn"
-                class="w-full max-w-sm mx-auto mt-8 btn-modern py-4 text-base font-bold shadow-2xl">
-                تحميل البطاقة كصورة
-            </button>
-
-            <div class="mt-6">
-                <button onclick="window.location.reload()"
-                    class="text-xs font-bold text-slate-500 hover:text-purple-400 transition-colors uppercase tracking-widest">
-                    + تسجيل جديد
-                </button>
-            </div>
-        </div>
+        <div id="app" class="px-5 sm:px-12 pb-12"></div>
     </div>
-
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-
-    <script>
-        // Splash Screen Auto Hide
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('splash-screen').classList.add('splash-hidden');
-            }, 2500);
-        });
-
-        let isSubmitting = false;
-        let isSubmitted = false;
-        const currentSubmissionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : ('sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10));
-
-        function normalizeDigits(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
-                .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
-        }
-
-
-        // ---------- Arabic -> Latin transliteration (deterministic) ----------
+<script>
+var CARD_TEMPLATE = "<div class=\"card-wrapper-3d\">\n                <div class=\"card-ambient-glow\"></div>\n\n                <div id=\"member-card\" class=\"card-purple text-right\">\n                    <!-- Hologram Light Layer -->\n                    <div class=\"card-hologram-overlay\"></div>\n\n                    <div class=\"flex justify-between items-start mb-3 relative z-10\">\n                        <span class=\"card-logo-text drop-shadow-md\">SprintO</span>\n                        <span id=\"card-tier-text\"\n                            class=\"bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/30 shadow-sm\">{{tier}}</span>\n                    </div>\n\n                    <!-- Chip & Wireless Icon -->\n                    <div class=\"chip-nfc-container relative z-10\">\n                        <div class=\"card-chip\"></div>\n                        <svg class=\"nfc-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                            <path d=\"M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4\" stroke=\"currentColor\"\n                                stroke-width=\"2.5\" stroke-linecap=\"round\" />\n                            <path d=\"M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8\" stroke=\"currentColor\"\n                                stroke-width=\"2.5\" stroke-linecap=\"round\" />\n                            <path d=\"M12 12H12.01\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" />\n                        </svg>\n                    </div>\n\n                    <div class=\"mb-5 relative z-10\">\n                        <p id=\"card-membership-type\"\n                            class=\"text-[11px] opacity-80 mb-0.5 uppercase font-extrabold tracking-wider\">{{type}}</p>\n                        <p id=\"card-english-name\">{{name}}</p>\n                    </div>\n\n                    <div class=\"flex justify-between items-end relative z-10\">\n                        <div id=\"qrcode-container\"></div>\n                        <div class=\"text-left\">\n                            <p class=\"text-[10px] opacity-75 mb-0.5 uppercase font-bold tracking-widest\">Member ID</p>\n                            <p id=\"display-code\" class=\"text-3xl font-black tracking-wider font-mono drop-shadow-md\">{{code}}</p>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            ";
+// ---------- Arabic -> Latin transliteration (deterministic) ----------
         const AR_NAME_PAIRS = [
             ['محمد','Mohamed'],['احمد','Ahmed'],['محمود','Mahmoud'],['مصطفي','Mostafa'],['يوسف','Yousef'],
             ['علي','Ali'],['حسن','Hassan'],['حسين','Hussein'],['ابراهيم','Ibrahim'],['اسماعيل','Ismail'],
@@ -807,378 +548,382 @@
             return false;
         }
 
-        function handleArabicNameInput(input) {
-            const raw = input.value;
-            const hasInvalidChars = /[^\u0621-\u064A\u0671-\u06D3\s]/.test(raw);
-            const errEl = document.getElementById('nameArabic-error');
-            if (hasInvalidChars) {
-                input.value = raw.replace(/[^\u0621-\u064A\u0671-\u06D3\s]/g, '');
-                errEl.innerText = '⚠️ أرجو إدخال الاسم باللغة العربية فقط';
-                errEl.classList.remove('hidden');
-                input.style.borderColor = '#ef4444';
-            } else {
-                errEl.classList.add('hidden');
-                input.style.borderColor = '';
-            }
-        }
+        
+(function () {
+"use strict";
+var CFG = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
+var ROLES = [
+  ["Student", "طالب | Student"], ["Course Student", "فئات الكورسات | Course Student"],
+  ["Freelancer", "مُستقل | Freelancer"], ["Start up", "شركة ناشئة | Start up"],
+  ["Company", "شركة | Company"], ["Trainer", "مُدرب | Trainer"],
+  ["Governmental organization", "مؤسسة حكومية | Gov"], ["Non governmental organization", "مؤسسة غير حكومية | NGO"],
+  ["Store", "متجر | Store"], ["Parent", "ولي أمر | Parent"], ["Other", "آخر | Other"]
+];
+var S = { token:null, refresh:null, exp:0, uid:null, phone:null, profile:null, card:null,
+          view:"signup", err:"", msg:"", busy:false, editing:false };
 
-        function handlePhoneInput(input, errorId, isOptional = false) {
-            const normalized = normalizeDigits(input.value).replace(/\D/g, '').slice(0, 11);
-            input.value = normalized;
-            const errEl = document.getElementById(errorId);
-            if (!errEl) return;
-            if (normalized.length === 0 && isOptional) {
-                errEl.classList.add('hidden');
-                input.style.borderColor = '';
-            } else if (normalized.length > 0 && normalized.length !== 11) {
-                errEl.classList.remove('hidden');
-                input.style.borderColor = '#ef4444';
-            } else {
-                errEl.classList.add('hidden');
-                input.style.borderColor = '';
-            }
-        }
+function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function digits(v){ return normalizeDigits(String(v||"")).replace(/\D/g,""); }
+function emailFor(phone){ return "p" + digits(phone) + "@visitors.sprinto.app"; }
+function tierOf(role){
+  if (["Company","Start up","Trainer","Store"].indexOf(role) !== -1) return "gold";
+  if (["Governmental organization","Non governmental organization"].indexOf(role) !== -1) return "silver";
+  return "purple";
+}
+function tierLabel(t){ return t === "gold" ? "GOLD MEMBER" : t === "silver" ? "SILVER MEMBER" : "OFFICIAL MEMBER"; }
+function roleLabel(role){ for (var i=0;i<ROLES.length;i++){ if (ROLES[i][0]===role) return ROLES[i][1].split(" | ")[1]; } return role; }
 
+function saveSession(d, phone){
+  S.token = d.access_token; S.refresh = d.refresh_token;
+  S.exp = Date.now() + (d.expires_in || 3600) * 1000;
+  S.uid = (d.user && d.user.id) || S.uid; S.phone = phone || S.phone;
+  try { localStorage.setItem("sprinto_session", JSON.stringify({ token:S.token, refresh:S.refresh, exp:S.exp, uid:S.uid, phone:S.phone })); } catch(e){}
+}
+function loadSession(){
+  try {
+    var d = JSON.parse(localStorage.getItem("sprinto_session") || "null");
+    if (d) { S.token=d.token; S.refresh=d.refresh; S.exp=d.exp||0; S.uid=d.uid; S.phone=d.phone; }
+  } catch(e){}
+}
+function clearSession(){
+  S.token=null; S.refresh=null; S.exp=0; S.uid=null; S.phone=null; S.profile=null; S.card=null; S.editing=false;
+  try { localStorage.removeItem("sprinto_session"); } catch(e){}
+}
+function authPost(path, body){
+  return fetch(CFG.url + "/auth/v1/" + path, {
+    method:"POST", headers:{ apikey:CFG.key, "Content-Type":"application/json" }, body: JSON.stringify(body)
+  }).then(function(r){
+    return r.text().then(function(t){
+      var j = {}; try { j = JSON.parse(t); } catch(e){}
+      if (!r.ok) { var e = new Error(j.error_description || j.msg || j.message || ("HTTP " + r.status)); e.status = r.status; e.code = j.error_code || j.code; throw e; }
+      return j;
+    });
+  });
+}
+function refreshToken(){
+  if (!S.refresh) return Promise.reject(new Error("انتهت الجلسة"));
+  return authPost("token?grant_type=refresh_token", { refresh_token: S.refresh }).then(function(d){ saveSession(d, S.phone); });
+}
+function api(path, opts){
+  opts = opts || {};
+  var tok = S.token || CFG.key;
+  var headers = { apikey: CFG.key, Authorization: "Bearer " + tok, "Content-Type": "application/json" };
+  if (opts.prefer) headers["Prefer"] = opts.prefer;
+  return fetch(CFG.url + "/rest/v1/" + path, { method: opts.method || "GET", headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined })
+    .then(function(r){
+      return r.text().then(function(t){
+        if (r.status === 401 && S.refresh) { return refreshToken().then(function(){ return api(path, opts); }); }
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch(e){ j = t; }
+        if (!r.ok) { var e = new Error((j && (j.message || j.hint)) || ("HTTP " + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+}
+function log(action, detail){
+  var body = { action: action, phone: digits((S.profile && S.profile.phone) || S.phone || ""), profile_id: S.uid || null,
+    detail: detail || null, path: location.pathname, user_agent: (navigator.userAgent || "").slice(0, 300) };
+  return api("activity_log", { method:"POST", prefer:"return:minimal".replace(":", "="), body: body }).catch(function(){});
+}
 
+function fieldSelect(id, label, opts, value){
+  return '<div><div class="label-wrap"><span class="label-ar">' + label + '</span></div>' +
+    '<select id="' + id + '" class="input-modern font-bold cursor-pointer">' +
+    opts.map(function(o){ return '<option value="' + esc(o[0]) + '"' + (o[0]===value?" selected":"") + '>' + esc(o[1]) + '</option>'; }).join("") +
+    "</select></div>";
+}
+function inputField(id, labelAr, labelEn, type, value, extra){
+  var ltr = (type === "tel" || type === "password" || type === "email");
+  return '<div><div class="label-wrap"><span class="label-ar">' + labelAr + '</span>' +
+    (labelEn ? '<span class="label-en">' + labelEn + "</span>" : "") + "</div>" +
+    '<input id="' + id + '" type="' + (type||"text") + '" class="input-modern' + (ltr ? ' text-left" dir="ltr' : '"') +
+    ' value="' + esc(value||"") + '" ' + (extra||"") + "></div>";
+}
 
-        function showFormError(msg) {
-            const box = document.getElementById('form-error-box');
-            box.innerText = '⚠️ ' + msg;
-            box.classList.remove('hidden');
-            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+function authView(){
+  var isUp = S.view === "signup";
+  var v = S.profile || {};
+  return '<div class="flex gap-2 mb-6 mt-2">' +
+      '<button type="button" data-act="tab" data-view="signup" class="flex-1 py-3 rounded-2xl font-black text-sm ' + (isUp ? "bg-[#813E98] text-white" : "bg-white/5 text-slate-300 border border-white/10") + '">حساب جديد</button>' +
+      '<button type="button" data-act="tab" data-view="signin" class="flex-1 py-3 rounded-2xl font-black text-sm ' + (!isUp ? "bg-[#813E98] text-white" : "bg-white/5 text-slate-300 border border-white/10") + '">دخول</button>' +
+    "</div>" +
+    (S.err ? '<div class="mb-4 p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-bold text-center">⚠️ ' + esc(S.err) + "</div>" : "") +
+    (S.msg ? '<div class="mb-4 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-bold text-center">' + esc(S.msg) + "</div>" : "") +
+    (isUp ? signupForm(v) : signinForm());
+}
 
-        function clearFormError() {
-            const box = document.getElementById('form-error-box');
-            box.classList.add('hidden');
-            box.innerText = '';
-        }
+function signinForm(){
+  return '<form data-act="signin">' +
+    '<p class="text-slate-400 text-sm text-center mb-6">دخول بحسابك — الموبايل وكلمة السر.</p>' +
+    inputField("in_phone", "رقم الموبايل", "Mobile", "tel", "", 'inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"') +
+    '<div class="mt-4">' + inputField("in_pass", "كلمة السر", "Password", "password", "", 'autocomplete="current-password"') + "</div>" +
+    '<button type="submit" class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + ">" + (S.busy ? "…" : "دخول") + "</button>" +
+    "</form>";
+}
 
-        // Interactive 3D Card Tilt Effect
-        const card = document.getElementById('member-card');
-        document.addEventListener('mousemove', (e) => {
-            if (!card || card.offsetParent === null) return;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
+function signupForm(v){
+  var role = v.role || "Student";
+  var isStudent = role === "Student", isCourse = role === "Course Student";
+  return '<form data-act="signup">' +
+    '<p class="text-slate-400 text-sm text-center mb-5">افتح حسابك في سبرينتو، وبطاقة العضوية بتطلعلك على طول.</p>' +
+    '<div class="mt-2">' + fieldSelect("roleDisplay", "نوع العضوية", ROLES, role) + "</div>" +
+    '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">' +
+      inputField("nameArabic", "الاسم بالكامل", "Ar Name", "text", v.name_ar || "", 'placeholder="الاسم الرباعي"') +
+      inputField("phonePrimary", "رقم التليفون", "Mobile", "tel", v.phone || "", 'inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx (11 رقم)"') +
+      inputField("phoneSecondary", "رقم احتياطي", "Alt Phone", "tel", v.phone2 || "", 'inputmode="numeric" maxlength="11" placeholder="اختياري"') +
+      inputField("pass", "كلمة السر", "Password", "password", "", 'autocomplete="new-password" placeholder="6 حروف على الأقل"') +
+      fieldSelect("gender", "الجنس", [["","اختر الجنس..."],["Male","ذكر | Male"],["Female","أنثى | Female"]], v.gender || "") +
+      inputField("address", "العنوان (اختياري)", "Address", "text", v.address || "", 'placeholder="القاهرة، مدينة نصر..."') +
+    "</div>" +
+    (isStudent ? '<div class="mt-5 section-box">' +
+      '<div class="label-wrap"><span class="label-ar">المرحلة الدراسية</span><span class="label-en">Study Level</span></div>' +
+      '<select id="studyLevel" class="input-modern font-bold cursor-pointer" onchange="window.__level()">' +
+        '<option value="">اختر المرحلة...</option>' +
+        '<option value="HighSchool">ثانوي</option><option value="University">جامعة</option><option value="OtherS">أخرى</option>' +
+      "</select>" +
+      '<div id="highschool-box" class="hidden mt-3"><select id="hsType" class="input-modern"><option value="علمي">علمي</option><option value="أدبي">أدبي</option></select></div>' +
+      '<div id="university-box" class="hidden mt-3"><input id="facultyInput" class="input-modern" placeholder="اكتب اسم كليتك وتخصصك"></div>' +
+      '<div id="other-stud-box" class="hidden mt-3"><input id="otherStudInput" class="input-modern" placeholder="اكتب مرحلتك الدراسية"></div>' +
+      "</div>" : "") +
+    (isCourse ? '<div class="mt-5 section-box">' +
+      '<h3 class="text-md font-extrabold text-purple-300 mb-3 text-center">تفاصيل الكورس</h3>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+        '<div class="md:col-span-2"><input id="courseName" class="input-modern" placeholder="اسم الكورس"></div>' +
+        '<input id="traineeName" class="input-modern" placeholder="اسم المتدرب">' +
+        '<input id="traineePhone" class="input-modern text-left" dir="ltr" placeholder="موبايل المتدرب">' +
+        '<input id="parentName" class="input-modern" placeholder="اسم ولي الأمر">' +
+        '<input id="parentPhone" class="input-modern text-left" dir="ltr" placeholder="موبايل ولي الأمر">' +
+      "</div></div>" : "") +
+    (role !== "Student" && role !== "Course Student" && role !== "Parent" ? '<div class="mt-5">' +
+      '<div class="label-wrap"><span class="label-ar">' + (role==="Freelancer" ? "مجال العمل" : role==="Trainer" ? "مجال التدريب" : "اسم الكيان") + '</span><span class="label-en">Details</span></div>' +
+      '<input id="dynamicInfo" class="input-modern" value="' + esc(v.dynamic_info||"") + '"></div>' : "") +
+    (role !== "Student" && role !== "Course Student" ? '<div class="mt-4">' + inputField("email", "البريد الإلكتروني (اختياري)", "Email", "email", v.email || "", 'placeholder="name@domain.com"') + "</div>" : "") +
+    '<button type="submit" class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + ">" + (S.busy ? "جاري الحفظ..." : "إنشاء الحساب واستلام البطاقة") + "</button>" +
+    '<p class="text-center text-[11px] text-slate-500 mt-4">الكود بيتكوّن من أول حرفين من اسمك بالإنجليزي + آخر 4 أرقام من موبايلك.</p>' +
+    "</form>";
+}
 
-            if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-                card.style.transform = `rotateY(${x / 12}deg) rotateX(${-y / 12}deg) scale(1.03)`;
-            } else {
-                card.style.transform = `rotateY(0deg) rotateX(0deg) scale(1)`;
-            }
-        });
+function accountView(){
+  var c = S.card, p = S.profile || {};
+  if (!c) {
+    return '<div class="text-center py-8"><p class="text-slate-300 font-bold mb-2">أهلاً ' + esc(p.full_name || "") + "</p>" +
+      '<p class="text-slate-500 text-sm mb-6">حسابك موجود، بس لسه مفيش بطاقة عضوية.</p>' +
+      '<button class="btn-modern w-full py-4 font-black" data-act="logout">خروج</button></div>';
+  }
+  if (S.editing) {
+    return '<div class="flex items-center justify-between mb-4"><h2 class="text-lg font-black">تعديل بياناتي</h2>' +
+      '<button class="text-xs font-bold text-slate-400" data-act="cancelEdit">إلغاء</button></div>' +
+      (S.err ? '<div class="mb-4 p-3 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-bold text-center">⚠️ ' + esc(S.err) + "</div>" : "") +
+      editForm(c);
+  }
+  return '<div class="text-center">' +
+      (S.msg ? '<div class="mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-bold">' + esc(S.msg) + "</div>" : "") +
+      '<div class="w-16 h-16 bg-purple-500/20 border border-purple-500/40 text-purple-300 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl font-extrabold">✓</div>' +
+      '<h2 class="text-2xl font-black mb-1">أهلاً ' + esc(p.full_name || "") + "</h2>" +
+      '<p class="text-slate-400 text-sm mb-6">دي بطاقة العضوية بتاعتك — محفوظة على حسابك.</p>' +
+    "</div>" +
+    cardMarkup(c) +
+    '<button id="download-card-btn" class="w-full mt-6 btn-modern py-4 text-base font-bold">تحميل البطاقة كصورة</button>' +
+    '<div class="grid grid-cols-2 gap-3 mt-3">' +
+      '<button class="btn-modern py-3 text-sm font-bold" data-act="edit">تعديل بياناتي</button>' +
+      '<button class="btn-modern py-3 text-sm font-bold" data-act="logout">خروج</button>' +
+    "</div>" +
+    '<div class="mt-6 text-right"><h3 class="text-sm font-black text-slate-300 mb-2">آخر أنشطتي</h3><div id="activity" class="text-xs text-slate-400 space-y-1">…</div></div>';
+}
 
-        function updateMainRole() {
-            const role = document.getElementById('roleDisplay').value;
-            const sBox = document.getElementById('student-branch-box');
-            const cBox = document.getElementById('course-branch-box');
-            const dBox = document.getElementById('dynamic-field-box');
-            const eBox = document.getElementById('email-box');
-            const arL = document.getElementById('dyn-ar');
-            const enL = document.getElementById('dyn-en');
+function cardMarkup(c){
+  return CARD_TEMPLATE
+    .replace("{{code}}", esc(c.code || ""))
+    .replace("{{name}}", esc(String(c.name_en || "").toUpperCase()))
+    .replace("{{type}}", esc(roleLabel(c.role) || "Member"))
+    .replace("{{tier}}", esc(tierLabel(c.tier)));
+}
 
-            const fieldArName = document.getElementById('field-nameArabic');
-            const fieldPhonePrimary = document.getElementById('field-phonePrimary');
-            const fieldPhoneSecondary = document.getElementById('field-phoneSecondary');
+function editForm(c){
+  var role = c.role || "Freelancer";
+  return '<form data-act="saveedit">' +
+    '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+      inputField("e_name", "الاسم بالكامل", "Ar Name", "text", c.name_ar || "") +
+      inputField("e_phone", "رقم الموبايل", "Mobile", "tel", c.phone || "", "readonly") +
+      inputField("e_phone2", "رقم احتياطي", "Alt Phone", "tel", c.phone2 || "") +
+      fieldSelect("e_gender", "الجنس", [["","—"],["Male","ذكر"],["Female","أنثى"]], c.gender || "") +
+      inputField("e_address", "العنوان", "Address", "text", c.address || "") +
+      inputField("e_email", "البريد الإلكتروني", "Email", "email", c.email || "") +
+    "</div>" +
+    '<div class="mt-4">' + fieldSelect("e_role", "نوع العضوية", ROLES, role) + "</div>" +
+    '<div class="mt-4">' + inputField("e_dynamic", "تفاصيل إضافية", "Details", "text", c.dynamic_info || "") + "</div>" +
+    '<button type="submit" class="w-full mt-6 btn-modern py-4 font-black"' + (S.busy?" disabled":"") + ">حفظ التعديلات</button>" +
+    '<p class="text-center text-[11px] text-slate-500 mt-3">الموبايل هو مفتاح حسابك، مش بيتغير من هنا.</p>' +
+    "</form>";
+}
 
-            sBox.classList.add('hidden');
-            cBox.classList.add('hidden');
-            dBox.classList.add('hidden');
-            eBox.classList.add('hidden');
+function render(){
+  var app = document.getElementById("app");
+  if (!app) return;
+  app.innerHTML = (S.token && S.view === "account") ? accountView() : authView();
+  if (S.token && S.view === "account" && S.card && !S.editing) {
+    var q = document.getElementById("qrcode-container");
+    if (q) { q.innerHTML = ""; try { new QRCode(q, { text: S.card.code, width: 75, height: 75, colorDark:"#0b0612", colorLight:"#ffffff" }); } catch(e){} }
+    var btn = document.getElementById("download-card-btn");
+    if (btn) btn.onclick = downloadCard;
+  }
+  window.__level = function(){
+    var l = document.getElementById("studyLevel").value;
+    ["highschool-box","university-box","other-stud-box"].forEach(function(id){
+      var el = document.getElementById(id); if (el) el.classList.add("hidden");
+    });
+    var map = { HighSchool:"highschool-box", University:"university-box", OtherS:"other-stud-box" };
+    var el = document.getElementById(map[l]); if (el) el.classList.remove("hidden");
+  };
+}
 
-            if (role === 'Course Student') {
-                fieldArName.classList.add('hidden');
-                fieldPhonePrimary.classList.add('hidden');
-                fieldPhoneSecondary.classList.add('hidden');
+function loadMine(){
+  return api("profiles?id=eq." + S.uid + "&select=*").then(function(rows){
+    S.profile = (rows && rows[0]) || null;
+    if (S.profile && S.profile.phone) S.phone = S.profile.phone;
+    return api("vip_cards?profile_id=eq." + S.uid + "&select=*&order=created_at.desc&limit=1");
+  }).then(function(cards){
+    S.card = (cards && cards[0]) || null;
+    S.view = "account"; render(); loadActivity();
+  }).catch(function(e){ S.err = e.message; render(); });
+}
+function loadActivity(){
+  if (!S.uid) return;
+  api("activity_log?profile_id=eq." + S.uid + "&select=action,created_at&order=created_at.desc&limit=8").then(function(rows){
+    var el = document.getElementById("activity");
+    if (!el) return;
+    var names = { signup:"فتح الحساب", signin:"تسجيل دخول", signout:"خروج", card_issued:"إصدار البطاقة", card_download:"تحميل البطاقة", card_view:"عرض البطاقة", profile_updated:"تعديل البيانات" };
+    el.innerHTML = (rows && rows.length) ? rows.map(function(r){
+      var d = r.created_at ? new Date(r.created_at).toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"}) : "";
+      return "<div class='flex justify-between gap-2'><span>" + esc(names[r.action] || r.action) + "</span><span class='text-slate-500'>" + esc(d) + "</span></div>";
+    }).join("") : "<div>لسه مفيش نشاط.</div>";
+  }).catch(function(){});
+}
 
-                document.getElementById('nameArabic').required = false;
-                document.getElementById('phonePrimary').required = false;
+function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+function collect(){
+  var role = val("roleDisplay") || "Student";
+  var f = { role: role, name_ar: val("nameArabic"), phone: digits(val("phonePrimary")), phone2: digits(val("phoneSecondary")),
+            password: val("pass"), gender: val("gender"), address: val("address"), email: val("email"),
+            dynamic: val("dynamicInfo"), course_name:"", parent_name:"", parent_phone:"", trainee_name:"", trainee_phone:"" };
+  if (role === "Student") {
+    var lvl = val("studyLevel");
+    if (lvl === "HighSchool") f.dynamic = "ثانوي - " + val("hsType");
+    else if (lvl === "University") f.dynamic = "جامعة - كلية " + val("facultyInput");
+    else if (lvl === "OtherS") f.dynamic = "طالب أخرى - " + val("otherStudInput");
+  }
+  if (role === "Course Student") {
+    f.course_name = val("courseName"); f.trainee_name = val("traineeName"); f.trainee_phone = digits(val("traineePhone"));
+    f.parent_name = val("parentName"); f.parent_phone = digits(val("parentPhone"));
+    if (!f.course_name || !f.trainee_name || !f.parent_phone) return { error: "استكمل بيانات الكورس والمتدرب وولي الأمر." };
+    f.name_ar = f.trainee_name;
+    if (!isPlausibleArabicName(f.trainee_name)) return { error: "اسم المتدرب مش مقبول — اكتب الاسم الحقيقي كامل." };
+  } else {
+    if (!isPlausibleArabicName(f.name_ar)) return { error: "الاسم مش مقبول — اكتب الاسم الحقيقي كامل (الاسم الأول والعائلة)." };
+  }
+  if (!/^01[0125][0-9]{8}$/.test(f.phone) || isJunkPhone(f.phone)) return { error: "رقم موبايل مصري صحيح (010/011/012/015 + 8 أرقام)، ومش رقم وهمي." };
+  if (f.phone2 && (!/^01[0125][0-9]{8}$/.test(f.phone2) || isJunkPhone(f.phone2))) return { error: "الرقم الاحتياطي مش صحيح." };
+  if (!f.gender) return { error: "اختر الجنس." };
+  if (f.password.length < 6) return { error: "كلمة السر 6 حروف على الأقل." };
+  return f;
+}
 
-                document.getElementById('courseName').required = true;
-                document.getElementById('parentName').required = true;
-                document.getElementById('parentPhone').required = true;
-                document.getElementById('traineeName').required = true;
-                document.getElementById('traineePhone').required = true;
+function doSignup(){
+  var f = collect();
+  if (f.error) { S.err = f.error; render(); return; }
+  S.err = ""; S.busy = true; render();
+  var nameEn = arabicToLatin(f.name_ar);
+  var code = makeCode(nameEn, f.phone);
+  var tier = tierOf(f.role);
+  authPost("signup", { email: emailFor(f.phone), password: f.password }).then(function(d){
+    if (!d.access_token) throw new Error("الحساب اتحفظ بس محتاج تأكيد — كلّم الاستقبال.");
+    saveSession(d, f.phone);
+    return api("profiles", { method:"POST", prefer:"return=minimal", body: { id: d.user.id, full_name: f.name_ar, phone: f.phone, email: f.email || null } })
+      .catch(function(e){ if (e.status !== 409) throw e; })
+      .then(function(){
+        return api("vip_cards", { method:"POST", prefer:"return=minimal", body: {
+          profile_id: d.user.id, name_ar: f.name_ar, name_en: nameEn.toUpperCase(), phone: f.phone, phone2: f.phone2 || null,
+          role: f.role, gender: f.gender, address: f.address || null, email: f.email || null,
+          dynamic_info: f.dynamic || null, course_name: f.course_name || null, parent_name: f.parent_name || null,
+          parent_phone: f.parent_phone || null, trainee_name: f.trainee_name || null, trainee_phone: f.trainee_phone || null,
+          tier: tier, code: code }});
+      })
+      .then(function(){ return log("signup", { role: f.role, code: code }); })
+      .then(function(){ return log("card_issued", { code: code, tier: tier }); })
+      .then(function(){ S.busy = false; S.msg = "تم إنشاء الحساب وإصدار البطاقة."; return loadMine(); });
+  }).catch(function(e){
+    S.busy = false;
+    S.err = /already|registered|exists/i.test(e.message + " " + (e.code||""))
+      ? "الرقم ده عليه حساب بالفعل — اضغط «دخول» واستخدم كلمة السر."
+      : (e.message || "حصل خطأ، جرّب تاني.");
+    render();
+  });
+}
 
-                cBox.classList.remove('hidden');
-            } else {
-                fieldArName.classList.remove('hidden');
-                fieldPhonePrimary.classList.remove('hidden');
-                fieldPhoneSecondary.classList.remove('hidden');
+function doSignin(){
+  var phone = digits(val("in_phone")), pw = val("in_pass");
+  if (!/^01[0125][0-9]{8}$/.test(phone)) { S.err = "اكتب رقم موبايل صحيح."; render(); return; }
+  if (!pw) { S.err = "اكتب كلمة السر."; render(); return; }
+  S.err = ""; S.busy = true; render();
+  authPost("token?grant_type=password", { email: emailFor(phone), password: pw }).then(function(d){
+    saveSession(d, phone);
+    return log("signin", {}).then(function(){ S.busy = false; return loadMine(); });
+  }).catch(function(e){
+    S.busy = false;
+    S.err = /Invalid login/i.test(e.message) ? "الرقم أو كلمة السر غلط." : (e.message || "تعذّر الدخول.");
+    render();
+  });
+}
 
-                document.getElementById('nameArabic').required = true;
-                document.getElementById('phonePrimary').required = true;
+function saveEdit(){
+  var body = { name_ar: val("e_name"), phone2: digits(val("e_phone2")) || null, gender: val("e_gender") || null,
+    address: val("e_address") || null, email: val("e_email") || null, role: val("e_role"), dynamic_info: val("e_dynamic") || null };
+  if (!isPlausibleArabicName(body.name_ar)) { S.err = "الاسم مش مقبول — اكتب الاسم الحقيقي كامل."; render(); return; }
+  body.name_en = arabicToLatin(body.name_ar).toUpperCase();
+  body.tier = tierOf(body.role);
+  S.busy = true; render();
+  api("vip_cards?id=eq." + S.card.id, { method:"PATCH", prefer:"return=minimal", body: body })
+    .then(function(){ return api("profiles?id=eq." + S.uid, { method:"PATCH", prefer:"return=minimal", body: { full_name: body.name_ar } }); })
+    .then(function(){ return log("profile_updated", { keys: Object.keys(body) }); })
+    .then(function(){ S.busy = false; S.editing = false; S.msg = "اتحفظ."; return loadMine(); })
+    .catch(function(e){ S.busy = false; S.err = e.message; render(); });
+}
 
-                document.getElementById('courseName').required = false;
-                document.getElementById('parentName').required = false;
-                document.getElementById('parentPhone').required = false;
-                document.getElementById('traineeName').required = false;
-                document.getElementById('traineePhone').required = false;
+function downloadCard(){
+  var el = document.getElementById("member-card");
+  if (!el || !window.html2canvas) { S.msg = "التحميل مش متاح دلوقتي."; render(); return; }
+  html2canvas(el, { scale: 3, backgroundColor: null }).then(function(canvas){
+    var a = document.createElement("a");
+    a.download = "SprintO_" + (S.card.code || "card") + ".png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    log("card_download", { code: S.card.code });
+    S.msg = "تم تحميل البطاقة."; render();
+  }).catch(function(){ S.msg = "مقدرناش نحمّل البطاقة."; render(); });
+}
 
-                if (role === 'Student') {
-                    sBox.classList.remove('hidden');
-                } else if (role === 'Other') {
-                    dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
-                    arL.innerText = 'وضح من فضلك'; enL.innerText = 'Please Specify';
-                } else if (role !== 'Parent') {
-                    dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
-                    arL.innerText = (role === 'Freelancer') ? 'مجال العمل' : (role === 'Trainer' ? 'مجال التدريب' : 'اسم الكيان');
-                    enL.innerText = (role === 'Freelancer') ? 'Profession' : (role === 'Trainer' ? 'Training Area' : 'Entity Name');
-                }
-                if (role !== 'Student') eBox.classList.remove('hidden');
-            }
-        }
+document.addEventListener("click", function(ev){
+  var el = ev.target.closest("[data-act]");
+  if (!el) return;
+  var act = el.getAttribute("data-act");
+  if (act === "tab") { S.view = el.getAttribute("data-view"); S.err = ""; S.msg = ""; render(); return; }
+  if (act === "logout") { log("signout", {}).then(function(){ clearSession(); S.view = "signin"; render(); }); return; }
+  if (act === "edit") { S.editing = true; S.err = ""; S.msg = ""; render(); return; }
+  if (act === "cancelEdit") { S.editing = false; S.err = ""; render(); return; }
+});
+document.addEventListener("submit", function(ev){
+  var f = ev.target, act = f.getAttribute("data-act");
+  if (!act) return;
+  ev.preventDefault();
+  if (act === "signup") doSignup();
+  else if (act === "signin") doSignin();
+  else if (act === "saveedit") saveEdit();
+});
 
-        function updateStudentLevel() {
-            const level = document.getElementById('studyLevel').value;
-            document.getElementById('highschool-box').classList.add('hidden');
-            document.getElementById('university-box').classList.add('hidden');
-            document.getElementById('other-stud-box').classList.add('hidden');
-            if (level === 'HighSchool') document.getElementById('highschool-box').classList.remove('hidden');
-            if (level === 'University') document.getElementById('university-box').classList.remove('hidden');
-            if (level === 'OtherS') document.getElementById('other-stud-box').classList.remove('hidden');
-        }
+loadSession();
+render();
+if (S.token) { loadMine(); }
+})();
 
-        async function handleFormSubmit(e) {
-            if (e && e.preventDefault) e.preventDefault();
-
-            // منع الإرسال المتكرر نهائياً
-            if (isSubmitting || isSubmitted) {
-                return false;
-            }
-
-            clearFormError();
-
-            const role = document.getElementById('roleDisplay').value;
-                        // الاسم بالإنجليزي بيتولد من العربي — مفيش إدخال من العميل
-
-            let nameArabic = document.getElementById('nameArabic').value.trim();
-            let phone = document.getElementById('phonePrimary').value.trim();
-            let phoneSecondary = document.getElementById('phoneSecondary').value.trim();
-            let dynamicInfo = document.getElementById('dynamicInfo').value.trim();
-            const gender = document.getElementById('gender').value;
-            const address = document.getElementById('address').value.trim();
-            const email = document.getElementById('email').value.trim();
-
-            let courseName = '', parentName = '', parentPhone = '', traineeName = '', traineePhone = '';
-
-            if (role === 'Course Student') {
-                courseName = document.getElementById('courseName').value.trim();
-                parentName = document.getElementById('parentName').value.trim();
-                parentPhone = document.getElementById('parentPhone').value.trim();
-                traineeName = document.getElementById('traineeName').value.trim();
-                traineePhone = document.getElementById('traineePhone').value.trim();
-
-                if (!courseName || !parentName || !parentPhone || !traineeName || !traineePhone) {
-                    showFormError('يرجى استكمال جميع بيانات الكورس والمتدرب وولي الأمر.');
-                    return false;
-                }
-                if (!/^[\u0621-\u064A\u0671-\u06D3\s]+$/.test(traineeName) || traineeName.replace(/\s/g, '').length < 2) {
-                    showFormError('أرجو إدخال اسم المتدرب باللغة العربية فقط.');
-                    document.getElementById('traineeName').focus();
-                    return false;
-                }
-
-                nameArabic = traineeName;
-                phone = parentPhone;
-                dynamicInfo = `الكورس: ${courseName} | ولي الأمر: ${parentName} (${parentPhone}) | المتدرب: ${traineeName} (${traineePhone})`;
-            } else {
-                const arErrorEl = document.getElementById('nameArabic-error');
-                if (!/^[\u0621-\u064A\u0671-\u06D3\s]+$/.test(nameArabic) || nameArabic.replace(/\s/g, '').length < 2) {
-                    arErrorEl.innerText = '⚠️ أرجو إدخال الاسم باللغة العربية فقط (حرفين على الأقل)';
-                    arErrorEl.classList.remove('hidden');
-                    document.getElementById('nameArabic').style.borderColor = '#ef4444';
-                    document.getElementById('nameArabic').focus();
-                    showFormError('أرجو إدخال الاسم بالكامل باللغة العربية فقط');
-                    return false;
-                }
-                arErrorEl.classList.add('hidden');
-                document.getElementById('nameArabic').style.borderColor = '';
-                if (role === 'Student') {
-                    const level = document.getElementById('studyLevel').value;
-                    if (level === 'HighSchool') dynamicInfo = "ثانوي - " + document.getElementById('hsType').value;
-                    else if (level === 'University') dynamicInfo = "جامعة - كلية " + document.getElementById('facultyInput').value;
-                    else if (level === 'OtherS') dynamicInfo = "طالب أخرى - " + document.getElementById('otherStudInput').value;
-                }
-            }
-
-            if (!isPlausibleArabicName(nameArabic)) {
-                showFormError('الاسم غير مقبول — اكتب الاسم الحقيقي كامل (الاسم الأول والعائلة على الأقل).');
-                return false;
-            }
-            if (!gender) {
-                showFormError('يرجى اختيار الجنس.');
-                document.getElementById('gender').focus();
-                return false;
-            }
-
-            // إجبار رقم التليفون على أن يكون 11 رقم بالضبط
-            const cleanPhoneDigits = normalizeDigits(phone).replace(/\D/g, '');
-            if (cleanPhoneDigits.length !== 11 || isJunkPhone(cleanPhoneDigits)) {
-                showFormError('يرجى إدخال رقم موبايل مصري صحيح (010 / 011 / 012 / 015 + 8 أرقام)، ومش رقم وهمي.');
-                const targetPhoneEl = (role === 'Course Student')
-                    ? document.getElementById('parentPhone')
-                    : document.getElementById('phonePrimary');
-                targetPhoneEl.style.borderColor = '#ef4444';
-                targetPhoneEl.focus();
-                return false;
-            }
-
-            if (phoneSecondary) {
-                const cleanSecDigits = normalizeDigits(phoneSecondary).replace(/\D/g, '');
-                if (cleanSecDigits.length !== 11 || isJunkPhone(cleanSecDigits)) {
-                    showFormError('رقم التليفون الاحتياطي مش صحيح.');
-                    document.getElementById('phoneSecondary').style.borderColor = '#ef4444';
-                    document.getElementById('phoneSecondary').focus();
-                    return false;
-                }
-            }
-
-            // الاسم بالإنجليزي: تحويل صوتي ثابت من العربي
-            const nameEn = arabicToLatin(nameArabic);
-            // توليد الكود بنفس الصيغة المعتمدة مع ضمان 4 أرقام بعد الداش
-            const cleanWords = nameEn.replace(/[^A-Za-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
-            const firstChar = (cleanWords[0]?.[0] || 'X').toUpperCase();
-            const secondChar = (cleanWords.length > 1 ? cleanWords[1][0] : (cleanWords[0]?.[1] || 'Y')).toUpperCase();
-            const lastFour = cleanPhoneDigits.slice(-4);
-            const code = `${firstChar}${secondChar}-${lastFour}`;
-
-            const timestamp = new Date().toISOString();
-
-            // قفل الزر فوراً لمنع الضغط المتكرر
-            isSubmitting = true;
-            const submitBtn = document.getElementById('submit-btn');
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-60', 'cursor-not-allowed', 'pointer-events-none');
-            submitBtn.innerText = 'جاري الحفظ... Saving...';
-
-            const payload = {
-                submissionId: currentSubmissionId,
-                timestamp,
-                customerCode: code,
-                role,
-                nameArabic,
-                nameEnglish: nameEn.toUpperCase(),
-                phonePrimary: normalizeDigits(phone).trim(),
-                phoneSecondary: normalizeDigits(phoneSecondary).trim(),
-                gender,
-                address,
-                email,
-                dynamicInfo,
-                courseName,
-                parentName,
-                parentPhone: normalizeDigits(parentPhone).trim(),
-                traineeName,
-                traineePhone: normalizeDigits(traineePhone).trim()
-            };
-
-            window.tempData = {
-                name: nameEn.toUpperCase(),
-                code: code,
-                roleLabel: document.getElementById('roleDisplay').options[document.getElementById('roleDisplay').selectedIndex].text.split(' | ')[1],
-                roleValue: role
-            };
-
-            try {
-                // Supabase بدل Google Apps Script — نفس الحقول ونفس الكود
-                const SUPA_URL = 'https://kkaqclszrwiawcevqhxo.supabase.co';
-                const SUPA_KEY = 'sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL';
-                const tier = ['Company', 'Start up', 'Trainer', 'Store'].includes(role) ? 'gold'
-                           : ['Governmental organization', 'Non governmental organization'].includes(role) ? 'silver'
-                           : 'purple';
-                const response = await fetch(SUPA_URL + '/rest/v1/vip_cards', {
-                    method: 'POST',
-                    headers: {
-                        'apikey': SUPA_KEY,
-                        'Authorization': 'Bearer ' + SUPA_KEY,
-                        'Content-Type': 'application/json',
-                        'Prefer': 'return=minimal'
-                    },
-                    body: JSON.stringify({
-                        submission_id: payload.submissionId,
-                        name_ar: payload.nameArabic,
-                        name_en: payload.nameEnglish,
-                        phone: payload.phonePrimary,
-                        phone2: payload.phoneSecondary || null,
-                        role: payload.role,
-                        gender: payload.gender,
-                        address: payload.address || null,
-                        email: payload.email || null,
-                        dynamic_info: payload.dynamicInfo || null,
-                        course_name: payload.courseName || null,
-                        parent_name: payload.parentName || null,
-                        parent_phone: payload.parentPhone || null,
-                        trainee_name: payload.traineeName || null,
-                        trainee_phone: payload.traineePhone || null,
-                        tier: tier,
-                        code: payload.customerCode
-                    })
-                });
-                if (!response.ok) {
-                    if (response.status === 409) {
-                        throw new Error('الرقم ده متسجل بالفعل. لو محتاج كودك تاني كلّم الاستقبال في المكان.');
-                    }
-                    let msg = 'تعذر حفظ البيانات، يرجى المحاولة مرة أخرى.';
-                    try {
-                        const j = await response.json();
-                        if (j && j.message) msg = j.message;
-                    } catch (e) {}
-                    throw new Error(msg);
-                }
-                window.tempData.tier = tier;
-                isSubmitted = true;
-                showSuccess();
-            } catch (err) {
-                isSubmitting = false;
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'pointer-events-none');
-                submitBtn.innerText = 'Complete Registration';
-                showFormError(err.message || 'حدث خطأ أثناء الاتصال بالخادم، يرجى المحاولة مرة أخرى.');
-            }
-
-            return false;
-        }
-
-        function showSuccess() {
-            document.getElementById('registration-form-container').classList.add('hidden');
-            document.getElementById('success-container').classList.remove('hidden');
-            const data = window.tempData;
-            const cardElement = document.getElementById('member-card');
-
-            document.getElementById('display-code').innerText = data.code;
-            document.getElementById('card-english-name').innerText = data.name;
-            document.getElementById('card-membership-type').innerText = data.roleLabel;
-
-            cardElement.className = "";
-            if (['Company', 'Start up', 'Trainer', 'Store'].includes(data.roleValue)) {
-                cardElement.classList.add('card-gold');
-                document.getElementById('card-tier-text').innerText = "GOLD MEMBER";
-            }
-            else if (['Governmental organization', 'Non governmental organization'].includes(data.roleValue)) {
-                cardElement.classList.add('card-silver');
-                document.getElementById('card-tier-text').innerText = "SILVER MEMBER";
-            }
-            else {
-                cardElement.classList.add('card-purple');
-                document.getElementById('card-tier-text').innerText = "OFFICIAL MEMBER";
-            }
-
-            document.getElementById("qrcode-container").innerHTML = "";
-            new QRCode(document.getElementById("qrcode-container"), { text: data.code, width: 75, height: 75, colorDark: "#0b0612", colorLight: "#ffffff" });
-
-            document.getElementById('download-card-btn').onclick = function () {
-                html2canvas(cardElement, { scale: 3, backgroundColor: null }).then(canvas => {
-                    const link = document.createElement('a');
-                    link.download = `SprintO_${data.code}.png`;
-                    link.href = canvas.toDataURL('image/png');
-                    link.click();
-                });
-            };
-        }
-
-        document.addEventListener('DOMContentLoaded', updateMainRole);
-    </script>
+</script>
 </body>
-
 </html>
