@@ -85,15 +85,17 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 
 const LANG = () => (window.I18N && I18N.lang) || "ar";
 const nm = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x.title_en || x.name_en || x.title_ar || x.name_ar || "");
+const DCOL = x => LANG() === "ar" ? (x.desc_ar || "") : (x["desc_" + LANG()] || x.desc_en || x.desc_ar || "");
+const TCOL = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x["title_" + LANG()] || x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
 
 sbGet("halls?select=*&order=sort.asc").then(rows=>{
   const list = rows.filter(x=>x.visible !== false);
   document.getElementById("grid").innerHTML = list.map(x=>`
     <article class="card"><div class="body">
-      <h3>${esc(nm(x))}</h3>
+      <h3>${esc(TCOL(x))}</h3>
       <p style="color:var(--brand); font-weight:800; margin:6px 0">${x.price ? money(x.price) + " جنيه" : "اسأل عن السعر"}</p>
-      <p>${esc(x.desc_ar)}</p>
+      <p>${esc(DCOL(x))}</p>
     </div></article>`).join("") || '<div class="empty-state">الاسعار بتتحدّث من لوحة التحكم.</div>';
 }).catch(()=>{ document.getElementById("grid").innerHTML='<div class="empty-state">مش قادرين نحمّل الاسعار دلوقتي.</div>'; });
 
