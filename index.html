@@ -397,11 +397,12 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 
 .lang-wrap{position:relative; margin-inline-start:8px}
 .lang-btn{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:8px 12px; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
+.lang-menu[hidden]{display:none !important}
 .lang-menu{position:absolute; inset-inline-end:0; top:calc(100% + 8px); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px; display:flex; flex-direction:column; min-width:150px; z-index:60; box-shadow:var(--shadow)}
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=16"></script>
+<script src="i18n.js?v=18"></script>
 </head>
 
 <body>
@@ -424,7 +425,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       </nav>
       <div class="lang-wrap">
         <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button>
-        <div class="lang-menu" id="langMenu" hidden>
+        <div class="lang-menu" id="langMenu" data-no-i18n hidden>
           <button data-lang="ar"><span>🇪🇬</span> العربية</button>
           <button data-lang="en"><span>🇬🇧</span> English</button>
           <button data-lang="zh"><span>🇨🇳</span> 中文</button>
@@ -996,14 +997,36 @@ const BRANDS = {
   coworking: { key:"coworking", ar:"Sprinto Co-working", en:"Co-working Space", logo:"logo-full.png",
     tag:"الشغل اليومي: مساحة مشتركة، مكاتب، كورسات وورش، وبوفيه في المكان.",
     tag_en:"Everyday work: shared desks, private offices, courses and a buffet in the space.",
+    tag_zh:"日常工作：共享工位、独立办公室、课程，以及场地内的自助餐。",
+    tag_ja:"毎日の仕事に：共有デスク、個室オフィス、コース、館内のビュッフェ。",
+    tag_hi:"रोज़ के काम के लिए: साझा डेस्क, निजी ऑफ़िस, कोर्स और परिसर में बुफ़े।",
     chips_en:["Shared area","Private offices","Courses","Wi-Fi & buffet"],
+    chips_zh:["共享区","独立办公室","课程","Wi-Fi 与自助餐"],
+    chips_ja:["共有エリア","個室オフィス","コース","Wi-Fi・ビュッフェ"],
+    chips_hi:["साझा क्षेत्र","निजी ऑफ़िस","कोर्स","वाई-फ़ाई और बुफ़े"],
     chips:["مساحة مشتركة","مكاتب خاصة","كورسات وورش","واي فاي وبوفيه"] },
   business: { key:"business", ar:"Sprinto Business Hub", en:"Business Hub", logo:"hub.png",
     tag:"نص الاجتماعات والشغل الرسمي: قاعات اجتماعات، قاعة محاضرات، ومكاتب بباب.",
     tag_en:"Meetings and formal work: meeting rooms, a lecture room and private offices.",
+    tag_zh:"会议与正式办公：会议室、讲堂和独立办公室。",
+    tag_ja:"会議とフォーマルな仕事に：会議室、講義室、個室オフィス。",
+    tag_hi:"मीटिंग और औपचारिक काम के लिए: मीटिंग रूम, लेक्चर रूम और निजी ऑफ़िस।",
     chips_en:["Meeting rooms","Lecture room","Private offices","Client reception"],
+    chips_zh:["会议室","讲堂","独立办公室","客户接待"],
+    chips_ja:["会議室","講義室","個室オフィス","受付"],
+    chips_hi:["मीटिंग रूम","लेक्चर रूम","निजी ऑफ़िस","क्लाइंट रिसेप्शन"],
     chips:["قاعات اجتماعات","قاعة محاضرات","مكاتب بباب","استقبال العملاء"] }
 };
+function brandTag(b){
+  const L = LANGX();
+  if (L === "ar") return b.tag;
+  return b["tag_" + L] || b.tag_en || b.tag;
+}
+function brandChips(b){
+  const L = LANGX();
+  if (L === "ar") return b.chips;
+  return b["chips_" + L] || b.chips_en || b.chips;
+}
 function brandOf(row){
   const b = String(row && row.brand || "").trim().toLowerCase();
   if (b === "business" || b === "hub" || b === "business hub") return "business";
@@ -1041,8 +1064,8 @@ function renderPublic(){
       return `<article class="brand-card ${k}">
         ${logo}
         <h3>${esc(b.ar)}<span class="bc-en">${esc(b.en)}</span></h3>
-        <p>${esc(LANGX() === "ar" ? b.tag : (b.tag_en || b.tag))}</p>
-        <div class="bc-list">${(LANGX() === "ar" ? b.chips : (b.chips_en || b.chips)).map(c=>`<span>${esc(c)}</span>`).join("")}</div>
+        <p>${esc(brandTag(b))}</p>
+        <div class="bc-list">${brandChips(b).map(c=>`<span>${esc(c)}</span>`).join("")}</div>
       </article>`;
     }).join("");
   }
