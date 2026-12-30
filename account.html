@@ -102,6 +102,24 @@
             color: #f1f5f9;
         }
 
+        .pf { display: flex; gap: 8px; align-items: stretch; }
+        .cc-btn { display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 16px;
+                  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+                  color: #f1f5f9; font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
+        .cc-btn:hover { background: rgba(255,255,255,0.12); }
+        .cc-flag { font-size: 1.15rem; line-height: 1; }
+        .cc-pop { position: fixed; inset: 0; background: rgba(6,2,12,0.72); z-index: 80; display: flex;
+                  align-items: center; justify-content: center; padding: 16px; }
+        .cc-pop.hidden { display: none; }
+        .cc-card { width: 100%; max-width: 460px; max-height: 80vh; display: flex; flex-direction: column;
+                   background: #17101f; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; overflow: hidden; }
+        .cc-search { width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.06); color: #fff;
+                     border: 0; outline: none; font-size: 0.95rem; }
+        .cc-items { overflow-y: auto; }
+        .cc-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 18px;
+                   background: none; border: 0; color: #e5e7eb; text-align: start; font-size: 0.95rem; }
+        .cc-item:hover, .cc-item.sel { background: rgba(129,62,152,0.35); }
+        .cc-item .d { margin-inline-start: auto; color: #a855f7; font-weight: 800; font-size: 0.85rem; }
         .label-en {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.7rem;
@@ -361,6 +379,7 @@
         <div id="app" class="px-5 sm:px-12 pb-12"></div>
     </div>
     <script src="i18n.js?v=16"></script>
+    <script src="countries.js?v=1"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
@@ -511,7 +530,7 @@ var S = { token:null, refresh:null, exp:0, uid:null, phone:null, profile:null, c
 
 function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function digits(v){ return normalizeDigits(String(v||"")).replace(/\D/g,""); }
-function emailFor(phone){ return "p" + digits(phone) + "@visitors.sprinto.app"; }
+function emailFor(phone){ return "p" + phLegacyLocal(phone) + "@visitors.sprinto.app"; }
 function tierOf(role){
   if (["Company","Start up","Trainer","Store"].indexOf(role) !== -1) return "gold";
   if (["Governmental organization","Non governmental organization"].indexOf(role) !== -1) return "silver";
@@ -601,7 +620,7 @@ function authView(){
 function signinForm(){
   return '<form data-act="signin">' +
     '<p class="text-slate-400 text-sm text-center mb-6">دخول بحسابك — الموبايل وكلمة السر.</p>' +
-    inputField("in_phone", "رقم الموبايل", "Mobile", "tel", "", 'inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"') +
+    phoneField("in_phone", "رقم الموبايل", true, "") +
     '<div class="mt-4">' + inputField("in_pass", "كلمة السر", "Password", "password", "", 'autocomplete="current-password"') + "</div>" +
     '<button type="submit" class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + ">" + (S.busy ? "…" : "دخول") + "</button>" +
     "</form>";
@@ -618,8 +637,8 @@ function signupForm(v){
       "</select></div>" +
     '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">' +
       inputField("nameArabic", "الاسم بالكامل *", "Ar Name", "text", v.name_ar || "", 'required placeholder="الاسم الرباعي"') +
-      inputField("phonePrimary", "رقم التليفون *", "Mobile", "tel", v.phone || "", 'required inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx (11 رقم)"') +
-      inputField("phoneSecondary", "رقم احتياطي (اختياري)", "Alt Phone", "tel", v.phone2 || "", 'inputmode="numeric" maxlength="11" placeholder="اختياري"') +
+      phoneField("phonePrimary", "رقم التليفون *", true, "") +
+      phoneField("phoneSecondary", "رقم احتياطي (اختياري)", false, "") +
       inputField("pass", "كلمة السر *", "Password", "password", "", 'required autocomplete="new-password" placeholder="6 حروف على الأقل"') +
       fieldSelect("gender", "الجنس *", [["","اختر الجنس..."],["Male","ذكر | Male"],["Female","أنثى | Female"]], v.gender || "") +
       inputField("address", "العنوان *", "Address", "text", v.address || "", 'required placeholder="العجمي، الإسكندرية..."') +
@@ -707,6 +726,116 @@ function editForm(c){
 }
 
 
+
+var PH = { iso: "EG", iso2: "EG" };
+function ccOf(iso){
+  var L = (window.COUNTRIES || []);
+  for (var i=0;i<L.length;i++) if (L[i][0]===iso) return L[i];
+  return L.filter(function(c){return c[0]==="EG";})[0] || ["EG","Egypt","مصر","+20","🇪🇬",[8,9,10],""];
+}
+function ccName(c){ return ((window.I18N && I18N.lang === "ar") ? (c[2] || c[1]) : c[1]); }
+function phNational(raw){ return digits(raw).replace(/^0+/, ""); }
+function phIntl(iso, raw){
+  var c = ccOf(iso), d = phNational(raw);
+  if (!d) return "";
+  return c[3] + d;
+}
+function phLegacyLocal(intl){
+  // the pre-change signup key: Egypt local form 01xxxxxxxxx, other numbers as typed digits
+  var d = digits(intl);
+  if (d.indexOf("20") === 0 && d.length === 12) return "0" + d.slice(2);
+  return d;
+}
+function phCheck(iso, raw){
+  var c = ccOf(iso), d = phNational(raw);
+  if (!d) return "empty";
+  if (c[5] && c[5].indexOf(d.length) === -1) return "length";
+  try { if (c[6] && !(new RegExp("^(?:" + c[6] + ")$")).test(d)) return "pattern"; } catch(e){}
+  return "";
+}
+function phErrMsg(iso){
+  var nm = ccName(ccOf(iso));
+  return (window.I18N && I18N.lang === "ar")
+    ? "رقم غير صحيح لـ " + nm + " — اكتبه من غير الصفر ومن غير كود الدولة."
+    : "That number is not valid for " + nm + " — enter it without the leading 0 or country code.";
+}
+function phHint(iso){
+  var c = ccOf(iso);
+  if (c[0] === "EG") return (window.I18N && I18N.lang === "ar") ? "10xxxxxxxx (10 أرقام)" : "10xxxxxxxx (10 digits)";
+  return (window.I18N && I18N.lang === "ar") ? "من غير الصفر ومن غير كود الدولة" : "without the leading 0 or country code";
+}
+function phoneField(id, label, required, value){
+  var iso = PH[id] || "EG", c = ccOf(iso);
+  return '<div><div class="label-wrap"><span class="label-ar">' + label + '</span></div>' +
+    '<div class="pf"><button type="button" class="cc-btn" data-cc="' + id + '"><span class="cc-flag">' + c[4] + '</span><span class="cc-dial">' + c[3] + '</span></button>' +
+    '<input id="' + id + '" type="tel" inputmode="numeric" dir="ltr" class="input-modern text-left' + '" value="' + esc(value || "") + '"' +
+    (required ? " required" : "") + ' placeholder="' + esc(phHint(iso)) + '" autocomplete="tel-national" data-ph="' + id + '"></div>' +
+    '<div class="text-[11px] mt-1 hidden" id="' + id + '-err" style="color:#fca5a5"></div></div>';
+}
+function openPicker(fieldId){
+  var L = window.COUNTRIES || [];
+  var old = document.getElementById("ccpop"); if (old) old.remove();
+  var box = document.createElement("div");
+  box.className = "cc-pop"; box.id = "ccpop";
+  box.innerHTML = '<div class="cc-card"><input class="cc-search" id="ccSearch" placeholder="' +
+      ((window.I18N && I18N.lang === "ar") ? "ابحث عن الدولة أو الكود" : "Search country or code") + '">' +
+      '<div class="cc-items" id="ccItems"></div></div>';
+  document.body.appendChild(box);
+  function paint(q){
+    q = (q || "").trim().toLowerCase();
+    var cur = PH[fieldId] || "EG";
+    var html = L.filter(function(c){
+      if (!q) return true;
+      return c[1].toLowerCase().indexOf(q) > -1 || (c[2] || "").indexOf(q) > -1 || c[0].toLowerCase() === q || c[3].indexOf(q) > -1;
+    }).slice(0, 300).map(function(c){
+      return '<button type="button" class="cc-item' + (c[0] === cur ? " sel" : "") + '" data-iso="' + c[0] + '">' +
+        '<span class="cc-flag">' + c[4] + '</span><span>' + esc(ccName(c)) + '</span><span class="d">' + c[3] + '</span></button>';
+    }).join("");
+    document.getElementById("ccItems").innerHTML = html || '<div class="p-4 text-slate-400 text-sm">—</div>';
+  }
+  paint("");
+  document.getElementById("ccSearch").addEventListener("input", function(e){ paint(e.target.value); });
+  document.getElementById("ccSearch").focus();
+  box.addEventListener("click", function(e){
+    if (e.target === box) { box.remove(); return; }
+    var b = e.target.closest("[data-iso]");
+    if (!b) return;
+    setCountry(fieldId, b.getAttribute("data-iso"));
+    box.remove();
+  });
+}
+function setCountry(fieldId, iso){
+  PH[fieldId] = iso;
+  var c = ccOf(iso);
+  document.querySelectorAll('[data-cc="' + fieldId + '"]').forEach(function(btn){
+    btn.querySelector(".cc-flag").textContent = c[4];
+    btn.querySelector(".cc-dial").textContent = c[3];
+  });
+  var inp = document.getElementById(fieldId);
+  if (inp) inp.setAttribute("placeholder", phHint(iso));
+  var err = document.getElementById(fieldId + "-err");
+  if (err) { err.classList.add("hidden"); err.textContent = ""; }
+}
+function phLiveCheck(inp){
+  var id = inp.id, iso = PH[id] || "EG";
+  var r = phCheck(iso, inp.value), err = document.getElementById(id + "-err");
+  if (!err) return;
+  var msg = "";
+  if (inp.value.trim() && r) msg = (window.I18N && I18N.lang === "ar")
+      ? "الرقم مش مطابق لصيغة " + ccName(ccOf(iso)) + " — اكتب الرقم من غير الصفر ومن غير كود الدولة."
+      : "This number does not match " + ccName(ccOf(iso)) + " — enter it without the leading 0 or country code.";
+  err.textContent = msg;
+  err.classList.toggle("hidden", !msg);
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-cc]");
+  if (b) { openPicker(b.getAttribute("data-cc")); return; }
+});
+document.addEventListener("input", function(e){
+  var t = e.target;
+  if (t && t.id && t.getAttribute("data-ph") === t.id) { phLiveCheck(t); }
+});
+
 function splitBilingual(root){
   if (!window.I18N || I18N.lang === "ar") return;
   var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n;
@@ -770,7 +899,9 @@ function loadActivity(){
 function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ""; }
 function collect(){
   var role = val("roleDisplay") || "Student";
-  var f = { role: role, name_ar: val("nameArabic"), phone: digits(val("phonePrimary")), phone2: digits(val("phoneSecondary")),
+  var f = { role: role, name_ar: val("nameArabic"),
+            phone: phIntl(PH.phonePrimary || "EG", val("phonePrimary")),
+            phone2: val("phoneSecondary") ? phIntl(PH.phoneSecondary || "EG", val("phoneSecondary")) : "",
             password: (val("pass") || (S.draft && S.draft.password) || ""), gender: val("gender"), address: val("address"), email: val("email"),
             dynamic: val("dynamicInfo"), course_name:"", parent_name:"", parent_phone:"", trainee_name:"", trainee_phone:"" };
   if (role === "Student") {
@@ -788,8 +919,10 @@ function collect(){
   } else {
     if (!isPlausibleArabicName(f.name_ar)) return { error: "الاسم مش مقبول — اكتب الاسم الحقيقي كامل (الاسم الأول والعائلة)." };
   }
-  if (!/^01[0125][0-9]{8}$/.test(f.phone) || isJunkPhone(f.phone)) return { error: "رقم موبايل مصري صحيح (010/011/012/015 + 8 أرقام)، ومش رقم وهمي." };
-  if (f.phone2 && (!/^01[0125][0-9]{8}$/.test(f.phone2) || isJunkPhone(f.phone2))) return { error: "الرقم الاحتياطي مش صحيح." };
+  var phIso = PH.phonePrimary || "EG", ph2Iso = PH.phoneSecondary || "EG";
+  if (phCheck(phIso, val("phonePrimary"))) return { error: phErrMsg(phIso) };
+  if (isJunkPhone(phNational(val("phonePrimary")))) return { error: "رقم موبايل مصري صحيح (010/011/012/015 + 8 أرقام)، ومش رقم وهمي." };
+  if (val("phoneSecondary") && phCheck(ph2Iso, val("phoneSecondary"))) return { error: "الرقم الاحتياطي مش صحيح." };
   if (!f.gender) return { error: "اختر الجنس." };
   if (!f.address || f.address.length < 5) return { error: "اكتب العنوان بالتفصيل." };
   if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email)) return { error: "اكتب بريد إلكتروني صحيح أو اتركه فاضي." };
@@ -808,7 +941,10 @@ function doSignup(){
   var nameEn = arabicToLatin(f.name_ar);
   var code = makeCode(nameEn, f.phone);
   var tier = tierOf(f.role);
-  authPost("signup", { email: emailFor(f.phone), password: f.password }).then(function(d){
+  api("profiles?phone=eq." + encodeURIComponent(f.phone) + "&select=id").then(function(rows){
+    if (rows && rows.length) { var e2 = new Error("already registered"); e2.code = "already"; throw e2; }
+    return authPost("signup", { email: emailFor(f.phone), password: f.password });
+  }).then(function(d){
     if (!d.access_token) throw new Error("الحساب اتحفظ بس محتاج تأكيد — كلّم الاستقبال.");
     saveSession(d, f.phone);
     return api("profiles", { method:"POST", prefer:"return=minimal", body: { id: d.user.id, full_name: f.name_ar, phone: f.phone, email: f.email || null } })
@@ -837,8 +973,9 @@ function doSignup(){
 }
 
 function doSignin(){
-  var phone = digits(val("in_phone")), pw = val("in_pass");
-  if (!/^01[0125][0-9]{8}$/.test(phone)) { S.err = "اكتب رقم موبايل صحيح."; render(); return; }
+  var signIso = PH.in_phone || "EG";
+  var phone = phIntl(signIso, val("in_phone")), pw = val("in_pass");
+  if (phCheck(signIso, val("in_phone"))) { S.err = phErrMsg(signIso); render(); return; }
   if (!pw) { S.err = "اكتب كلمة السر."; render(); return; }
   S.err = ""; S.busy = true; render();
   authPost("token?grant_type=password", { email: emailFor(phone), password: pw }).then(function(d){
