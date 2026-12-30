@@ -206,7 +206,7 @@
       "hero.business.desc":"نص الاجتماعات والشغل الرسمي: قاعات اجتماعات، قاعة محاضرات، ومكاتب باب.",
       "hero.hub":"Business HUB","hero.rating":"تقييم على جوجل",
       "sec.services":"الخدمات","sec.halls":"القاعات","sec.courses":"الكورسات","sec.buffet":"البوفيه",
-      "sec.prices":"الأسعار","sec.events":"الأكتيفيتي والإيفنتس","sec.about":"عن المكان","sec.contact":"تواصل",
+      "sec.prices":"الأسعار","sec.events":"الفعاليات","sec.about":"عن المكان","sec.contact":"تواصل",
       "sec.services.lead":"كل اللي بنقدّمه في المكان، بالتفصيل.",
       "sec.halls.lead":"القاعات بمساحاتها وإمكاناتها وصورها.",
       "sec.courses.lead":"الكورسات والورش المتاحة، وكل كورس بيفتح صفحته.",
