@@ -27,7 +27,7 @@
       <a class="brand" href="index.html" aria-label="Sprinto CoWorking Space">
         <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space">
       </a>
-      <nav class="nav-links" id="navLinks"><a href="index.html" data-i18n="nav.home">الرئيسية</a><a href="services.html" data-i18n="nav.services">الخدمات</a><a href="halls.html" data-i18n="nav.halls">القاعات</a><a href="courses.html" data-i18n="nav.courses">الكورسات</a><a href="events.html" data-i18n="nav.events">الأكتيفيتي</a><a href="prices.html" data-i18n="nav.prices">الأسعار</a><a href="account.html" data-i18n="nav.account">حسابي</a></nav><div class="lang-wrap"><button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button><div class="lang-menu" id="langMenu" hidden><button data-lang="ar"><span>🇪🇬</span> العربية</button><button data-lang="en"><span>🇬🇧</span> English</button><button data-lang="zh"><span>🇨🇳</span> 中文</button><button data-lang="ja"><span>🇯🇵</span> 日本語</button><button data-lang="hi"><span>🇮🇳</span> हिन्दी</button></div></div>
+      <nav class="nav-links" id="navLinks"><a href="index.html" data-i18n="nav.home">الرئيسية</a><a href="services.html" data-i18n="nav.services">الخدمات</a><a href="halls.html" data-i18n="nav.halls">القاعات</a><a href="courses.html" data-i18n="nav.courses">الكورسات</a><a href="events.html" data-i18n="nav.events">الأكتيفيتي</a><a href="prices.html" data-i18n="nav.prices">الأسعار</a><a href="account.html" data-i18n="nav.account">حسابي</a></nav><div class="lang-wrap"><button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button><div class="lang-menu" id="langMenu" data-no-i18n hidden><button data-lang="ar"><span>🇪🇬</span> العربية</button><button data-lang="en"><span>🇬🇧</span> English</button><button data-lang="zh"><span>🇨🇳</span> 中文</button><button data-lang="ja"><span>🇯🇵</span> 日本語</button><button data-lang="hi"><span>🇮🇳</span> हिन्दी</button></div></div>
       <div class="nav-tools">
 
         <a class="btn btn-primary" href="account.html" data-i18n="cta.join">انضم لعيلة سبرينتو</a>
@@ -72,7 +72,7 @@
       </div>
     </div>
   </footer>
-<script src="i18n.js?v=16"></script>
+<script src="i18n.js?v=18"></script>
 <script>(function(){var f={ar:"\uD83C\uDDEA\uD83C\uDDEA",en:"\uD83C\uDDEC\uD83C\uDDE7",zh:"\uD83C\uDDE8\uD83C\uDDF3",ja:"\uD83C\uDDEF\uD83C\uDDF5",hi:"\uD83C\uDDEE\uD83C\uDDF3"};function wire(){var b=document.getElementById("langBtn"),m=document.getElementById("langMenu"),fl=document.getElementById("langFlag");if(!b||!m)return;b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;});document.addEventListener("click",function(){m.hidden=true;});m.addEventListener("click",function(e){var t=e.target.closest("[data-lang]");if(!t)return;I18N.setLang(t.getAttribute("data-lang"));m.hidden=true;if(fl)fl.textContent=f[I18N.lang]||"";});document.addEventListener("i18n:changed",function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});I18N.init().then(function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});}wire();})();</script>
 <script>
 const SB = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
