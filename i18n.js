@@ -4,6 +4,7 @@
     ar: {
       "acc.verify.title":"تأكيد البريد",
       "acc.verify.sent":"بعتنالك كود 6 أرقام على البريد",
+      "acc.verify.spam":"الكود بيوصل في خلال دقيقة. لو مش لاقيه، بص في فولدر الـ Spam وعلّمه «مش سبام».",
       "acc.verify.code":"كود التأكيد",
       "acc.verify.btn":"تأكيد",
       "acc.verify.resend":"ابعث الكود تاني",
@@ -218,6 +219,7 @@
     en: {
       "acc.verify.title":"Confirm your email",
       "acc.verify.sent":"We sent a 6-digit code to",
+      "acc.verify.spam":"The code arrives within a minute. If you cannot find it, check your Spam folder and mark the message as not spam.",
       "acc.verify.code":"Verification code",
       "acc.verify.btn":"Confirm",
       "acc.verify.resend":"Send the code again",
@@ -432,6 +434,7 @@
     zh: {
       "acc.verify.title":"确认邮箱",
       "acc.verify.sent":"我们已发送 6 位验证码到",
+      "acc.verify.spam":"验证码会在一分钟内到达。如果找不到，请查看垃圾邮件文件夹，并将该邮件标记为非垃圾邮件。",
       "acc.verify.code":"验证码",
       "acc.verify.btn":"确认",
       "acc.verify.resend":"重新发送验证码",
@@ -646,6 +649,7 @@
     ja: {
       "acc.verify.title":"メールの確認",
       "acc.verify.sent":"6桁のコードを送信しました：",
+      "acc.verify.spam":"コードは1分ほどで届きます。見つからない場合は迷惑メールフォルダーを確認し、迷惑メールではないとマークしてください。",
       "acc.verify.code":"確認コード",
       "acc.verify.btn":"確認する",
       "acc.verify.resend":"コードを再送",
@@ -860,6 +864,7 @@
     hi: {
       "acc.verify.title":"ईमेल की पुष्टि",
       "acc.verify.sent":"6 अंकों का कोड भेजा गया:",
+      "acc.verify.spam":"कोड एक मिनट में पहुँच जाता है। अगर न मिले तो स्पैम फ़ोल्डर देखें और उस मेल को स्पैम नहीं बताएँ।",
       "acc.verify.code":"सत्यापन कोड",
       "acc.verify.btn":"पुष्टि करें",
       "acc.verify.resend":"कोड फिर भेजें",
