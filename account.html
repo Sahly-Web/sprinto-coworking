@@ -989,7 +989,7 @@ function verifyView(){
     (S.err ? '<div class="mb-4 p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-bold text-center">⚠️ ' + esc(S.err) + '</div>' : "") +
     '<form data-act="verify">' +
       '<div class="label-wrap"><span class="label-ar" data-i18n="acc.verify.code">كود التأكيد</span></div>' +
-      '<input id="otpCode" class="input-modern text-center text-2xl tracking-[0.4em] font-black" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="123456">' +
+      '<input id="otpCode" class="input-modern text-center text-2xl tracking-[0.4em] font-black" inputmode="numeric" maxlength="10" autocomplete="one-time-code" dir="ltr" placeholder="123456">' +
       '<button type="submit" class="w-full mt-6 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + '>' + (S.busy ? "…" : (window.I18N ? I18N.t("acc.verify.btn") : "تأكيد")) + '</button>' +
     '</form>' +
     '<button class="w-full mt-3 text-xs font-bold text-slate-400" data-act="resend" type="button" data-i18n="acc.verify.resend">ابعث الكود تاني</button>' +
@@ -1000,7 +1000,7 @@ function doVerify(){
   var p = S.pending;
   if (!p) { S.view = "signup"; render(); return; }
   var code = (val("otpCode") || "").replace(/\D/g, "");
-  if (code.length !== 6) { S.err = "اكتب الـ 6 أرقام اللي وصلوا على البريد."; render(); return; }
+  if (code.length < 6 || code.length > 10) { S.err = "اكتب الكود اللي وصل على البريد (6 أرقام أو أكتر)."; render(); return; }
   S.err = ""; S.busy = true; render();
   authPost("verify", { type: "signup", email: p.authEmail || p.email, token: code }).then(function(d){
     if (!d.access_token) throw new Error("الكود مش مقبول — جرّب تاني أو ابعته من جديد.");
