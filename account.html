@@ -969,19 +969,18 @@ function doSignup(){
 
 function finishSignup(d, f, nameEn, code, tier){
   saveSession(d, f.phone);
-  var issued = code;
   return api("profiles", { method:"POST", prefer:"return=minimal", body: { id: d.user.id, full_name: f.name_ar, phone: f.phone, email: f.email || null } })
       .catch(function(e){ if (e.status !== 409) throw e; })
       .then(function(){
-        return api("vip_cards", { method:"POST", prefer:"return=representation", body: {
+        return api("vip_cards", { method:"POST", prefer:"return=minimal", body: {
           profile_id: d.user.id, name_ar: f.name_ar, name_en: nameEn.toUpperCase(), phone: f.phone, phone2: f.phone2 || null,
           role: f.role, gender: f.gender, address: f.address || null, email: f.email || null,
           dynamic_info: f.dynamic || null, course_name: f.course_name || null, parent_name: f.parent_name || null,
           parent_phone: f.parent_phone || null, trainee_name: f.trainee_name || null, trainee_phone: f.trainee_phone || null,
-          tier: tier }});
+          tier: tier, code: code }});
       })
-      .then(function(rows){ if (rows && rows[0] && rows[0].code) issued = rows[0].code; return log("signup", { role: f.role, code: issued }); })
-      .then(function(){ return log("card_issued", { code: issued, tier: tier }); })
+      .then(function(){ return log("signup", { role: f.role, code: code }); })
+      .then(function(){ return log("card_issued", { code: code, tier: tier }); })
       .then(function(){ S.busy = false; S.msg = "تم إنشاء الحساب وإصدار البطاقة."; return loadMine(); })
       .catch(function(e){ S.busy = false; S.err = (e && e.message) || "حصل خطأ، جرّب تاني."; render(); });
 }
