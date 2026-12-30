@@ -1130,7 +1130,7 @@
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let n;
       while ((n = w.nextNode())) {
-        if (n.parentElement && n.parentElement.closest("[data-no-i18n]")) continue;
+        if (n.parentElement && n.parentElement.closest("[data-no-i18n], .lang-menu, #langMenu")) continue;
         let o = orig.get(n);
         const cur = n.nodeValue;
         if (o === undefined) {
