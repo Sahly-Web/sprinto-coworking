@@ -213,6 +213,8 @@ section.band{padding:64px 0; border-top:1px solid var(--line)}
 .price-card .btn{margin-top:auto}
 
 /* buffet */
+.rating-strip a{color:inherit; text-decoration:none; border-bottom:1px solid rgba(242,201,76,.55)}
+.rating-strip a:hover{border-bottom-color:var(--brand)}
 .rating-strip{margin:18px auto 0; text-align:center; font-weight:800; color:var(--text); font-size:14.5px}
 .svc-list{display:grid; gap:0; border-top:1px solid var(--line)}
 .svc-row{display:flex; justify-content:space-between; gap:18px; align-items:baseline; padding:15px 4px; border-bottom:1px solid var(--line)}
@@ -451,7 +453,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       </div>
       <div class="brand-split" id="brandSplit"></div>
       <div class="wrap">
-        <div class="rating-strip" id="ratingStrip"><span data-i18n="hero.rating.line">4.8 من 95 تقييم على جوجل</span></div>
+        <div class="rating-strip" id="ratingStrip"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt" target="_blank" rel="noopener" data-i18n="hero.rating.line">4.8 من 95 تقييم على جوجل</a></div>
       </div>
     </section>
 
@@ -496,7 +498,18 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         </div>
         <div class="brand-tabs" id="svcTabs"></div>
         <p class="brand-note" id="svcNote"></p>
-        <div class="grid g3" id="servicesGrid"></div>
+        <div class="grid g3" id="servicesGrid">
+          <div class="svc-list">
+            <div class="svc-row"><b>مساحة مشتركة</b><span>طاولات مشتركة وكراسي مريحة وإنترنت سريع طول اليوم.</span></div>
+            <div class="svc-row"><b>مكاتب خاصة</b><span>مكتب خاص بباب وقفل، مناسب للمستقلين والشركات الناشئة.</span></div>
+            <div class="svc-row"><b>قاعات اجتماعات</b><span>قاعات مغلقة لاجتماعات العمل ومقابلات العملاء.</span></div>
+            <div class="svc-row"><b>قاعات محاضرات</b><span>قاعة مجهزة للمحاضرات والكورسات والورش.</span></div>
+            <div class="svc-row"><b>مكتبات عمل</b><span>مكتبة ومصادر ومساحة هادية للشغل والقراءة.</span></div>
+            <div class="svc-row"><b>مساحة للمذاكرة</b><span>مساحة هادية مخصصة للمذاكرة والتركيز.</span></div>
+            <div class="svc-row"><b>بوفيه</b><span>قهوة ومشروبات وحلويات في المكان طول اليوم.</span></div>
+            <div class="svc-row"><b>كورسات وورش</b><span>كورسات وورش بالتعاون مع أكاديميات ومدربين.</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -511,7 +524,13 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
           </div>
         </div>
         <div class="brand-tabs" id="hallTabs"></div>
-        <div class="grid g3" id="hallsGrid"></div>
+        <div class="grid g3" id="hallsGrid">
+          <article class="card hall"><div class="body"><h3>Shared Area</h3><p>المساحة المشتركة للشغل اليومي.</p></div></article>
+          <article class="card hall"><div class="body"><h3>Private Office</h3><p>مكتب خاص بباب، متاح للإيجار الشهري.</p></div></article>
+          <article class="card hall"><div class="body"><h3>Meeting Room</h3><p>قاعة اجتماعات مغلقة.</p></div></article>
+          <article class="card hall"><div class="body"><h3>Lecture Room</h3><p>قاعة المحاضرات والتدريب.</p></div></article>
+          <article class="card hall"><div class="body"><h3>الجلسة العربية</h3><p>قعدة عربية للشغل الجماعي والاستراحة.</p></div></article>
+        </div>
       </div>
     </section>
 
@@ -525,7 +544,14 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <p data-i18n="lead.courses">بالشراكة مع أكاديميات ومدربين — من داخل المكان.</p>
           </div>
         </div>
-        <div class="grid g3" id="coursesGrid"></div>
+        <div class="grid g3" id="coursesGrid">
+          <article class="card"><div class="body"><h3>Robotics</h3><p>Sprinto Courses</p></div></article>
+          <article class="card"><div class="body"><h3>Marketing</h3><p>Sprinto Courses</p></div></article>
+          <article class="card"><div class="body"><h3>Graphic Design</h3><p>Sprinto Courses</p></div></article>
+          <article class="card"><div class="body"><h3>Photoshop</h3><p>Sprinto Courses</p></div></article>
+          <article class="card"><div class="body"><h3>Photography</h3><p>Sprinto Courses</p></div></article>
+          <article class="card"><div class="body"><h3>Microsoft Skills</h3><p>Sprinto Courses</p></div></article>
+        </div>
       </div>
     </section>
 
@@ -555,7 +581,11 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <p data-i18n="lead.prices">الأسعار المنشورة للمساحة. أي عرض أو خصم جديد بيتحدّث من لوحة التحكم.</p>
           </div>
         </div>
-        <div class="grid g3" id="pricingGrid"></div>
+        <div class="grid g3" id="pricingGrid">
+          <article class="card"><div class="body"><h3>تذكرة اليوم</h3><p><b>35</b> ج.م / اليوم</p><p>واي فاي سريع مجاني، بوفيه ومشروبات، مساحة كووركينج مريحة، من غير التزام شهري.</p></div></article>
+          <article class="card"><div class="body"><h3>مكتب خاص</h3><p><b>1000</b> ج.م / شهر</p><p>800 ج.م/شهر عند الحجز 3 شهور. مكتب بباب وقفل، مناسب للمستقلين والشركات.</p></div></article>
+          <article class="card"><div class="body"><h3>قاعات وكورسات</h3><p>حسب الطلب</p><p>قاعات اجتماعات مغلقة، قاعة محاضرات وتدريب، كورسات وورش. أسعار حسب المدة وعدد الأفراد.</p></div></article>
+        </div>
       </div>
     </section>
 
@@ -646,10 +676,10 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         <div class="contact-grid">
           <div>
             <ul class="info-list">
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.addr">العنوان</b><small id="infoAddress"></small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><small id="infoPhone"></small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.addr">العنوان</b><small id="infoAddress">العجمي، أبو يوسف، عمارة البيت الأبيض، الدور الثاني، بجوار مدرسة الأورمان — الإسكندرية</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><small id="infoPhone">01272955838</small></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.land">خط أرضي</b><small>03 43 89 792</small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c.hours">المواعيد</b><small id="infoHours"></small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c.hours">المواعيد</b><small id="infoHours">8 الصبح – 10 بالليل، كل يوم</small></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small data-i18n="c.addr">طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
             </ul>
             <div class="map">
@@ -1071,11 +1101,13 @@ function renderPublic(){
   }
   document.body.setAttribute("data-brand", STATE.brand);
   // services
-  $("#servicesGrid").innerHTML = `<div class="svc-list">` + visible(d.services).map(x=>`
+  const svcRows = visible(d.services);
+  if (svcRows.length) $("#servicesGrid").innerHTML = `<div class="svc-list">` + svcRows.map(x=>`
     <div class="svc-row"><b>${esc(TCOL(x))}</b><span>${esc(DCOL(x))}</span></div>`).join("") + `</div>`;
 
   // halls
-  $("#hallsGrid").innerHTML = visible(d.halls).map(x=>`
+  const hallRows = visible(d.halls);
+  if (hallRows.length) $("#hallsGrid").innerHTML = hallRows.map(x=>`
     <article class="card hall">
       <div class="ph">${safeUrl(x.image_url)
         ? `<img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.name_ar)}" loading="lazy">`
@@ -1089,7 +1121,7 @@ function renderPublic(){
 
   // courses
   const cs = visible(d.courses);
-  $("#coursesGrid").innerHTML = cs.map(x=>`
+  if (cs.length) $("#coursesGrid").innerHTML = cs.map(x=>`
     <article class="card">
       ${safeUrl(x.image_url)?`<div style="margin:-22px -22px 16px; border-radius:16px 16px 0 0; overflow:hidden"><img src="${esc(safeUrl(x.image_url))}" alt="${esc(TCOL(x))}" style="height:150px; width:100%; object-fit:cover" loading="lazy"></div>`:""}
       <h3>${esc(TCOL(x))}</h3>
@@ -1099,7 +1131,7 @@ function renderPublic(){
         ${x.duration?`<span>⏱ ${esc(x.duration)}</span>`:""}
         ${x.price?`<span style="color:var(--brand); font-weight:800">${money(x.price)}</span>`:""}
       </div>
-    </article>`).join("") || `<div class="empty-state">الكورسات بتتحدّث من لوحة التحكم.</div>`;
+    </article>`).join("");
 
   // buffet
   const bf = (visible(d.buffet).length ? visible(d.buffet) : BUFFET_MENU);
@@ -1136,12 +1168,12 @@ function renderPublic(){
     <figure class="card" style="padding:0; overflow:hidden; margin:0"><img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.title||"")}" style="height:180px; width:100%; object-fit:cover" loading="lazy"></figure>`).join(""));
 
   // contact info
-  $("#infoAddress").textContent = s.address || "";
-  $("#infoPhone").textContent = phoneOf(s.phone);
-  $("#infoHours").textContent = s.hours || "مفتوح يوميًا — كلمنا لتأكيد المواعيد";
+  if (s.address) $("#infoAddress").textContent = s.address;
+  if (phoneOf(s.phone)) $("#infoPhone").textContent = phoneOf(s.phone);
+  if (s.hours) $("#infoHours").textContent = s.hours;
   $("#footPhone").textContent = phoneOf(s.phone);
   $("#footPhone").href = "tel:" + phoneOf(s.phone);
-  $("#footAddress").textContent = s.address || "";
+  if (s.address) $("#footAddress").textContent = s.address;
   $("#footAbout").textContent = s.about || "";
   const wa = waLink("");
   $("#footWa").href = wa; $("#waHero").href = wa;
