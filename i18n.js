@@ -961,7 +961,13 @@
           orig.set(n, cur); o = cur;
         }
         const key = rev[(o || "").trim()];
-        if (lang === "ar" || !key) { n.nodeValue = o; continue; }
+        if (lang === "ar" || !key) {
+          if (lang !== "ar") {
+            const bm = (o || "").match(/^\s*([^|]*[\u0600-\u06FF][^|]*)\|\s*([A-Za-z][^|]*?)\s*$/);
+            if (bm) { n.nodeValue = o.replace(bm[0], bm[2]); continue; }
+          }
+          n.nodeValue = o; continue;
+        }
         const tr = this.t(key);
         if (tr && tr !== key) n.nodeValue = o.replace(o.trim(), tr);
       }
