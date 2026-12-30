@@ -1176,9 +1176,9 @@ function renderPublic(){
 
   // pricing
   const cards = [
-    { tag:"", t:"تذكرة اليوم", amt:s.dayPass, per:"/ اليوم", li:["واي فاي سريع مجاني","بوفيه ومشروبات","مساحة كووركينج مريحة","من غير التزام شهري"], btn:"احجز يومك", featured:true },
-    { tag:"", t:"مكتب خاص", amt:s.officeMonth, per:"/ شهر", li:[`${money(s.officeMonth)} لشهر واحد`,`${money(s.officeQuarter)}/شهر عند الحجز 3 شهور`,"مكتب بباب وقفل","مناسب للمستقلين والشركات"], btn:"اسأل عن المتاح", featured:false },
-    { tag:"", t:"قاعات وكورسات", amt:null, per:"حسب الطلب", li:["قاعات اجتماعات مغلقة","قاعة محاضرات وتدريب","كورسات وورش","أسعار حسب المدة وعدد الأفراد"], btn:"اطلب عرض سعر", featured:false }
+    { tag:"", t:T("pr.day.t"), amt:s.dayPass, per:T("pr.day.per"), li:[T("pr.day.l1"),T("pr.day.l2"),T("pr.day.l3"),T("pr.day.l4")], btn:T("pr.day.btn"), featured:true },
+    { tag:"", t:T("pr.office.t"), amt:s.officeMonth, per:T("pr.office.per"), li:[`${money(s.officeMonth)} ${T("pr.office.per")}`,T("pr.office.l2"),T("pr.office.l3"),T("pr.office.l4")], btn:T("pr.office.btn"), featured:false },
+    { tag:"", t:T("pr.hall.t"), amt:null, per:T("pr.hall.per"), li:[T("pr.hall.l1"),T("pr.hall.l2"),T("pr.hall.l3"),T("pr.hall.l4")], btn:T("pr.hall.btn"), featured:false }
   ];
   $("#pricingGrid").innerHTML = cards.map(c=>`
     <article class="card price-card ${c.featured?"featured":""}">
@@ -1205,11 +1205,11 @@ function renderPublic(){
   // contact info
   if (s.address) $("#infoAddress").textContent = s.address;
   if (phoneOf(s.phone)) { $("#infoPhone").textContent = phoneOf(s.phone); $("#infoPhone").href = "tel:" + phoneOf(s.phone); }
-  if (s.hours) $("#infoHours").textContent = s.hours;
+  $("#infoHours").textContent = (LANGX() === "ar" && s.hours) ? s.hours : T("info.hours");
   $("#footPhone").textContent = phoneOf(s.phone);
   $("#footPhone").href = "tel:" + phoneOf(s.phone);
   if (s.address) $("#footAddress").textContent = s.address;
-  $("#footAbout").textContent = s.about || "";
+  $("#footAbout").textContent = (LANGX() === "ar" && s.about) ? s.about : T("foot.about");
   const wa = waLink("");
   $("#footWa").href = wa; $("#waHero").href = wa;
   $("#waBuffet").href = waLink("مرحبًا سبرينتو، عايز أطلب من البوفيه");
