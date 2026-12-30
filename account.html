@@ -475,30 +475,37 @@ function makeCode(nameEn, phone) {
 
         // ---------- name plausibility ----------
         function isPlausibleArabicName(name) {
-            const n = normAr(name);
-            if (!/^[\u0621-\u064A\s]+$/.test(n)) return false;
-            const words = n.split(' ').filter(Boolean);
-            if (!words.length || words.some(function (w) { return w.length < 2; })) return false;
-            const letters = n.replace(/\s/g, '');
-            const knownSingle = (words.length === 1 && !!AR_NAME_MAP[words[0]]);
-            if (letters.length < (knownSingle ? 3 : 4)) return false;
-            if (words.length === 1 && !knownSingle && letters.length < 5) return false;
-            if (new Set(letters.split('')).size < 3) return false;
-            if (/(.)\1\1/.test(letters)) return false;
-            if (/^(.{1,2})\1{2,}$/.test(letters)) return false;
-            if (words.length >= 2 && words.every(function (w) { return w === words[0]; })) return false;
-            const runs = ['ابتثجحخدذرزسشصضطظعغفقكلمنهوي', 'هوزحطيكلمنسعفصقرشتثخذضظغ'];
-            for (const r of runs) {
-                for (let i = 0; i + 3 <= r.length; i++) {
-                    if (letters.indexOf(r.slice(i, i + 3)) !== -1) return false;
+            var raw = String(name || "").trim().replace(/\s+/g, " ");
+            if (!raw) return false;
+            var n = normAr(raw);
+            if (/[0-9\u0660-\u0669]/.test(n)) return false;                  // no digits
+            if (!/^[\u0621-\u064AA-Za-z ]+$/.test(n)) return false;          // letters and spaces only
+            var words = n.split(" ").filter(Boolean);
+            if (words.length < 2) return false;                               // a full name is at least two words
+            if (words.some(function (w) { return w.length < 3; })) return false;
+            var low = words.map(function (w) { return w.toLowerCase(); });
+            if (low.every(function (w) { return w === low[0]; })) return false; // same word repeated
+            var letters = n.replace(/\s/g, "").toLowerCase();
+            if (new Set(letters.split("")).size < 4) return false;             // aaaa / abab
+            if (/(.)\1\1/.test(letters)) return false;                         // three of the same letter in a row
+            var latRuns = ["qwertyuiop", "asdfghjkl", "zxcvbnm", "poiuytrewq", "lkjhgfdsa", "mnbvcxz", "qazwsx", "wsxedc"];
+            for (var i = 0; i < latRuns.length; i++) {
+                for (var j = 0; j + 3 <= latRuns[i].length; j++) {
+                    if (letters.indexOf(latRuns[i].slice(j, j + 3)) !== -1) return false;
                 }
             }
-            const bad = ['تجربه', 'اختبار', 'تجريبي', 'اسم', 'اسمك', 'كلمه', 'مستخدم', 'يوزر', 'تست', 'ممم', 'ههه'];
-            if (words.some(function (w) { return bad.indexOf(w) !== -1; })) return false;
+            var arRuns = ["ابتثجحخدذرزسشصضطظعغفقكلمنهوي", "هوزحطيكلمنسعفصقرشتثخذضظغ"];
+            for (var k = 0; k < arRuns.length; k++) {
+                for (var q = 0; q + 3 <= arRuns[k].length; q++) {
+                    if (letters.indexOf(arRuns[k].slice(q, q + 3)) !== -1) return false;
+                }
+            }
+            var bad = ["test", "asdf", "qwer", "zxcv", "name", "user", "admin", "mmm", "aaa", "asd", "aaa",
+                       "تجربه", "اختبار", "تجريبي", "اسم", "اسمك", "كلمه", "مستخدم", "يوزر", "تست", "ممم", "ههه"];
+            if (low.some(function (w) { return bad.indexOf(w) !== -1; })) return false;
             return true;
         }
 
-        // ---------- egyptian mobile check ----------
         function isJunkPhone(d) {
             if (!/^01[0125][0-9]{8}$/.test(d)) return true;
             if (/^(\d)\1{10}$/.test(d)) return true;
@@ -509,6 +516,7 @@ function makeCode(nameEn, phone) {
             for (let i = 1; i < d.length; i++) diffs.push(Number(d[i]) - Number(d[i - 1]));
             if (diffs.every(function (x) { return x === 1; }) || diffs.every(function (x) { return x === -1; })) return true;
             if (d.slice(3).split('').every(function (c) { return c === d[3]; })) return true;
+            if (/(\d)\1{5,}/.test(d.slice(3))) return true;
             if (/^(.{1,4})\1+$/.test(d.slice(3))) return true;
             if (new Set(d.slice(3).split('')).size < 3) return true;
             return false;
@@ -944,9 +952,18 @@ function doSignup(){
   if (f.error) { S.err = f.error; render(); return; }
   S.err = ""; S.busy = true; render();
   var nameEn = arabicToLatin(f.name_ar);
-  var code = makeCode(nameEn, f.phone);
   var tier = tierOf(f.role);
-  api("profiles?phone=eq." + encodeURIComponent(f.phone) + "&select=id").catch(function(){ return []; }).then(function(rows){
+  var localCode = makeCode(nameEn, f.phone);
+  apiRpc("card_code", { p_name_en: nameEn.toUpperCase(), p_phone: f.phone }).catch(function(){ return undefined; }).then(function(c){
+    if (c === null) {
+      S.busy = false;
+      S.err = (window.I18N && I18N.lang === "ar")
+        ? "كود العضوية محجوز لاسم ورقم تانيين. كلّم الاستقبال عشان يسجّلك."
+        : "The membership code for this name and number is already taken. Please ask reception to register you.";
+      render(); return;
+    }
+    var code = (c === undefined || c === "") ? localCode : c;
+    return api("profiles?phone=eq." + encodeURIComponent(f.phone) + "&select=id").catch(function(){ return []; }).then(function(rows){
     if (rows && rows.length) { var e2 = new Error("already registered"); e2.code = "already"; throw e2; }
     return authPost("signup", { email: f.email, password: f.password });
   }).then(function(d){
@@ -964,6 +981,7 @@ function doSignup(){
       ? "الرقم ده عليه حساب بالفعل — اضغط «دخول» واستخدم كلمة السر."
       : (e.message || "حصل خطأ، جرّب تاني.");
     render();
+    });
   });
 }
 
