@@ -638,32 +638,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       </div>
     </section>
 
-    <!-- COMPANIES -->
-    <section class="band" id="companies" hidden>
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="t">
-            <span class="sec-tag" data-i18n="sec.companies">الشركات</span>
-            <h2 data-i18n="co.title">شركات وبيزنسات في المكان</h2>
-            <p data-i18n="lead.companies">الشركات اللي شغالة من سبرينتو.</p>
-          </div>
-        </div>
-        <div class="grid g4" id="companiesGrid"></div>
-      </div>
-    </section>
 
-    <!-- GALLERY -->
-    <section class="band" id="gallery" hidden>
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="t">
-            <span class="sec-tag" data-i18n="sec.gallery">الصور</span>
-            <h2 data-i18n="gallery.title">من جوه المكان</h2>
-          </div>
-        </div>
-        <div class="grid g4" id="galleryGrid"></div>
-      </div>
-    </section>
 
     <!-- WALL LINES -->
     <section class="wallband" id="walllines">
@@ -718,7 +693,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small data-i18n="c.addr">طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
             </ul>
             <div class="map">
-              <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع سبرينتو على الخريطة"></iframe>
+              <iframe id="mapFrame" src="https://maps.google.com/maps?q=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt&amp;output=embed&amp;hl=ar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع سبرينتو على الخريطة"></iframe>
             </div>
           </div>
           <form class="book" id="bookForm" novalidate>
@@ -1191,7 +1166,7 @@ function renderPublic(){
 
   // partners / companies / gallery
   const toggle = (id, rows, html) => {
-    const sec = $(id); const list = visible(rows);
+    const sec = $(id); if (!sec) return; const list = visible(rows);
     if (!list.length){ sec.hidden = true; return; }
     sec.hidden = false; $(id+"Grid").innerHTML = html(list);
   };
