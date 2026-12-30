@@ -420,7 +420,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=18"></script>
+<script src="i18n.js?v=20"></script>
 </head>
 
 <body>
@@ -1182,7 +1182,7 @@ function renderPublic(){
   ];
   $("#pricingGrid").innerHTML = cards.map(c=>`
     <article class="card price-card ${c.featured?"featured":""}">
-      ${c.featured?`<span class="tag">الأكثر طلبًا</span>`:""}
+      ${c.featured?`<span class="tag">${esc(T("pr.tag.popular"))}</span>`:""}
       <h3>${esc(c.t)}</h3>
       <div class="amt">${c.amt!=null?money(c.amt):esc(c.per)}${c.amt!=null?`<small> ${esc(c.per)}</small>`:""}</div>
       <ul>${c.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
