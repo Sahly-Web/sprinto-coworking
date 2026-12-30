@@ -921,7 +921,7 @@ function collect(){
   }
   var phIso = PH.phonePrimary || "EG", ph2Iso = PH.phoneSecondary || "EG";
   if (phCheck(phIso, val("phonePrimary"))) return { error: phErrMsg(phIso) };
-  if (isJunkPhone(phNational(val("phonePrimary")))) return { error: "رقم موبايل مصري صحيح (010/011/012/015 + 8 أرقام)، ومش رقم وهمي." };
+  if (phIso === "EG" && isJunkPhone("0" + phNational(val("phonePrimary")))) return { error: "رقم موبايل مصري صحيح (010/011/012/015 + 8 أرقام)، ومش رقم وهمي." };
   if (val("phoneSecondary") && phCheck(ph2Iso, val("phoneSecondary"))) return { error: "الرقم الاحتياطي مش صحيح." };
   if (!f.gender) return { error: "اختر الجنس." };
   if (!f.address || f.address.length < 5) return { error: "اكتب العنوان بالتفصيل." };
