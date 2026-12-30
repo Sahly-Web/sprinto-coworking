@@ -600,7 +600,7 @@ function fieldSelect(id, label, opts, value){
 function inputField(id, labelAr, labelEn, type, value, extra){
   var ltr = (type === "tel" || type === "password" || type === "email");
   return '<div><div class="label-wrap"><span class="label-ar">' + labelAr + '</span>' +
-     + "</div>" +
+    "</div>" +
     '<input id="' + id + '" type="' + (type||"text") + '" class="input-modern' + (ltr ? ' text-left" dir="ltr' : '"') +
     ' value="' + esc(value||"") + '" ' + (extra||"") + "></div>";
 }
