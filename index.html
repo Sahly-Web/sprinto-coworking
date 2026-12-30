@@ -230,6 +230,8 @@ section.band{padding:64px 0; border-top:1px solid var(--line)}
   .sec-card{flex:0 0 44%; scroll-snap-align:start}
   .sec-name{font-size:13px}
 }
+.info-list a{color:inherit; text-decoration:none}
+.info-list a:hover{color:var(--brand)}
 .svc-list{display:grid; gap:0; border-top:1px solid var(--line)}
 .svc-row{display:flex; justify-content:space-between; gap:18px; align-items:baseline; padding:15px 4px; border-bottom:1px solid var(--line)}
 .svc-row b{font-size:16.5px; font-weight:800}
@@ -429,16 +431,7 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       <a class="brand" href="#top" aria-label="Sprinto CoWorking Space">
         <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space">
       </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="services.html" data-i18n="nav.services">الخدمات</a>
-        <a href="halls.html" data-i18n="nav.halls">القاعات</a>
-        <a href="courses.html" data-i18n="nav.courses">الكورسات</a>
-        <a href="events.html" data-i18n="nav.events">الأكتيفيتي</a>
-        <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
-        <a href="#partners" data-hide-empty data-i18n="nav.partners">الشراكات</a>
-        <a href="#contact" data-i18n="nav.contact">تواصل</a>
-        <a href="account.html" data-i18n="nav.card">بطاقة العضوية</a>
-      </nav>
+      <nav class="nav-links" id="navLinks"><a href="index.html" data-i18n="nav.home">الرئيسية</a><a href="services.html" data-i18n="nav.services">الخدمات</a><a href="halls.html" data-i18n="nav.halls">القاعات</a><a href="courses.html" data-i18n="nav.courses">الكورسات</a><a href="events.html" data-i18n="nav.events">الفعاليات</a><a href="prices.html" data-i18n="nav.prices">الأسعار</a><a href="#contact" data-i18n="nav.contact">تواصل</a><a href="account.html" data-i18n="nav.card">بطاقة العضوية</a></nav>
       <div class="lang-wrap">
         <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button>
         <div class="lang-menu" id="langMenu" data-no-i18n hidden>
@@ -719,8 +712,8 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
           <div>
             <ul class="info-list">
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.addr">العنوان</b><small id="infoAddress">العجمي، أبو يوسف، عمارة البيت الأبيض، الدور الثاني، بجوار مدرسة الأورمان — الإسكندرية</small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><small id="infoPhone">01272955838</small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.land">خط أرضي</b><small>03 43 89 792</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><a id="infoPhone" href="tel:01272955838">01272955838</a></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.land">خط أرضي</b><a href="tel:+2034389792">03 43 89 792</a></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c.hours">المواعيد</b><small id="infoHours">8 الصبح – 10 بالليل، كل يوم</small></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small data-i18n="c.addr">طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
             </ul>
@@ -1121,7 +1114,7 @@ function renderPublic(){
   // hero facts
   $("#heroFacts").innerHTML = [
     [s.dayPass ? T("price.from") + " " + money(s.dayPass) : "—", T("price.dayPass")],
-    [s.officeQuarter ? T("price.from") + " " + money(s.officeQuarter) : "—", T("price.officeMonth")],
+    [s.officeMonth ? T("price.from") + " " + money(s.officeMonth) : "—", T("price.officeMonth")],
     [T("price.free"), T("price.wifi")]
   ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
 
@@ -1211,7 +1204,7 @@ function renderPublic(){
 
   // contact info
   if (s.address) $("#infoAddress").textContent = s.address;
-  if (phoneOf(s.phone)) $("#infoPhone").textContent = phoneOf(s.phone);
+  if (phoneOf(s.phone)) { $("#infoPhone").textContent = phoneOf(s.phone); $("#infoPhone").href = "tel:" + phoneOf(s.phone); }
   if (s.hours) $("#infoHours").textContent = s.hours;
   $("#footPhone").textContent = phoneOf(s.phone);
   $("#footPhone").href = "tel:" + phoneOf(s.phone);
