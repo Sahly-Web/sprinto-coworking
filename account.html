@@ -378,7 +378,7 @@
         </div>
         <div id="app" class="px-5 sm:px-12 pb-12"></div>
     </div>
-    <script src="i18n.js?v=16"></script>
+    <script src="i18n.js?v=17"></script>
     <script src="countries.js?v=1"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -526,7 +526,7 @@ var ROLES = [
   ["Store", "متجر | Store"], ["Parent", "ولي أمر | Parent"], ["Other", "آخر | Other"]
 ];
 var S = { token:null, refresh:null, exp:0, uid:null, phone:null, profile:null, card:null,
-          view:"signup", err:"", msg:"", busy:false, editing:false, draft:null };
+          view:"signup", err:"", msg:"", busy:false, editing:false, draft:null, pending:null };
 
 function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function digits(v){ return normalizeDigits(String(v||"")).replace(/\D/g,""); }
@@ -665,7 +665,7 @@ function signupForm(v){
     (role !== "Student" && role !== "Course Student" && role !== "Parent" ? '<div class="mt-5">' +
       '<div class="label-wrap"><span class="label-ar">' + (role==="Freelancer" ? "مجال العمل" : role==="Trainer" ? "مجال التدريب" : "اسم الكيان") + '</span></div>' +
       '<input id="dynamicInfo" class="input-modern" value="' + esc(v.dynamic_info||"") + '"></div>' : "") +
-    '<div class="mt-4">' + inputField("email", "البريد الإلكتروني (اختياري)", "Email", "email", v.email || "", 'placeholder="name@domain.com"') + "</div>" +
+    '<div class="mt-4">' + inputField("email", "البريد الإلكتروني *", "Email", "email", v.email || "", 'required placeholder="name@domain.com"') + "</div>" +
     '<button type="submit" class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + ">" + (S.busy ? "جاري الحفظ..." : "إنشاء الحساب واستلام البطاقة") + "</button>" +
     '<p class="text-center text-[11px] text-slate-500 mt-4">الكود بيتكوّن من أول حرفين من اسمك بالإنجليزي + آخر 4 أرقام من موبايلك.</p>' +
     "</form>";
@@ -849,7 +849,7 @@ function splitBilingual(root){
 function render(){
   var app = document.getElementById("app");
   if (!app) return;
-  app.innerHTML = (S.token && S.view === "account") ? accountView() : authView();
+  app.innerHTML = (S.token && S.view === "account") ? accountView() : (S.view === "verify" ? verifyView() : authView());
   if (window.I18N) { try { I18N.autoTranslate(app); splitBilingual(app); } catch(e){} }
   if (S.token && S.view === "account" && S.card && !S.editing) {
     var q = document.getElementById("qrcode-container");
@@ -925,7 +925,7 @@ function collect(){
   if (val("phoneSecondary") && phCheck(ph2Iso, val("phoneSecondary"))) return { error: "الرقم الاحتياطي مش صحيح." };
   if (!f.gender) return { error: "اختر الجنس." };
   if (!f.address || f.address.length < 5) return { error: "اكتب العنوان بالتفصيل." };
-  if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email)) return { error: "اكتب بريد إلكتروني صحيح أو اتركه فاضي." };
+  if (!f.email || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email)) return { error: "اكتب بريد إلكتروني صحيح — كود التأكيد بيتبعت عليه." };
   if (role === "Student" && !val("studyLevel")) return { error: "اختر المرحلة الدراسية." };
   if (role === "Student" && val("studyLevel") === "University" && !val("facultyInput")) return { error: "اكتب اسم الكلية والتخصص." };
   if (role === "Student" && val("studyLevel") === "OtherS" && !val("otherStudInput")) return { error: "اكتب مرحلتك الدراسية." };
@@ -945,9 +945,26 @@ function doSignup(){
     if (rows && rows.length) { var e2 = new Error("already registered"); e2.code = "already"; throw e2; }
     return authPost("signup", { email: emailFor(f.phone), password: f.password });
   }).then(function(d){
-    if (!d.access_token) throw new Error("الحساب اتحفظ بس محتاج تأكيد — كلّم الاستقبال.");
-    saveSession(d, f.phone);
-    return api("profiles", { method:"POST", prefer:"return=minimal", body: { id: d.user.id, full_name: f.name_ar, phone: f.phone, email: f.email || null } })
+    if (!d.access_token) {
+      S.pending = { email: f.email, authEmail: emailFor(f.phone), form: f, nameEn: nameEn, code: code, tier: tier };
+      S.busy = false; S.view = "verify"; S.err = ""; render(); return;
+    }
+    return finishSignup(d, f, nameEn, code, tier);
+  }).catch(function(e){
+    S.busy = false;
+    var sig = (e.message||"") + " " + (e.code||"") + " " + (e.status||"");
+    S.err = /rate limit|too many|429|over_email_send_rate_limit/i.test(sig)
+      ? "الخدمة بتبعت رسالة تأكيد على البريد، والحد الحالي رسالتين في الساعة. استنى شوية وجرّب تاني، أو كلّم الاستقبال يعملّك الحساب."
+      : /already|registered|exists/i.test(e.message + " " + (e.code||""))
+      ? "الرقم ده عليه حساب بالفعل — اضغط «دخول» واستخدم كلمة السر."
+      : (e.message || "حصل خطأ، جرّب تاني.");
+    render();
+  });
+}
+
+function finishSignup(d, f, nameEn, code, tier){
+  saveSession(d, f.phone);
+  return api("profiles", { method:"POST", prefer:"return=minimal", body: { id: d.user.id, full_name: f.name_ar, phone: f.phone, email: f.email || null } })
       .catch(function(e){ if (e.status !== 409) throw e; })
       .then(function(){
         return api("vip_cards", { method:"POST", prefer:"return=minimal", body: {
@@ -959,15 +976,49 @@ function doSignup(){
       })
       .then(function(){ return log("signup", { role: f.role, code: code }); })
       .then(function(){ return log("card_issued", { code: code, tier: tier }); })
-      .then(function(){ S.busy = false; S.msg = "تم إنشاء الحساب وإصدار البطاقة."; return loadMine(); });
+      .then(function(){ S.busy = false; S.msg = "تم إنشاء الحساب وإصدار البطاقة."; return loadMine(); })
+      .catch(function(e){ S.busy = false; S.err = (e && e.message) || "حصل خطأ، جرّب تاني."; render(); });
+}
+
+function verifyView(){
+  var p = S.pending || {};
+  return '<div class="text-center mb-6 mt-2">' +
+      '<h2 class="text-2xl font-black mb-2" data-i18n="acc.verify.title">تأكيد البريد</h2>' +
+      '<p class="text-slate-400 text-sm">' + (window.I18N ? I18N.t("acc.verify.sent") : "بعتنالك كود 6 أرقام على البريد") + ' ' + esc(p.email || "") + '</p>' +
+    '</div>' +
+    (S.err ? '<div class="mb-4 p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-bold text-center">⚠️ ' + esc(S.err) + '</div>' : "") +
+    '<form data-act="verify">' +
+      '<div class="label-wrap"><span class="label-ar" data-i18n="acc.verify.code">كود التأكيد</span></div>' +
+      '<input id="otpCode" class="input-modern text-center text-2xl tracking-[0.4em] font-black" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="123456">' +
+      '<button type="submit" class="w-full mt-6 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + '>' + (S.busy ? "…" : (window.I18N ? I18N.t("acc.verify.btn") : "تأكيد")) + '</button>' +
+    '</form>' +
+    '<button class="w-full mt-3 text-xs font-bold text-slate-400" data-act="resend" type="button" data-i18n="acc.verify.resend">ابعث الكود تاني</button>' +
+    '<button class="w-full mt-4 text-xs font-bold text-slate-500" data-act="cancelverify" type="button" data-i18n="acc.verify.back">رجوع</button>';
+}
+
+function doVerify(){
+  var p = S.pending;
+  if (!p) { S.view = "signup"; render(); return; }
+  var code = (val("otpCode") || "").replace(/\D/g, "");
+  if (code.length !== 6) { S.err = "اكتب الـ 6 أرقام اللي وصلوا على البريد."; render(); return; }
+  S.err = ""; S.busy = true; render();
+  authPost("verify", { type: "signup", email: p.authEmail || p.email, token: code }).then(function(d){
+    if (!d.access_token) throw new Error("الكود مش مقبول — جرّب تاني أو ابعته من جديد.");
+    return finishSignup(d, p.form, p.nameEn, p.code, p.tier);
+  }).catch(function(e){
+    S.busy = false; S.err = (e && e.message) || "الكود مش مقبول."; render();
+  });
+}
+
+function doResend(){
+  var p = S.pending; if (!p) return;
+  S.err = ""; S.busy = true; render();
+  authPost("resend", { type: "signup", email: p.authEmail || p.email }).then(function(){
+    S.busy = false; S.msg = "بعتنالك كود جديد."; render();
   }).catch(function(e){
     S.busy = false;
-    var sig = (e.message||"") + " " + (e.code||"") + " " + (e.status||"");
-    S.err = /rate limit|too many|429|over_email_send_rate_limit/i.test(sig)
-      ? "الخدمة بتبعت رسالة تأكيد على البريد، والحد الحالي رسالتين في الساعة. استنى شوية وجرّب تاني، أو كلّم الاستقبال يعملّك الحساب."
-      : /already|registered|exists/i.test(e.message + " " + (e.code||""))
-      ? "الرقم ده عليه حساب بالفعل — اضغط «دخول» واستخدم كلمة السر."
-      : (e.message || "حصل خطأ، جرّب تاني.");
+    var sig = (e.message||"") + " " + (e.code||"");
+    S.err = /rate limit|too many|429/i.test(sig) ? "الحد الحالي رسالتين في الساعة — استنى شوية." : ((e && e.message) || "مقدرناش نبعت الكود.");
     render();
   });
 }
@@ -1022,6 +1073,8 @@ document.addEventListener("click", function(ev){
   if (act === "tab") { S.view = el.getAttribute("data-view"); S.err = ""; S.msg = ""; render(); return; }
   if (act === "logout") { log("signout", {}).then(function(){ clearSession(); S.view = "signin"; render(); }); return; }
   if (act === "edit") { S.editing = true; S.err = ""; S.msg = ""; render(); return; }
+  if (act === "resend") { doResend(); return; }
+  if (act === "cancelverify") { S.view = "signup"; S.pending = null; S.err = ""; S.msg = ""; render(); return; }
   if (act === "cancelEdit") { S.editing = false; S.err = ""; render(); return; }
 });
 document.addEventListener("submit", function(ev){
@@ -1030,6 +1083,7 @@ document.addEventListener("submit", function(ev){
   ev.preventDefault();
   if (act === "signup") doSignup();
   else if (act === "signin") doSignin();
+  else if (act === "verify") doVerify();
   else if (act === "saveedit") saveEdit();
 });
 
