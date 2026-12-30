@@ -356,11 +356,11 @@
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-28 bg-purple-600/30 blur-3xl rounded-full pointer-events-none"></div>
             <div class="wordmark" style="font-size:2.3rem;text-align:center;position:relative;z-index:10">SprintO</div>
             <div class="start-achieve-text" style="margin-top:8px">Start To Achieve</div>
-            <div class="dream-text-ar" style="font-size:1rem">اسبق حلمك</div>
+            <div class="dream-text-ar" style="font-size:1rem" data-i18n="acc.tagline">اسبق حلمك</div>
         </div>
         <div id="app" class="px-5 sm:px-12 pb-12"></div>
     </div>
-    <script src="i18n.js?v=11"></script>
+    <script src="i18n.js?v=12"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
@@ -706,11 +706,22 @@ function editForm(c){
     "</form>";
 }
 
+
+function splitBilingual(root){
+  if (!window.I18N || I18N.lang === "ar") return;
+  var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) {
+    var t = n.nodeValue || "";
+    var m = t.match(/^\s*([^|]*[\u0600-\u06FF][^|]*)\|\s*([A-Za-z][^|]*?)\s*$/);
+    if (m) n.nodeValue = t.replace(m[0], m[2]);
+  }
+}
+
 function render(){
   var app = document.getElementById("app");
   if (!app) return;
   app.innerHTML = (S.token && S.view === "account") ? accountView() : authView();
-  if (window.I18N) { try { I18N.autoTranslate(app); } catch(e){} }
+  if (window.I18N) { try { I18N.autoTranslate(app); splitBilingual(app); } catch(e){} }
   if (S.token && S.view === "account" && S.card && !S.editing) {
     var q = document.getElementById("qrcode-container");
     if (q) { q.innerHTML = ""; try { new QRCode(q, { text: S.card.code, width: 75, height: 75, colorDark:"#0b0612", colorLight:"#ffffff" }); } catch(e){} }
