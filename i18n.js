@@ -2,6 +2,14 @@
 (function(){
   const DICT = {
     ar: {
+      "acc.verify.title":"تأكيد البريد",
+      "acc.verify.sent":"بعتنالك كود 6 أرقام على البريد",
+      "acc.verify.code":"كود التأكيد",
+      "acc.verify.btn":"تأكيد",
+      "acc.verify.resend":"ابعث الكود تاني",
+      "acc.verify.back":"رجوع",
+      "acc.f.emailReq":"البريد الإلكتروني *",
+      "acc.err.emailReq":"اكتب بريد إلكتروني صحيح — كود التأكيد بيتبعت عليه.",
       "acc.err.gender":"اختر الجنس.",
       "acc.err.study":"اختر المرحلة الدراسية.",
       "acc.err.course":"استكمل بيانات الكورس والمتدرب وولي الأمر.",
@@ -208,6 +216,14 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "acc.verify.title":"Confirm your email",
+      "acc.verify.sent":"We sent a 6-digit code to",
+      "acc.verify.code":"Verification code",
+      "acc.verify.btn":"Confirm",
+      "acc.verify.resend":"Send the code again",
+      "acc.verify.back":"Back",
+      "acc.f.emailReq":"Email *",
+      "acc.err.emailReq":"Write a valid email - the confirmation code is sent there.",
       "acc.err.gender":"Choose a gender.",
       "acc.err.study":"Choose your study level.",
       "acc.err.course":"Complete the course, trainee and guardian details.",
@@ -414,6 +430,14 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "acc.verify.title":"确认邮箱",
+      "acc.verify.sent":"我们已发送 6 位验证码到",
+      "acc.verify.code":"验证码",
+      "acc.verify.btn":"确认",
+      "acc.verify.resend":"重新发送验证码",
+      "acc.verify.back":"返回",
+      "acc.f.emailReq":"邮箱 *",
+      "acc.err.emailReq":"请填写有效邮箱，验证码会发送到那里。",
       "acc.err.gender":"请选择性别。",
       "acc.err.study":"请选择学习阶段。",
       "acc.err.course":"请填写课程、学员和监护人信息。",
@@ -620,6 +644,14 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "acc.verify.title":"メールの確認",
+      "acc.verify.sent":"6桁のコードを送信しました：",
+      "acc.verify.code":"確認コード",
+      "acc.verify.btn":"確認する",
+      "acc.verify.resend":"コードを再送",
+      "acc.verify.back":"戻る",
+      "acc.f.emailReq":"メール *",
+      "acc.err.emailReq":"有効なメールを入力してください。確認コードはそこに届きます。",
       "acc.err.gender":"性別を選択してください。",
       "acc.err.study":"学校段階を選択してください。",
       "acc.err.course":"コース・受講者・保護者の情報を入力してください。",
@@ -826,6 +858,14 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "acc.verify.title":"ईमेल की पुष्टि",
+      "acc.verify.sent":"6 अंकों का कोड भेजा गया:",
+      "acc.verify.code":"सत्यापन कोड",
+      "acc.verify.btn":"पुष्टि करें",
+      "acc.verify.resend":"कोड फिर भेजें",
+      "acc.verify.back":"वापस",
+      "acc.f.emailReq":"ईमेल *",
+      "acc.err.emailReq":"सही ईमेल लिखें - पुष्टि कोड वहीं भेजा जाता है।",
       "acc.err.gender":"लिंग चुनें।",
       "acc.err.study":"अपना अध्ययन स्तर चुनें।",
       "acc.err.course":"कोर्स, प्रशिक्षु और अभिभावक की जानकारी पूरी करें।",
