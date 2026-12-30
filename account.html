@@ -941,7 +941,7 @@ function doSignup(){
   var nameEn = arabicToLatin(f.name_ar);
   var code = makeCode(nameEn, f.phone);
   var tier = tierOf(f.role);
-  api("profiles?phone=eq." + encodeURIComponent(f.phone) + "&select=id").then(function(rows){
+  api("profiles?phone=eq." + encodeURIComponent(f.phone) + "&select=id").catch(function(){ return []; }).then(function(rows){
     if (rows && rows.length) { var e2 = new Error("already registered"); e2.code = "already"; throw e2; }
     return authPost("signup", { email: emailFor(f.phone), password: f.password });
   }).then(function(d){
