@@ -87,7 +87,7 @@
       </div>
     </div>
   </footer>
-<script src="i18n.js?v=18"></script>
+<script src="i18n.js?v=20"></script>
 <script>(function(){var f={ar:"\uD83C\uDDEA\uD83C\uDDEA",en:"\uD83C\uDDEC\uD83C\uDDE7",zh:"\uD83C\uDDE8\uD83C\uDDF3",ja:"\uD83C\uDDEF\uD83C\uDDF5",hi:"\uD83C\uDDEE\uD83C\uDDF3"};function wire(){var b=document.getElementById("langBtn"),m=document.getElementById("langMenu"),fl=document.getElementById("langFlag");if(!b||!m)return;b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;});document.addEventListener("click",function(){m.hidden=true;});m.addEventListener("click",function(e){var t=e.target.closest("[data-lang]");if(!t)return;I18N.setLang(t.getAttribute("data-lang"));m.hidden=true;if(fl)fl.textContent=f[I18N.lang]||"";});document.addEventListener("i18n:changed",function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});I18N.init().then(function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});}wire();})();</script>
 <script>
 const SB = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
@@ -120,20 +120,21 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") nav.style.display=
 document.addEventListener("click",e=>{ if(nav.style.display==="flex" && !e.target.closest("#navLinks") && !e.target.closest("#burger")) nav.style.display=""; }); }
 
 const BUFFET_MENU = [
-  { name_ar: "كاكاو", price: 27 }, { name_ar: "سحلب مكسرات وفواكه", price: 45 },
-  { name_ar: "مانجو", price: 45 }, { name_ar: "زبادي", price: 40 }, { name_ar: "موز", price: 40 },
-  { name_ar: "جوافة", price: 40 }, { name_ar: "ليمون", price: 25 }, { name_ar: "ليمون بالنعناع", price: 30 },
-  { name_ar: "كوكتيل", price: 50 }, { name_ar: "بلح", price: 40 }, { name_ar: "أوريو", price: 45 },
-  { name_ar: "آيس كوفي", price: 40 }, { name_ar: "آيس شوكليت", price: 40 },
-  { name_ar: "أم علي سادة", price: 45 }, { name_ar: "أم علي مكسرات", price: 55 },
-  { name_ar: "أم علي مكسرات وفواكه", price: 60 }
+  { name_ar: "كاكاو", key: "bf.cocoa", price: 27 }, { name_ar: "سحلب مكسرات وفواكه", key: "bf.sahlab", price: 45 },
+  { name_ar: "مانجو", key: "bf.mango", price: 45 }, { name_ar: "زبادي", key: "bf.yogurt", price: 40 }, { name_ar: "موز", key: "bf.banana", price: 40 },
+  { name_ar: "جوافة", key: "bf.guava", price: 40 }, { name_ar: "ليمون", key: "bf.lemon", price: 25 }, { name_ar: "ليمون بالنعناع", key: "bf.lemonmint", price: 30 },
+  { name_ar: "كوكتيل", key: "bf.cocktail", price: 50 }, { name_ar: "بلح", key: "bf.dates", price: 40 }, { name_ar: "أوريو", key: "bf.oreo", price: 45 },
+  { name_ar: "آيس كوفي", key: "bf.icedcoffee", price: 40 }, { name_ar: "آيس شوكليت", key: "bf.icedchoc", price: 40 },
+  { name_ar: "أم علي سادة", key: "bf.omali", price: 45 }, { name_ar: "أم علي مكسرات", key: "bf.omalinuts", price: 55 },
+  { name_ar: "أم علي مكسرات وفواكه", key: "bf.omalifruit", price: 60 }
 ];
+const T = k => (window.I18N && I18N.t) ? I18N.t(k) : k;
 function drawBuffet(list){
   const prices = list.map(x=>Number(x.price)).filter(n=>n>0);
   const el = document.getElementById("range");
   if (el) el.textContent = prices.length ? ("اسعار البوفيه من " + Math.min.apply(null,prices) + " - " + Math.max.apply(null,prices) + " جنيه") : "";
   document.getElementById("buffetGrid").innerHTML = list.map(x=>`
-    <article class="card"><div class="body"><h3>${esc(x.name_ar)}</h3>
+    <article class="card"><div class="body"><h3>${esc(x.key ? T(x.key) : x.name_ar)}</h3>
       <p style="color:var(--brand); font-weight:800">${money(x.price)} جنيه</p></div></article>`).join("");
 }
 sbGet("buffet?select=*&order=sort.asc").then(rows=>drawBuffet(rows && rows.length ? rows : BUFFET_MENU)).catch(()=>drawBuffet(BUFFET_MENU));
