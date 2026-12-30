@@ -1048,13 +1048,13 @@ function visible(rows){ return (rows||[]).filter(r => String(r.visible ?? "1") !
 
 /* النصين: Business Hub وCo-working */
 const BUFFET_MENU = [
-  { name_ar: "كاكاو", price: 27 }, { name_ar: "سحلب مكسرات وفواكه", price: 45 },
-  { name_ar: "مانجو", price: 45 }, { name_ar: "زبادي", price: 40 }, { name_ar: "موز", price: 40 },
-  { name_ar: "جوافة", price: 40 }, { name_ar: "ليمون", price: 25 }, { name_ar: "ليمون بالنعناع", price: 30 },
-  { name_ar: "كوكتيل", price: 50 }, { name_ar: "بلح", price: 40 }, { name_ar: "أوريو", price: 45 },
-  { name_ar: "آيس كوفي", price: 40 }, { name_ar: "آيس شوكليت", price: 40 },
-  { name_ar: "أم علي سادة", price: 45 }, { name_ar: "أم علي مكسرات", price: 55 },
-  { name_ar: "أم علي مكسرات وفواكه", price: 60 }
+  { name_ar: "كاكاو", key: "bf.cocoa", price: 27 }, { name_ar: "سحلب مكسرات وفواكه", key: "bf.sahlab", price: 45 },
+  { name_ar: "مانجو", key: "bf.mango", price: 45 }, { name_ar: "زبادي", key: "bf.yogurt", price: 40 }, { name_ar: "موز", key: "bf.banana", price: 40 },
+  { name_ar: "جوافة", key: "bf.guava", price: 40 }, { name_ar: "ليمون", key: "bf.lemon", price: 25 }, { name_ar: "ليمون بالنعناع", key: "bf.lemonmint", price: 30 },
+  { name_ar: "كوكتيل", key: "bf.cocktail", price: 50 }, { name_ar: "بلح", key: "bf.dates", price: 40 }, { name_ar: "أوريو", key: "bf.oreo", price: 45 },
+  { name_ar: "آيس كوفي", key: "bf.icedcoffee", price: 40 }, { name_ar: "آيس شوكليت", key: "bf.icedchoc", price: 40 },
+  { name_ar: "أم علي سادة", key: "bf.omali", price: 45 }, { name_ar: "أم علي مكسرات", key: "bf.omalinuts", price: 55 },
+  { name_ar: "أم علي مكسرات وفواكه", key: "bf.omalifruit", price: 60 }
 ];
 const PARTNERS = ["SANNAD Business Solutions", "Media Builders Marketing Agency", "Cake Lovers", "Gateway"];
 
@@ -1172,7 +1172,7 @@ function renderPublic(){
   const bf = (visible(d.buffet).length ? visible(d.buffet) : BUFFET_MENU);
   const bp = bf.map(x=>Number(x.price)).filter(n=>n>0);
   $("#buffetRange").textContent = bp.length ? (Math.min.apply(null,bp) + " – " + Math.max.apply(null,bp)) : "";
-  $("#buffetList").innerHTML = bf.map(x=>`<div class="price-row"><span>${esc(x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join("");
+  $("#buffetList").innerHTML = bf.map(x=>`<div class="price-row"><span>${esc(x.key ? T(x.key) : x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join("");
 
   // pricing
   const cards = [
