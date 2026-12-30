@@ -1095,7 +1095,12 @@
           if (!/[\u0600-\u06FF]/.test(cur || "")) continue;
           orig.set(n, cur); o = cur;
         }
-        const key = rev[(o || "").trim()];
+        let key = rev[(o || "").trim()];
+        let body = null;
+        if (!key) {
+          const stripped = (o || "").trim().replace(/^[^\u0600-\u06FF]+/, "");
+          if (stripped && rev[stripped]) { key = rev[stripped]; body = stripped; }
+        }
         if (lang === "ar" || !key) {
           if (lang !== "ar") {
             const bm = (o || "").match(/^\s*([^|]*[\u0600-\u06FF][^|]*)\|\s*([A-Za-z][^|]*?)\s*$/);
@@ -1104,7 +1109,7 @@
           n.nodeValue = o; continue;
         }
         const tr = this.t(key);
-        if (tr && tr !== key) n.nodeValue = o.replace(o.trim(), tr);
+        if (tr && tr !== key) n.nodeValue = body ? o.replace(body, tr) : o.replace(o.trim(), tr);
       }
       (root.querySelectorAll ? root : document).querySelectorAll("[placeholder]").forEach(el => {
         if (el.dataset.i18nOrigPh === undefined) el.dataset.i18nOrigPh = el.getAttribute("placeholder") || "";
