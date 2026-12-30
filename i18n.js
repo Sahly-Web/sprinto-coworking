@@ -1098,6 +1098,7 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = this.dir();
       document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (el.closest("[data-no-i18n]")) return;
         el.textContent = this.t(el.getAttribute("data-i18n"));
       });
       document.querySelectorAll("[data-i18n-attr]").forEach(el => {
@@ -1129,6 +1130,7 @@
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let n;
       while ((n = w.nextNode())) {
+        if (n.parentElement && n.parentElement.closest("[data-no-i18n]")) continue;
         let o = orig.get(n);
         const cur = n.nodeValue;
         if (o === undefined) {
