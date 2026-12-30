@@ -2,6 +2,7 @@
 (function(){
   const DICT = {
     ar: {
+      "acc.tagline":"اسبق حلمك",
       "acc.hello":"أهلاً",
       "acc.tab.signup":"حساب جديد",
       "acc.tab.signin":"دخول",
@@ -180,6 +181,7 @@
       "foot.rights":"كل الحقوق محفوظة"
     },
     en: {
+      "acc.tagline":"Get ahead of your dream",
       "acc.hello":"Welcome,",
       "acc.tab.signup":"New account",
       "acc.tab.signin":"Sign in",
@@ -358,6 +360,7 @@
       "foot.rights":"All rights reserved"
     },
     zh: {
+      "acc.tagline":"领先你的梦想",
       "acc.hello":"欢迎，",
       "acc.tab.signup":"新账户",
       "acc.tab.signin":"登录",
@@ -536,6 +539,7 @@
       "foot.rights":"版权所有"
     },
     ja: {
+      "acc.tagline":"夢の先へ",
       "acc.hello":"ようこそ、",
       "acc.tab.signup":"新規アカウント",
       "acc.tab.signin":"ログイン",
@@ -714,6 +718,7 @@
       "foot.rights":"無断転載を禁じます"
     },
     hi: {
+      "acc.tagline":"अपने सपने से आगे",
       "acc.hello":"स्वागत है,",
       "acc.tab.signup":"नया खाता",
       "acc.tab.signin":"साइन इन",
