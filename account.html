@@ -968,6 +968,14 @@ function doSignup(){
     return authPost("signup", { email: f.email, password: f.password });
   }).then(function(d){
     if (!d.access_token) {
+      if (d && d.identities && d.identities.length === 0) {
+        // Supabase answers 200 for an address that already has an account, and sends nothing.
+        S.busy = false; S.view = "signin"; S.err = "";
+        S.msg = (window.I18N && I18N.lang === "ar")
+          ? "البريد ده عليه حساب بالفعل، فمفيش كود جديد بيتبعت. سجّل دخولك بالرقم وكلمة السر."
+          : "This email already has an account, so no new code is sent. Sign in with your mobile number and password.";
+        render(); return;
+      }
       S.pending = { email: f.email, authEmail: f.email, form: f, nameEn: nameEn, code: code, tier: tier };
       S.busy = false; S.view = "verify"; S.err = ""; render(); return;
     }
