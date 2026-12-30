@@ -111,6 +111,7 @@
         .cc-pop { position: fixed; inset: 0; background: rgba(6,2,12,0.72); z-index: 80; display: flex;
                   align-items: center; justify-content: center; padding: 16px; }
         .cc-pop.hidden { display: none; }
+        .otp-hint { margin: 10px 4px 0; font-size: 12.5px; line-height: 1.5; color: #94a3b8; text-align: center; }
         .cc-card { width: 100%; max-width: 460px; max-height: 80vh; display: flex; flex-direction: column;
                    background: #17101f; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; overflow: hidden; }
         .cc-search { width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.06); color: #fff;
@@ -378,7 +379,7 @@
         </div>
         <div id="app" class="px-5 sm:px-12 pb-12"></div>
     </div>
-    <script src="i18n.js?v=17"></script>
+    <script src="i18n.js?v=19"></script>
     <script src="countries.js?v=1"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1021,6 +1022,7 @@ function verifyView(){
     '<form data-act="verify">' +
       '<div class="label-wrap"><span class="label-ar" data-i18n="acc.verify.code">كود التأكيد</span></div>' +
       '<input id="otpCode" class="input-modern text-center text-2xl tracking-[0.4em] font-black" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="123456">' +
+      '<p class="otp-hint" data-i18n="acc.verify.spam">الكود بيوصل في خلال دقيقة. لو مش لاقيه، بص في فولدر الـ Spam وعلّمه «مش سبام».</p>' +
       '<button type="submit" class="w-full mt-6 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + '>' + (S.busy ? "…" : (window.I18N ? I18N.t("acc.verify.btn") : "تأكيد")) + '</button>' +
     '</form>' +
     '<button class="w-full mt-3 text-xs font-bold text-slate-400" data-act="resend" type="button" data-i18n="acc.verify.resend">ابعث الكود تاني</button>' +
