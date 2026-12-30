@@ -1177,7 +1177,7 @@ function renderPublic(){
   // pricing
   const cards = [
     { tag:"", t:T("pr.day.t"), amt:s.dayPass, per:T("pr.day.per"), li:[T("pr.day.l1"),T("pr.day.l2"),T("pr.day.l3"),T("pr.day.l4")], btn:T("pr.day.btn"), featured:true },
-    { tag:"", t:T("pr.office.t"), amt:s.officeMonth, per:T("pr.office.per"), li:[`${money(s.officeMonth)} ${T("pr.office.per")}`,T("pr.office.l2"),T("pr.office.l3"),T("pr.office.l4")], btn:T("pr.office.btn"), featured:false },
+    { tag:"", t:T("pr.office.t"), amt:s.officeMonth, per:T("pr.office.per"), li:[T("pr.office.l1"),T("pr.office.l2"),T("pr.office.l3"),T("pr.office.l4")], btn:T("pr.office.btn"), featured:false },
     { tag:"", t:T("pr.hall.t"), amt:null, per:T("pr.hall.per"), li:[T("pr.hall.l1"),T("pr.hall.l2"),T("pr.hall.l3"),T("pr.hall.l4")], btn:T("pr.hall.btn"), featured:false }
   ];
   $("#pricingGrid").innerHTML = cards.map(c=>`
