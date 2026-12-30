@@ -216,6 +216,18 @@ section.band{padding:64px 0; border-top:1px solid var(--line)}
 .rating-strip a{color:inherit; text-decoration:none; border-bottom:1px solid rgba(242,201,76,.55)}
 .rating-strip a:hover{border-bottom-color:var(--brand)}
 .rating-strip{margin:18px auto 0; text-align:center; font-weight:800; color:var(--text); font-size:14.5px}
+.sec-strip{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+.sec-strip::-webkit-scrollbar{display:none}
+.sec-card{display:flex; flex-direction:column; gap:9px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:9px; text-decoration:none; color:inherit; transition:transform .18s ease, border-color .18s ease}
+.sec-card:hover{transform:translateY(-2px); border-color:var(--brand)}
+.sec-thumb{display:block; border-radius:11px; overflow:hidden; aspect-ratio:16/10; background:var(--line)}
+.sec-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.sec-name{font-weight:800; font-size:14px; text-align:center; line-height:1.25}
+@media (max-width:760px){
+  .sec-strip{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; padding-bottom:2px; -webkit-overflow-scrolling:touch}
+  .sec-card{flex:0 0 44%; scroll-snap-align:start}
+  .sec-name{font-size:13px}
+}
 .svc-list{display:grid; gap:0; border-top:1px solid var(--line)}
 .svc-row{display:flex; justify-content:space-between; gap:18px; align-items:baseline; padding:15px 4px; border-bottom:1px solid var(--line)}
 .svc-row b{font-size:16.5px; font-weight:800}
@@ -485,6 +497,34 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
         </aside>
       </div>
     </div>
+
+    <!-- SECTION STRIP: five compact cards, one per section page -->
+    <section class="band band-strip" id="sectionStrip">
+      <div class="wrap">
+        <nav class="sec-strip" id="secStrip" aria-label="Sections">
+          <a class="sec-card" href="services.html">
+            <span class="sec-thumb"><img src="shared-area-f440a2f7.jpg" alt="" loading="lazy"></span>
+            <span class="sec-name" data-i18n="sec.services">الخدمات</span>
+          </a>
+          <a class="sec-card" href="halls.html">
+            <span class="sec-thumb"><img src="meeting-room-4a81f117.jpg" alt="" loading="lazy"></span>
+            <span class="sec-name" data-i18n="sec.halls">القاعات</span>
+          </a>
+          <a class="sec-card" href="courses.html">
+            <span class="sec-thumb"><img src="lecture-room-f68fe21b.jpg" alt="" loading="lazy"></span>
+            <span class="sec-name" data-i18n="sec.courses">الكورسات</span>
+          </a>
+          <a class="sec-card" href="events.html">
+            <span class="sec-thumb"><img src="training-room-327bb655.jpg" alt="" loading="lazy"></span>
+            <span class="sec-name" data-i18n="sec.events">الفعاليات</span>
+          </a>
+          <a class="sec-card" href="prices.html">
+            <span class="sec-thumb"><img src="lounge-554fae19.jpg" alt="" loading="lazy"></span>
+            <span class="sec-name" data-i18n="sec.prices">الأسعار</span>
+          </a>
+        </nav>
+      </div>
+    </section>
 
     <!-- SERVICES -->
     <section class="band" id="services">
