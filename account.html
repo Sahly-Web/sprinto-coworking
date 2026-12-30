@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SprintO — حسابي وبطاقة العضوية</title>
+<title>Sprinto — حسابي وبطاقة العضوية</title>
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
@@ -354,18 +354,18 @@
     <div id="main-container" class="w-full max-w-2xl glass-card rounded-[3rem] overflow-hidden my-6">
         <div class="pt-12 pb-4 text-center relative">
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-28 bg-purple-600/30 blur-3xl rounded-full pointer-events-none"></div>
-            <div class="wordmark" style="font-size:2.3rem;text-align:center;position:relative;z-index:10">SprintO</div>
+            <div class="wordmark" style="font-size:2.3rem;text-align:center;position:relative;z-index:10">Sprinto</div>
             <div class="start-achieve-text" style="margin-top:8px">Start To Achieve</div>
             <div class="dream-text-ar" style="font-size:1rem" data-i18n="acc.tagline">اسبق حلمك</div>
         </div>
         <div id="app" class="px-5 sm:px-12 pb-12"></div>
     </div>
-    <script src="i18n.js?v=13"></script>
+    <script src="i18n.js?v=14"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
 <script>
-var CARD_TEMPLATE = "<div class=\"card-wrapper-3d\">\n                <div class=\"card-ambient-glow\"></div>\n\n                <div id=\"member-card\" class=\"card-purple text-right\">\n                    <!-- Hologram Light Layer -->\n                    <div class=\"card-hologram-overlay\"></div>\n\n                    <div class=\"flex justify-between items-start mb-3 relative z-10\">\n                        <span class=\"card-logo-text drop-shadow-md\">SprintO</span>\n                        <span id=\"card-tier-text\"\n                            class=\"bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/30 shadow-sm\">{{tier}}</span>\n                    </div>\n\n                    <!-- Chip & Wireless Icon -->\n                    <div class=\"chip-nfc-container relative z-10\">\n                        <div class=\"card-chip\"></div>\n                        <svg class=\"nfc-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                            <path d=\"M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4\" stroke=\"currentColor\"\n                                stroke-width=\"2.5\" stroke-linecap=\"round\" />\n                            <path d=\"M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8\" stroke=\"currentColor\"\n                                stroke-width=\"2.5\" stroke-linecap=\"round\" />\n                            <path d=\"M12 12H12.01\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" />\n                        </svg>\n                    </div>\n\n                    <div class=\"mb-5 relative z-10\">\n                        <p id=\"card-membership-type\"\n                            class=\"text-[11px] opacity-80 mb-0.5 uppercase font-extrabold tracking-wider\">{{type}}</p>\n                        <p id=\"card-english-name\">{{name}}</p>\n                    </div>\n\n                    <div class=\"flex justify-between items-end relative z-10\">\n                        <div id=\"qrcode-container\"></div>\n                        <div class=\"text-left\">\n                            <p class=\"text-[10px] opacity-75 mb-0.5 uppercase font-bold tracking-widest\">Member ID</p>\n                            <p id=\"display-code\" class=\"text-3xl font-black tracking-wider font-mono drop-shadow-md\">{{code}}</p>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            ";
+var CARD_TEMPLATE = "<div class=\"card-wrapper-3d\">\n                <div class=\"card-ambient-glow\"></div>\n\n                <div id=\"member-card\" class=\"card-purple text-right\">\n                    <!-- Hologram Light Layer -->\n                    <div class=\"card-hologram-overlay\"></div>\n\n                    <div class=\"flex justify-between items-start mb-3 relative z-10\">\n                        <span class=\"card-logo-text drop-shadow-md\">Sprinto</span>\n                        <span id=\"card-tier-text\"\n                            class=\"bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/30 shadow-sm\">{{tier}}</span>\n                    </div>\n\n                    <!-- Chip & Wireless Icon -->\n                    <div class=\"chip-nfc-container relative z-10\">\n                        <div class=\"card-chip\"></div>\n                        <svg class=\"nfc-icon\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                            <path d=\"M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4\" stroke=\"currentColor\"\n                                stroke-width=\"2.5\" stroke-linecap=\"round\" />\n                            <path d=\"M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8\" stroke=\"currentColor\"\n                                stroke-width=\"2.5\" stroke-linecap=\"round\" />\n                            <path d=\"M12 12H12.01\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" />\n                        </svg>\n                    </div>\n\n                    <div class=\"mb-5 relative z-10\">\n                        <p id=\"card-membership-type\"\n                            class=\"text-[11px] opacity-80 mb-0.5 uppercase font-extrabold tracking-wider\">{{type}}</p>\n                        <p id=\"card-english-name\">{{name}}</p>\n                    </div>\n\n                    <div class=\"flex justify-between items-end relative z-10\">\n                        <div id=\"qrcode-container\"></div>\n                        <div class=\"text-left\">\n                            <p class=\"text-[10px] opacity-75 mb-0.5 uppercase font-bold tracking-widest\">Member ID</p>\n                            <p id=\"display-code\" class=\"text-3xl font-black tracking-wider font-mono drop-shadow-md\">{{code}}</p>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            ";
 function normalizeDigits(str) {
   if (!str) return '';
   return String(str)
@@ -581,7 +581,7 @@ function fieldSelect(id, label, opts, value){
 function inputField(id, labelAr, labelEn, type, value, extra){
   var ltr = (type === "tel" || type === "password" || type === "email");
   return '<div><div class="label-wrap"><span class="label-ar">' + labelAr + '</span>' +
-    (labelEn ? '<span class="label-en">' + labelEn + "</span>" : "") + "</div>" +
+     + "</div>" +
     '<input id="' + id + '" type="' + (type||"text") + '" class="input-modern' + (ltr ? ' text-left" dir="ltr' : '"') +
     ' value="' + esc(value||"") + '" ' + (extra||"") + "></div>";
 }
@@ -622,10 +622,10 @@ function signupForm(v){
       inputField("phoneSecondary", "رقم احتياطي (اختياري)", "Alt Phone", "tel", v.phone2 || "", 'inputmode="numeric" maxlength="11" placeholder="اختياري"') +
       inputField("pass", "كلمة السر *", "Password", "password", "", 'required autocomplete="new-password" placeholder="6 حروف على الأقل"') +
       fieldSelect("gender", "الجنس *", [["","اختر الجنس..."],["Male","ذكر | Male"],["Female","أنثى | Female"]], v.gender || "") +
-      inputField("address", "العنوان *", "Address", "text", v.address || "", 'required placeholder="القاهرة، مدينة نصر..."') +
+      inputField("address", "العنوان *", "Address", "text", v.address || "", 'required placeholder="العجمي، الإسكندرية..."') +
     "</div>" +
     (isStudent ? '<div class="mt-5 section-box">' +
-      '<div class="label-wrap"><span class="label-ar">المرحلة الدراسية</span><span class="label-en">Study Level</span></div>' +
+      '<div class="label-wrap"><span class="label-ar">المرحلة الدراسية</span></div>' +
       '<select id="studyLevel" required class="input-modern font-bold cursor-pointer" onchange="window.__level()">' +
         '<option value="">اختر المرحلة...</option>' +
         '<option value="HighSchool">ثانوي</option><option value="University">جامعة</option><option value="OtherS">أخرى</option>' +
@@ -644,7 +644,7 @@ function signupForm(v){
         '<input id="parentPhone" class="input-modern text-left" dir="ltr" placeholder="موبايل ولي الأمر">' +
       "</div></div>" : "") +
     (role !== "Student" && role !== "Course Student" && role !== "Parent" ? '<div class="mt-5">' +
-      '<div class="label-wrap"><span class="label-ar">' + (role==="Freelancer" ? "مجال العمل" : role==="Trainer" ? "مجال التدريب" : "اسم الكيان") + '</span><span class="label-en">Details</span></div>' +
+      '<div class="label-wrap"><span class="label-ar">' + (role==="Freelancer" ? "مجال العمل" : role==="Trainer" ? "مجال التدريب" : "اسم الكيان") + '</span></div>' +
       '<input id="dynamicInfo" class="input-modern" value="' + esc(v.dynamic_info||"") + '"></div>' : "") +
     '<div class="mt-4">' + inputField("email", "البريد الإلكتروني (اختياري)", "Email", "email", v.email || "", 'placeholder="name@domain.com"') + "</div>" +
     '<button type="submit" class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase"' + (S.busy?" disabled":"") + ">" + (S.busy ? "جاري الحفظ..." : "إنشاء الحساب واستلام البطاقة") + "</button>" +
@@ -870,7 +870,7 @@ function downloadCard(){
   if (!el || !window.html2canvas) { S.msg = "التحميل مش متاح دلوقتي."; render(); return; }
   html2canvas(el, { scale: 3, backgroundColor: null }).then(function(canvas){
     var a = document.createElement("a");
-    a.download = "SprintO_" + (S.card.code || "card") + ".png";
+    a.download = "Sprinto_" + (S.card.code || "card") + ".png";
     a.href = canvas.toDataURL("image/png");
     a.click();
     log("card_download", { code: S.card.code });
