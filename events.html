@@ -72,7 +72,7 @@
       </div>
     </div>
   </footer>
-<script src="i18n.js?v=18" defer></script>
+<script src="i18n.js?v=26" defer></script>
 <script>(function(){var f={ar:"AR",en:"EN",zh:"ZH",ja:"JA",hi:"HI"};function wire(){var b=document.getElementById("langBtn"),m=document.getElementById("langMenu"),fl=document.getElementById("langFlag");if(!b||!m)return;b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;});document.addEventListener("click",function(){m.hidden=true;});m.addEventListener("click",function(e){var t=e.target.closest("[data-lang]");if(!t)return;I18N.setLang(t.getAttribute("data-lang"));m.hidden=true;if(fl)fl.textContent=f[I18N.lang]||"";});document.addEventListener("i18n:changed",function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});I18N.init().then(function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();})();</script>
 <script>
 const SB = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
@@ -82,6 +82,7 @@ async function sbGet(path){
   return r.json();
 }
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T = k => { try { return window.I18N ? I18N.t(k) : k; } catch(e) { return k; } };
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
 
 /* Each event: title, when, where, tag, tracks, line, video (mp4 url), fb (facebook post url).
@@ -116,7 +117,7 @@ grid.innerHTML = EVENTS.map((e,i)=>`
       ${e.fb ? `<p><a class="btn" href="${esc(e.fb)}" target="_blank" rel="noopener">شوف البوست على فيسبوك</a></p>` : ``}
     </div>
   </article>`).join("")
-  + `<div class="empty-state" style="grid-column:1/-1">مفيش اكتيفيتي سابقة معروضة لحد ما تتضاف من لوحة التحكم.</div>`;
+  + (EVENTS.length ? `` : `<div class="empty-state" style="grid-column:1/-1">${esc(T("ev.empty"))}</div>`);
 
 /* play the videos one after another as the page opens */
 (function(){
