@@ -42,8 +42,8 @@
 <section class="band"><div class="wrap"><div class="grid g3" id="servicesGrid"></div></div></section>
 
 <section class="band" id="servicesList"><div class="wrap">
-  <h2 style="margin:0 0 6px" data-i18n="svc.ours.h">خدماتنا</h2>
-  <p style="color:var(--muted); margin:0 0 18px; max-width:60ch" data-i18n="svc.ours.lead">اللي بتلاقيه جوه المكان.</p>
+  <h2 style="margin:0 0 6px" data-i18n="svc.ours">خدماتنا</h2>
+  <p style="color:var(--muted); margin:0 0 18px; max-width:60ch" data-i18n="svc.ours.d">اللي بتلاقيه جوه المكان.</p>
   <div class="grid g3" id="grid"></div>
 </div></section>
 </main>
@@ -108,13 +108,14 @@ const FIVE = [
   { k:"svc.virtual", d:"svc.virtual.d", href:"index.html#contact", tag:"svc.soon" },
   { k:"svc.courses", d:"svc.courses.d", href:"courses.html",  tag:"" }
 ];
+function tr(k){ try { return (window.I18N && I18N.t) ? I18N.t(k) : k; } catch(e){ return k; } }
 function drawFive(){
   const box = document.getElementById("servicesGrid");
   if (!box) return;
   box.innerHTML = FIVE.map(function(x){
     return '<a class="area-link" href="' + x.href + '"><article class="card area"><div class="body">'
-      + (x.tag ? '<span class="cap" style="display:inline-block; margin-bottom:8px">' + esc(T(x.tag)) + '</span>' : '')
-      + '<h3>' + esc(T(x.k)) + '</h3><p>' + esc(T(x.d)) + '</p></div></article></a>';
+      + (x.tag ? '<span class="cap" style="display:inline-block; margin-bottom:8px">' + esc(tr(x.tag)) + '</span>' : '')
+      + '<h3>' + esc(tr(x.k)) + '</h3><p>' + esc(tr(x.d)) + '</p></div></article></a>';
   }).join("");
 }
 drawFive();
