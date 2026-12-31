@@ -108,7 +108,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=28" defer></script>
+<script src="i18n.js?v=29" defer></script>
 </head>
 
 <body>
@@ -132,6 +132,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
       <div class="nav-tools">
 
+        <a class="btn btn-wa" id="waBar" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4m-3.1 4c-.2 0-.5.1-.7.4s-.9.9-.9 2.1.9 2.4 1 2.6 1.8 2.9 4.4 3.9c2.2.9 2.6.7 3.1.6s1.6-.6 1.8-1.3.2-1.2.2-1.3-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6.3-.5v-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></svg></a>
         <a class="btn btn-primary" href="account.html" data-i18n="cta.join">انضم لعيلة سبرينتو</a>
         </div>
     </div>
@@ -147,6 +148,11 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
         <div class="rating-strip" id="ratingStrip"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt" target="_blank" rel="noopener" data-i18n="hero.rating.line">4.8 من 95 تقييم على جوجل</a></div>
       </div>
     </section>
+
+    <section class="band" id="reviews" hidden><div class="wrap">
+      <h2 style="margin:0 0 14px" data-i18n="rev.h">آراء عملائنا</h2>
+      <div class="marquee"><div class="marquee-track" id="revTrack"></div></div>
+    </div></section>
 
     <!-- HERO -->
     <div class="hero">
@@ -231,64 +237,6 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
     </section>
 
     <!-- HALLS -->
-    <section class="band" id="halls">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="t">
-            <span class="sec-tag" data-i18n="sec.halls">القاعات</span>
-            <h2 data-i18n="sec.halls.h2">القاعات والمساحات</h2>
-            <p id="hallsNote" data-i18n="lead.halls">كل قاعة بمساحتها وإمكاناتها. الصور بتتحدّث من لوحة التحكم.</p>
-          </div>
-        </div>
-        <div class="brand-tabs" id="hallTabs"></div>
-        <div class="grid g3" id="hallsGrid">
-          <article class="card hall"><div class="body"><h3>Shared Area</h3><p>المساحة المشتركة للشغل اليومي.</p></div></article>
-          <article class="card hall"><div class="body"><h3>Private Office</h3><p>مكتب خاص بباب، متاح للإيجار الشهري.</p></div></article>
-          <article class="card hall"><div class="body"><h3>Meeting Room</h3><p>قاعة اجتماعات مغلقة.</p></div></article>
-          <article class="card hall"><div class="body"><h3>Lecture Room</h3><p>قاعة المحاضرات والتدريب.</p></div></article>
-          <article class="card hall"><div class="body"><h3>الجلسة العربية</h3><p>قعدة عربية للشغل الجماعي والاستراحة.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- COURSES -->
-    <section class="band" id="courses">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="t">
-            <span class="sec-tag" data-i18n="sec.courses">الكورسات</span>
-            <h2 data-i18n="sec.courses.h2">كورسات وورش</h2>
-            <p data-i18n="lead.courses">بالشراكة مع أكاديميات ومدربين — من داخل المكان.</p>
-          </div>
-        </div>
-        <div class="grid g3" id="coursesGrid">
-          <article class="card"><div class="body"><h3>Robotics</h3></div></article>
-          <article class="card"><div class="body"><h3>Marketing</h3></div></article>
-          <article class="card"><div class="body"><h3>Graphic Design</h3></div></article>
-          <article class="card"><div class="body"><h3>Photoshop</h3></div></article>
-          <article class="card"><div class="body"><h3>Photography</h3></div></article>
-          <article class="card"><div class="body"><h3>Microsoft Skills</h3></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- BUFFET -->
-    <section class="band" id="buffet">
-      <div class="wrap split">
-        <div>
-          <span class="sec-tag" data-i18n="sec.buffet">البوفيه</span>
-          <h2 data-i18n="sec.buffet.h2" style="margin:0 0 10px; font-size:clamp(23px,2.6vw,31px); font-weight:800">قهوة، سناكس، وطلب على واتساب</h2>
-          <p style="color:var(--muted); margin:0 0 18px"><span data-i18n="buffet.pre">البوفيه جوه المكان، وأسعاره من</span> <b id="buffetRange">2 – 25</b> <span data-i18n="buffet.post">جنيه. تقدر تطلب وتستلم من غير ما تسيب شغلك، أو تطلب على واتساب ونجهزه لك.</span></p>
-          <div class="hero-cta" style="margin-bottom:0">
-            <a class="btn btn-primary" id="waBuffet" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A8%D9%88%D9%81%D9%8A%D9%87" data-i18n="cta.order">اطلب على واتساب</a>
-            <a class="btn btn-ghost" href="#pricing" data-i18n="cta.subscribe">تفاصيل الاشتراك</a>
-          </div>
-        </div>
-        <div class="price-list" id="buffetList"></div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
     <section class="band" id="partners" hidden>
       <div class="wrap">
         <div class="sec-head">
@@ -319,25 +267,6 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
     </section>
 
     <!-- EVENT -->
-    <section class="band" id="events">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="t">
-            <span class="sec-tag" data-i18n="sec.events">الفعاليات</span>
-            <h2 data-i18n="sec.events.h2">فعاليات في المكان</h2>
-          </div>
-        </div>
-        <article class="event-card">
-          <h3>The Success Formula 2026 — Decode Your Future</h3>
-          <div class="meta"><span data-i18n="ev.when">كل جمعة 4 – 10 مساءً</span><span data-i18n="ev.where">في Sprinto Space</span><span data-i18n="ev.who">لخريجي الثانوية</span></div>
-          <p style="margin:0; color:var(--muted)" data-i18n="ev.paths">المسارات: Career Paths · Freelancing · AI Tools · CV &amp; HR Tips · Marketing · Networking</p>
-          <p class="slogan" style="margin:0">Your future. Your choice. Your formula.</p>
-          <div><a class="btn btn-primary" href="account.html" data-i18n="cta.register">سجّل في الفعالية</a></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
     <section class="band" id="contact">
       <div class="wrap">
         <div class="sec-head">
@@ -593,15 +522,6 @@ applyTheme(localStorage.getItem("sprinto_theme") || "light");
 function visible(rows){ return (rows||[]).filter(r => String(r.visible ?? "1") !== "0").sort((a,b)=>(+a.sort||0)-(+b.sort||0)); }
 
 /* النصين: Business Hub وCo-working */
-const BUFFET_MENU = [
-  { name_ar: "كاكاو", key: "bf.cocoa", price: 27 }, { name_ar: "سحلب مكسرات وفواكه", key: "bf.sahlab", price: 45 },
-  { name_ar: "مانجو", key: "bf.mango", price: 45 }, { name_ar: "زبادي", key: "bf.yogurt", price: 40 }, { name_ar: "موز", key: "bf.banana", price: 40 },
-  { name_ar: "جوافة", key: "bf.guava", price: 40 }, { name_ar: "ليمون", key: "bf.lemon", price: 25 }, { name_ar: "ليمون بالنعناع", key: "bf.lemonmint", price: 30 },
-  { name_ar: "كوكتيل", key: "bf.cocktail", price: 50 }, { name_ar: "بلح", key: "bf.dates", price: 40 }, { name_ar: "أوريو", key: "bf.oreo", price: 45 },
-  { name_ar: "آيس كوفي", key: "bf.icedcoffee", price: 40 }, { name_ar: "آيس شوكليت", key: "bf.icedchoc", price: 40 },
-  { name_ar: "أم علي سادة", key: "bf.omali", price: 45 }, { name_ar: "أم علي مكسرات", key: "bf.omalinuts", price: 55 },
-  { name_ar: "أم علي مكسرات وفواكه", key: "bf.omalifruit", price: 60 }
-];
 const PARTNERS = ["SANNAD Business Solutions", "Media Builders Marketing Agency", "Cake Lovers", "Gateway"];
 
 const BRANDS = {
@@ -654,6 +574,22 @@ function waLink(text){
 
 function T(k){ try { return window.I18N ? I18N.t(k) : k; } catch(e){ return k; } }
 
+function setHTML(sel, html){ const el = $(sel); if (el) el.innerHTML = html; }
+function setText(sel, txt){ const el = $(sel); if (el) el.textContent = txt; }
+
+function renderReviews(rows){
+  const sec = $("#reviews"), track = $("#revTrack");
+  if (!sec || !track) return;
+  const list = (rows||[]).filter(function(r){ return r && r.approved === true && String(r.comment||"").trim(); });
+  if (!list.length){ sec.hidden = true; track.innerHTML = ""; return; }
+  const cards = list.map(function(r){
+    const stars = Math.max(1, Math.min(5, Number(r.rating)||5));
+    return `<figure class="rev-card"><div class="rev-stars">${"★".repeat(stars)}</div><blockquote>${esc(r.comment)}</blockquote><figcaption>${esc(r.name||"")}</figcaption></figure>`;
+  }).join("");
+  track.innerHTML = cards + cards;
+  sec.hidden = false;
+}
+
 function renderPublic(){
   const d = STATE.data, s = d.settings;
 
@@ -663,6 +599,8 @@ function renderPublic(){
     [s.officeMonth ? T("price.from") + " " + money(s.officeMonth) : "—", T("price.officeMonth")],
     [T("price.free"), T("price.wifi")]
   ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
+
+  sbGet("reviews?select=*&approved=eq.true&order=sort.asc").then(renderReviews).catch(function(){ });
 
   // brand entry points: two buttons, not hero panels
   const split = $("#brandSplit");
@@ -691,13 +629,21 @@ function renderPublic(){
   }
   document.body.setAttribute("data-brand", STATE.brand);
   // services
-  const svcRows = visible(d.services);
-  if (svcRows.length) $("#servicesGrid").innerHTML = `<div class="svc-list">` + svcRows.map(x=>`
-    <div class="svc-row"><b>${esc(TCOL(x))}</b><span>${esc(DCOL(x))}</span></div>`).join("") + `</div>`;
+  const FIVE = [
+    { k:"svc.ours",    d:"svc.ours.d",    href:"services.html" },
+    { k:"svc.events",  d:"svc.events.d",  href:"events.html" },
+    { k:"svc.halls",   d:"svc.halls.d",   href:"halls.html" },
+    { k:"svc.virtual", d:"svc.virtual.d", href:"services.html" },
+    { k:"svc.courses", d:"svc.courses.d", href:"courses.html" }
+  ];
+  setHTML("#servicesGrid", `<div class="grid g3" style="margin-top:18px">` + FIVE.map(x=>`
+    <a class="area-link" href="${x.href}"><article class="card area"><div class="body">
+      <h3>${esc(T(x.k))}</h3><p>${esc(T(x.d))}</p>
+    </div></article></a>`).join("") + `</div>`);
 
   // halls
   const hallRows = visible(d.halls);
-  if (hallRows.length) $("#hallsGrid").innerHTML = hallRows.map(x=>`
+  if (hallRows.length) setHTML("#hallsGrid",  hallRows.map(x=>`
     <article class="card hall">
       <div class="ph">${safeUrl(x.image_url)
         ? `<img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.name_ar)}" loading="lazy">`
@@ -707,11 +653,11 @@ function renderPublic(){
         ${x.capacity?`<span class="cap">تستوعب ${esc(x.capacity)} فرد</span>`:``}
         <p>${esc(DCOL(x))}</p>
       </div>
-    </article>`).join("");
+    </article>`).join(""));
 
   // courses
   const cs = visible(d.courses);
-  if (cs.length) $("#coursesGrid").innerHTML = cs.map(x=>`
+  if (cs.length) setHTML("#coursesGrid",  cs.map(x=>`
     <article class="card">
       ${safeUrl(x.image_url)?`<div style="margin:-22px -22px 16px; border-radius:16px 16px 0 0; overflow:hidden"><img src="${esc(safeUrl(x.image_url))}" alt="${esc(TCOL(x))}" style="height:150px; width:100%; object-fit:cover" loading="lazy"></div>`:""}
       <h3>${esc(TCOL(x))}</h3>
@@ -722,13 +668,13 @@ function renderPublic(){
         ${x.price?`<span style="color:var(--brand); font-weight:800">${money(x.price)}</span>`:""}
       </div>
       <a class="btn btn-soft" style="margin-top:12px; width:100%" href="account.html?course=${encodeURIComponent(TCOL(x))}">${esc(T("course.signup"))}</a>
-    </article>`).join("");
+    </article>`).join(""));
 
   // buffet
-  const bf = (visible(d.buffet).length ? visible(d.buffet) : BUFFET_MENU);
+  const bf = visible(d.buffet);
   const bp = bf.map(x=>Number(x.price)).filter(n=>n>0);
-  $("#buffetRange").textContent = bp.length ? (Math.min.apply(null,bp) + " – " + Math.max.apply(null,bp)) : "";
-  $("#buffetList").innerHTML = bf.map(x=>`<div class="price-row"><span>${esc(x.key ? T(x.key) : x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join("");
+  setText("#buffetRange", bp.length ? (Math.min.apply(null,bp) + " – " + Math.max.apply(null,bp)) : "";
+  setHTML("#buffetList", bf.map(x=>`<div class="price-row"><span>${esc(x.key ? T(x.key) : x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join(""));
 
   // pricing
   const cards = [
