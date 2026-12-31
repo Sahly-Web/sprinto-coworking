@@ -504,3 +504,10 @@ header.site{position:relative}
   .nav-links.open a{padding:12px 10px; font-size:15px; color:var(--text)}
   .burger{display:grid}
 }
+
+/* hero background photo, dark overlay keeps the text readable */
+.hero{position:relative}
+.hero-bg{position:absolute; inset:0; z-index:-2; background-size:cover; background-position:center; background-repeat:no-repeat; opacity:.42}
+.hero-bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,14,26,.55) 0%, rgba(22,14,26,.94) 78%)}
+/* service cards with a picture */
+.card.area .ph img{width:100%; height:170px; object-fit:cover; display:block}
