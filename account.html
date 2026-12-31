@@ -1281,7 +1281,7 @@ loadSession();
 render();
 function boot(){
   if (window.I18N) {
-    document.addEventListener("i18n:changed", function(){ try { render(); } catch(e){} });
+    document.addEventListener("i18n:changed", function(){ try { render(); loadActivity(); loadVisits(); } catch(e){} });
     I18N.init();
   }
   if (S.token) { loadMine(); }
