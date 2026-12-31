@@ -108,7 +108,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=32" defer></script>
+<script src="i18n.js?v=33" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -302,7 +302,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><a id="infoPhone" href="tel:01272955838">01272955838</a></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.land">خط أرضي</b><a href="tel:+2034389792">03 43 89 792</a></div></li>
               <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c.hours">المواعيد</b><small id="infoHours">8 الصبح – 10 بالليل، كل يوم</small></div></li>
-              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small data-i18n="c.addr">طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small data-i18n="c.area">طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
             </ul>
             <div class="map">
               <iframe id="mapFrame" src="https://maps.google.com/maps?q=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt&amp;output=embed&amp;hl=ar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع سبرينتو على الخريطة"></iframe>
@@ -823,36 +823,47 @@ function renderPublic(){
 }
 
 /* ---------------- booking form ---------------- */
-$("#bookForm").addEventListener("submit", async (e)=>{
-  e.preventDefault();
-  const f = e.target, msg = $("#bkMsg"), btn = $("#bkSubmit");
-  const row = {
-    id: "b" + Date.now(),
-    created_at: new Date().toISOString(),
-    name: f.name.value.trim(),
-    phone: f.phone.value.trim(),
-    service: f.service.value,
-    date: f.date.value,
-    time: "",
-    notes: f.notes.value.trim(),
-    status: "new"
-  };
-  if (!row.name || !row.phone){
-    msg.className = "form-msg err"; msg.textContent = "الاسم والموبايل مطلوبين."; return;
-  }
-  btn.disabled = true; btn.textContent = "جاري الإرسال…";
-  try{
-    const txt = `طلب حجز — ${row.service}\nالاسم: ${row.name}\nالموبايل: ${row.phone}\nاليوم: ${row.date||"—"}\nتفاصيل: ${row.notes||"—"}`;
-    window.open(waLink(txt), "_blank");
-    msg.className = "form-msg ok";
-    msg.textContent = "فتحنا لك واتساب برسالة جاهزة — ابعت الرسالة وهنرد عليك.";
-  }catch(err){
-    msg.className = "form-msg err";
-    msg.textContent = "مش قادرين نبعت دلوقتي: " + err.message + " — كلمنا على واتساب.";
-  }finally{
-    btn.disabled = false; btn.textContent = "ابعت الطلب";
-  }
-});
+(function(){
+  const form = document.getElementById("bookForm");
+  if (!form) return;
+  const T = function(k, fb){ try { const v = window.I18N && I18N.t && I18N.t(k); return (v && v !== k) ? v : fb; } catch(e){ return fb; } };
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const msg = document.getElementById("bkMsg"), btn = document.getElementById("bkSubmit");
+    const el = form.elements;
+    const name = (el.name.value || "").trim();
+    const phone = (el.phone.value || "").trim();
+    const date = el.date ? el.date.value : "";
+    const notes = (el.notes.value || "").trim();
+    const opt = el.service.options[el.service.selectedIndex];
+    const service = opt ? opt.textContent.trim() : "";
+    if (!name || !phone){
+      msg.className = "form-msg err";
+      msg.textContent = T("form.err", "الاسم والموبايل مطلوبين.");
+      try { (name ? el.phone : el.name).focus(); } catch(err){}
+      return;
+    }
+    const txt = T("sec.contact", "تواصل وحجز") + " — " + service + "\n"
+      + T("form.name", "الاسم") + ": " + name + "\n"
+      + T("form.mobile", "الموبايل") + ": " + phone + "\n"
+      + T("form.day", "اليوم المناسب") + ": " + (date || "—") + "\n"
+      + T("form.notes", "تفاصيل إضافية") + ": " + (notes || "—");
+    const url = waLink(txt);
+    const old = btn.textContent;
+    btn.disabled = true; btn.textContent = T("form.sending", "جاري الإرسال…");
+    try {
+      const w = window.open(url, "_blank");
+      msg.className = "form-msg ok";
+      msg.textContent = T("form.ok", "فتحنا لك واتساب برسالة جاهزة — ابعت الرسالة وهنرد عليك.");
+      if (!w) { location.href = url; }
+    } catch(err) {
+      msg.className = "form-msg err";
+      msg.textContent = T("form.fail", "مش قادرين نفتح واتساب دلوقتي — كلمنا على 01272955838.");
+    } finally {
+      btn.disabled = false; btn.textContent = old;
+    }
+  });
+})();
 
 /* ---------------- public boot ---------------- */
 function bootPublic(){
