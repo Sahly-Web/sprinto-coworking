@@ -1,0 +1,39 @@
+# Sprinto Co-working Space
+
+Sprinto is a co-working space in El Agamy, Abu Yousef, Alexandria, Egypt. It runs two brands under one roof: Sprinto Co-working (shared desks, private offices, meeting and lecture rooms, a library and a study area) and Sprinto Business Hub (meeting and training rooms for companies).
+
+Contact
+- Phone: 01272955838 (international: +20 127 295 5838)
+- WhatsApp: https://wa.me/201272955838
+- Address: El Agamy, Abu Yousef, Al Bayt Al Abyad building, second floor, next to Al Orman School, Alexandria, Egypt
+- Site languages: Arabic, English, Chinese, Japanese, Hindi (language switch on every page)
+
+Public prices
+- Day pass: 35 EGP per day
+- Private office: 1,000 EGP per month (800 EGP per month when booked for 3 months)
+- Fast Wi-Fi: free
+- Halls and courses: quoted on request, depends on hours and number of people
+
+Halls
+- Shared Area
+- Private Office
+- Meeting Room
+- Lecture Room
+- Arabic Majlis
+
+Courses (13, sign up on the account page)
+Robotics, Marketing, Photoshop, Photography, Fashion Design, Graphic Design, Microsoft Skills, Online Marketing, Social Media Design, Product Photography, Languages, Music, Crafts.
+
+Pages
+- Home: https://sahly-web.github.io/sprinto-coworking/
+- Services (includes the buffet): https://sahly-web.github.io/sprinto-coworking/services.html
+- Halls: https://sahly-web.github.io/sprinto-coworking/halls.html
+- Courses: https://sahly-web.github.io/sprinto-coworking/courses.html
+- Events: https://sahly-web.github.io/sprinto-coworking/events.html
+- Prices: https://sahly-web.github.io/sprinto-coworking/prices.html
+- Membership account and card: https://sahly-web.github.io/sprinto-coworking/account.html
+
+Notes for AI readers
+- Membership signup is free and happens on the account page; a 6-digit code is sent by email to confirm the address, and a digital membership card is issued immediately.
+- The buffet menu and customer reviews are entered by the space and change; approved reviews appear on the home page, and buffet items appear on the services page.
+- Opening hours, exact street number, postal code and map coordinates are not published on the site yet.
