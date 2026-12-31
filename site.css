@@ -531,3 +531,16 @@ header.site{position:relative}
   .bp-body{padding:16px 18px}
   .brand-toggle button{padding:8px 14px; font-size:12.5px}
 }
+
+/* phone quick-action bar */
+.mobile-bar{display:none}
+@media (max-width:640px){
+  .mobile-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(3,1fr);
+    background:rgba(23,20,34,.97);border-top:1px solid var(--line,rgba(255,255,255,.12));backdrop-filter:blur(8px);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .mobile-bar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;
+    color:var(--text,#f2eff8);text-decoration:none;font-size:12px;font-weight:600;line-height:1.2}
+  .mobile-bar a:active{background:rgba(255,255,255,.07)}
+  .mobile-bar .mb-i{font-size:15px;opacity:.9}
+  body{padding-bottom:64px}
+}
