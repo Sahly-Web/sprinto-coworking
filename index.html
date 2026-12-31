@@ -608,7 +608,7 @@ function renderReviews(rows){
 
 /* ---------------- brand toggle ---------------- */
 let BRAND_TABS = null;
-let BRAND_ACTIVE = "coworking";
+let BRAND_ACTIVE = (function(){ try { var m = location.search.match(/[?&]brand=([a-z]+)/i); return m ? m[1].toLowerCase() : "coworking"; } catch(e){ return "coworking"; } })();
 
 function brandText(row, field){
   const L = LANGX();
