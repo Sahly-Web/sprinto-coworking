@@ -214,10 +214,11 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
       </div>
     </div>
 
-    <section class="band band-brands" id="brands" style="padding-bottom:0">
-      <div class="wrap" style="display:none">
+    <section class="band band-brands" id="brands">
+      <div class="wrap">
+        <div class="brand-toggle" id="brandToggle" role="tablist" aria-label="Sprinto brands"></div>
+        <div class="brand-panel" id="brandPanel"></div>
       </div>
-      <div class="brand-split" id="brandSplit"></div>
       <div class="wrap">
         <div class="rating-strip" id="ratingStrip"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt" target="_blank" rel="noopener" data-i18n="hero.rating.line">4.8 من 95 تقييم على جوجل</a></div>
       </div>
@@ -604,6 +605,62 @@ function renderReviews(rows){
   sec.hidden = false;
 }
 
+
+/* ---------------- brand toggle ---------------- */
+let BRAND_TABS = null;
+let BRAND_ACTIVE = "coworking";
+
+function brandText(row, field){
+  const L = LANGX();
+  if (!row) return "";
+  if (L === "ar") return row[field + "_ar"] || row[field + "_en"] || "";
+  if (L === "en") return row[field + "_en"] || row[field + "_ar"] || "";
+  const b = BRANDS[row.key];
+  if (b){
+    if (field === "line") return b["tag_" + L] || b.tag_en || b.tag || "";
+    if (field === "title") return b.en || "";
+  }
+  return row[field + "_en"] || row[field + "_ar"] || "";
+}
+
+function brandChipsFor(row){
+  const L = LANGX();
+  if (!row) return [];
+  if (L === "ar") return row.chips_ar || row.chips_en || [];
+  if (L === "en") return row.chips_en || row.chips_ar || [];
+  const b = BRANDS[row.key];
+  return (b && b["chips_" + L]) || row.chips_en || row.chips_ar || [];
+}
+
+function renderBrandTabs(){
+  const toggle = $("#brandToggle"), panel = $("#brandPanel");
+  if (!toggle || !panel) return;
+  const rows = (BRAND_TABS || []).filter(function(r){ return r && r.visible !== false; });
+  if (!rows.length) return;
+  if (!rows.some(function(r){ return r.key === BRAND_ACTIVE; })) BRAND_ACTIVE = rows[0].key;
+  toggle.innerHTML = rows.map(function(r){
+    const on = r.key === BRAND_ACTIVE;
+    return `<button type="button" role="tab" data-brand-key="${esc(r.key)}" aria-selected="${on ? "true" : "false"}" class="${on ? "on" : ""}">${esc(brandText(r, "label"))}</button>`;
+  }).join("");
+  toggle.querySelectorAll("[data-brand-key]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      BRAND_ACTIVE = btn.getAttribute("data-brand-key");
+      renderBrandTabs();
+    });
+  });
+  const row = rows.filter(function(r){ return r.key === BRAND_ACTIVE; })[0];
+  const chips = brandChipsFor(row);
+  panel.innerHTML = `
+    ${row.image_url ? `<div class="bp-img"><img src="${esc(safeUrl(row.image_url))}" alt="${esc(brandText(row, "title"))}" loading="lazy"></div>` : ``}
+    <div class="bp-body">
+      <h3>${esc(brandText(row, "title"))}</h3>
+      <p>${esc(brandText(row, "line"))}</p>
+      <div class="bc-list">${chips.map(function(c){ return `<span>${esc(c)}</span>`; }).join("")}</div>
+      <a class="btn btn-primary" href="${esc(row.cta_href || "account.html")}">${esc(brandText(row, "cta"))}</a>
+    </div>`;
+  document.body.setAttribute("data-brand", BRAND_ACTIVE);
+}
+
 function renderPublic(){
   const d = STATE.data, s = d.settings;
 
@@ -621,6 +678,15 @@ function renderPublic(){
     { k:"svc.virtual", d:"svc.virtual.d", href:"services.html" },
     { k:"svc.courses", d:"svc.courses.d", href:"courses.html" }
   ];
+  if (BRAND_TABS === null){
+    BRAND_TABS = [];
+    sbGet("brand_tabs?select=*&order=sort.asc").then(function(rows){
+      BRAND_TABS = rows || [];
+      renderBrandTabs();
+    }).catch(function(){ BRAND_TABS = []; });
+  } else {
+    renderBrandTabs();
+  }
   sbGet("reviews?select=*&approved=eq.true&order=sort.asc").then(renderReviews).catch(function(){ });
   sbGet("service_tiles?select=*").then(function(rows){
     const map = {};
@@ -666,31 +732,9 @@ function renderPublic(){
     });
   }
 
-  // brand entry points: two buttons, not hero panels
-  const split = $("#brandSplit");
-  if (split){
-    split.innerHTML = `<div class="brand-entries">
-      <div class="be-logo"><img src="logo-full.png" alt="Sprinto Co-working Space" loading="lazy"></div>
-      <div class="be-row">
-        <button class="btn btn-brand" data-brand-btn="business">${esc(T("brand.business.cta"))}</button>
-        <button class="btn btn-brand" data-brand-btn="coworking">${esc(T("brand.coworking.cta"))}</button>
-      </div>
-      <div class="be-detail" id="beDetail" hidden></div>
-    </div>`;
-    split.querySelectorAll("[data-brand-btn]").forEach(function(b){
-      b.addEventListener("click", function(){
-        const k = b.getAttribute("data-brand-btn");
-        const d = $("#beDetail");
-        if (d && d.getAttribute("data-open") === k) { d.hidden = true; d.setAttribute("data-open",""); return; }
-        const bd = BRANDS[k];
-        if (!bd || !d) return;
-        d.innerHTML = `<h3>${esc(bd.ar)}<span class="bc-en">${esc(bd.en)}</span></h3>
-          <p>${esc(brandTag(bd))}</p>
-          <div class="bc-list">${brandChips(bd).map(c=>`<span>${esc(c)}</span>`).join("")}</div>`;
-        d.hidden = false; d.setAttribute("data-open", k);
-      });
-    });
-  }
+  // brand toggle + card, all copy and the image come from public.brand_tabs
+  renderBrandTabs();
+
   document.body.setAttribute("data-brand", STATE.brand);
   // services
   setHTML("#servicesGrid", `<div class="grid g3" style="margin-top:18px">` + FIVE.map(x=>`
@@ -833,7 +877,7 @@ else bootPublic();
       if (flag) flag.textContent = flags[I18N.lang] || "AR";
     });
   }
-  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "AR"; try { if (typeof STATE!=="undefined" && STATE && STATE.data) renderPublic(); } catch(e){} });
+  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "AR"; try { if (typeof renderBrandTabs === "function") renderBrandTabs(); } catch(e){} try { if (typeof STATE!=="undefined" && STATE && STATE.data) renderPublic(); } catch(e){} });
   I18N.init().then(function(){ if (flag) flag.textContent = flags[I18N.lang] || "AR"; });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
