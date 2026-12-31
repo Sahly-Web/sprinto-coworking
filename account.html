@@ -843,7 +843,7 @@ function phHint(iso){
 }
 function phoneField(id, label, required, value){
   var iso = PH[id] || "EG", c = ccOf(iso);
-  return '<div><div class="label-wrap"><span class="label-ar">' + label + '</span></div>' +
+  return '<div><div class="label-wrap"><label class="label-ar" for="' + id + '">' + label + '</label></div>' +
     '<div class="pf"><button type="button" class="cc-btn" data-cc="' + id + '"><span class="cc-flag">' + c[4] + '</span><span class="cc-dial">' + c[3] + '</span></button>' +
     '<input id="' + id + '" type="tel" inputmode="numeric" dir="ltr" class="input-modern text-left' + '" value="' + esc(value || "") + '"' +
     (required ? " required" : "") + ' placeholder="' + esc(phHint(iso)) + '" autocomplete="tel-national" data-ph="' + id + '"></div>' +
