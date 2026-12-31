@@ -529,7 +529,6 @@ const waOf = (v) => {
   const d = phoneOf(v).replace(/\D/g, "");
   return d.indexOf("0") === 0 ? "20" + d.slice(1) : d;
 };
-const API_HOSTS = ["script.google.com","script.googleusercontent.com"];
 
 /* images and links: https only, no javascript: or data: */
 const safeUrl = (u) => {
