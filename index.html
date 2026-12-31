@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -517,11 +517,7 @@ const ICONS = {
 const icon = (k) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[k]||ICONS.hall) + '</svg>';
 
 /* ---------------- theme ---------------- */
-function applyTheme(t){
-  document.documentElement.setAttribute("data-theme", t);
-  localStorage.setItem("sprinto_theme", t);
-}
-applyTheme(localStorage.getItem("sprinto_theme") || "light");
+document.documentElement.setAttribute("data-theme", "dark");
 
 /* ---------------- public rendering ---------------- */
 function visible(rows){ return (rows||[]).filter(r => String(r.visible ?? "1") !== "0").sort((a,b)=>(+a.sort||0)-(+b.sort||0)); }
@@ -619,6 +615,13 @@ function renderPublic(){
         lang: (window.I18N && I18N.lang) || "ar",
         approved: false
       };
+      let signed = null;
+      try { signed = JSON.parse(localStorage.getItem("sprinto_session") || "null"); } catch(e){}
+      if (!signed || !signed.token){
+        try { sessionStorage.setItem("sprinto_return", "index.html#reviews"); } catch(e){}
+        location.href = "account.html?next=review";
+        return;
+      }
       if (!body.comment){ msg.className = "rf-msg err"; msg.textContent = T("rev.needcomment"); return; }
       btn.disabled = true;
       fetch(SB.url + "/rest/v1/reviews", { method:"POST", headers:{ apikey: SB.key, Authorization:"Bearer " + SB.key, "Content-Type":"application/json", Prefer:"return=minimal" }, body: JSON.stringify(body) })
