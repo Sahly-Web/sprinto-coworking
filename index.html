@@ -673,7 +673,7 @@ function renderPublic(){
   // buffet
   const bf = visible(d.buffet);
   const bp = bf.map(x=>Number(x.price)).filter(n=>n>0);
-  setText("#buffetRange", bp.length ? (Math.min.apply(null,bp) + " – " + Math.max.apply(null,bp)) : "";
+  setText("#buffetRange", bp.length ? (Math.min.apply(null,bp) + " – " + Math.max.apply(null,bp)) : "");
   setHTML("#buffetList", bf.map(x=>`<div class="price-row"><span>${esc(x.key ? T(x.key) : x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join(""));
 
   // pricing
