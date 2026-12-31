@@ -186,6 +186,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
   <main id="top">
     <!-- BRANDS FIRST: the page opens on the two halves -->
     <div class="hero">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.loc">العجمي · أبو يوسف · الإسكندرية</span></span>
@@ -613,7 +614,26 @@ function renderPublic(){
     [T("price.free"), T("price.wifi")]
   ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
 
+  const FIVE = [
+    { k:"svc.ours",    d:"svc.ours.d",    href:"services.html" },
+    { k:"svc.events",  d:"svc.events.d",  href:"events.html" },
+    { k:"svc.halls",   d:"svc.halls.d",   href:"halls.html" },
+    { k:"svc.virtual", d:"svc.virtual.d", href:"services.html" },
+    { k:"svc.courses", d:"svc.courses.d", href:"courses.html" }
+  ];
   sbGet("reviews?select=*&approved=eq.true&order=sort.asc").then(renderReviews).catch(function(){ });
+  sbGet("service_tiles?select=*").then(function(rows){
+    const map = {};
+    (rows||[]).forEach(function(r){ if (r && r.key && r.image_url) map[r.key] = r.image_url; });
+    const bg = $("#heroBg");
+    if (bg && map.hero) bg.style.backgroundImage = 'url("' + map.hero + '")';
+    setHTML("#servicesGrid", `<div class="grid g3" style="margin-top:18px">` + FIVE.map(function(x){
+      const img = map[x.k];
+      return `<a class="area-link" href="${x.href}"><article class="card area">`
+        + (img ? `<div class="ph"><img src="${esc(img)}" alt="${esc(T(x.k))}" loading="lazy"></div>` : ``)
+        + `<div class="body"><h3>${esc(T(x.k))}</h3><p>${esc(T(x.d))}</p></div></article></a>`;
+    }).join("") + `</div>`);
+  }).catch(function(){ });
   const rf = document.querySelector('form[data-act="review"]');
   if (rf && !rf.__wired){
     rf.__wired = 1;
@@ -673,13 +693,6 @@ function renderPublic(){
   }
   document.body.setAttribute("data-brand", STATE.brand);
   // services
-  const FIVE = [
-    { k:"svc.ours",    d:"svc.ours.d",    href:"services.html" },
-    { k:"svc.events",  d:"svc.events.d",  href:"events.html" },
-    { k:"svc.halls",   d:"svc.halls.d",   href:"halls.html" },
-    { k:"svc.virtual", d:"svc.virtual.d", href:"services.html" },
-    { k:"svc.courses", d:"svc.courses.d", href:"courses.html" }
-  ];
   setHTML("#servicesGrid", `<div class="grid g3" style="margin-top:18px">` + FIVE.map(x=>`
     <a class="area-link" href="${x.href}"><article class="card area"><div class="body">
       <h3>${esc(T(x.k))}</h3><p>${esc(T(x.d))}</p>
