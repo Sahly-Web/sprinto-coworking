@@ -378,3 +378,14 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
   unicode-bidi:plaintext;
 }
 [dir="rtl"] a[href^="tel:"],[dir="rtl"] .num{direction:ltr; display:inline-block}
+
+
+/* brand entry points: two buttons, not hero panels */
+.brand-entries{display:flex; flex-direction:column; align-items:center; gap:16px; padding:26px 0 10px}
+.be-logo img{height:60px; width:auto; display:block}
+.be-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center}
+.btn-brand{border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:800; padding:13px 20px; border-radius:12px; font:inherit; cursor:pointer}
+.btn-brand:hover{border-color:var(--brand); color:var(--brand)}
+.be-detail{max-width:640px; width:100%; text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px}
+.be-detail h3{margin:0 0 8px}
+.be-detail .bc-list{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px}
