@@ -61,11 +61,6 @@ h1,h2,h3,.brand .name,.kpi .val,.price-card .amt,.a-head h1{font-family:var(--fo
 }
 .field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft)}
 .foot-grid a,.foot-grid p{color:var(--muted); font-size:13.5px; margin:0 0 8px; display:block}
-.side a,.side button.nav-item{
-  display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; font-size:14px;
-  color:var(--muted); font-weight:600; border:0; background:none; width:100%; text-align:start;
-}
-.side a:hover,.side button.nav-item:hover{background:var(--brand-soft); color:var(--text)}
 @media(min-width:860px){.kpis{grid-template-columns:repeat(3,1fr)}}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media(max-width:900px){
@@ -80,9 +75,6 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
   .nav-links{display:none}
   .burger{display:grid}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .admin-shell{grid-template-columns:1fr}
-  .side{position:fixed; inset:0 auto 0 0; width:250px; transform:translateX(-105%); transition:.25s; z-index:90}
-  .side.open{transform:none}
   .main{padding:18px 16px 50px}
   .f-row{grid-template-columns:1fr}
 }
@@ -452,63 +444,15 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
   </footer>
 </div>
 
-<!-- ================= ADMIN ================= -->
-<div id="admin">
-  <div class="login-wrap" id="loginWrap">
-    <form class="login" id="loginForm">
-      <div class="brand" style="margin-bottom:18px"><span class="mark">S</span><span class="name">Sprinto<span class="sub">ADMIN PANEL</span></span></div>
-      <h1 data-i18n="adm.title">لوحة تحكم سبرينتو</h1>
-      <p data-i18n="adm.sub">ادخل كلمة السر للوصول للمحتوى والمؤشرات.</p>
-      <div class="field"><label for="pw" data-i18n="adm.password">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" required placeholder="••••••••"></div>
-      <button class="btn btn-primary" style="width:100%" type="submit" data-i18n="adm.login">دخول</button>
-      <div class="form-msg" id="loginMsg"></div>
-      <p class="note" style="margin-top:14px" data-i18n-html="adm.note">اللوحة بتتصل بـ Google Sheets عن طريق Apps Script. لو لسه مش مربوط، اضغط <a href="#admin/setup" style="color:var(--brand)">إعداد الربط</a>.</p>
-    </form>
-  </div>
 
-  <div class="admin-shell" id="adminShell" style="display:none">
-    <aside class="side" id="side">
-      <div class="brand"><span class="mark">S</span><span class="name">Sprinto<span class="sub">ADMIN</span></span></div>
-      <button class="nav-item active" data-view="dash" data-i18n="adm.dash">لوحة المؤشرات</button>
-      <button class="nav-item" data-view="content" data-i18n="adm.content">المحتوى</button>
-      <button class="nav-item" data-view="bookings" data-i18n="adm.bookings">الحجوزات</button>
-      <button class="nav-item" data-view="money" data-i18n="adm.money">الأعضاء والإيرادات</button>
-      <button class="nav-item" data-view="settings" data-i18n="adm.settings">الإعدادات</button>
-      <button class="nav-item" data-view="setup" data-i18n="adm.setup">الربط بـ Google Sheets</button>
-      <div class="spacer"></div>
-      <button class="nav-item" id="logoutBtn" data-i18n="adm.logout">خروج</button>
-      <a class="nav-item" href="#" id="viewSite" data-i18n="adm.viewSite">عرض الموقع</a>
-    </aside>
-    <div class="main">
-      <div class="a-head">
-        <div>
-          <h1 id="aTitle" data-i18n="adm.dash">لوحة المؤشرات</h1>
-          <p id="aSub" data-i18n="adm.dashSub">كل الأرقام جاية من Google Sheets — لو مفيش بيانات بتظهر فاضية.</p>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center">
-          <span class="pill off" id="apiPill" data-i18n="adm.notLinked">غير مربوط</span>
-          <button class="btn btn-ghost btn-sm" id="refreshBtn" data-i18n="adm.refresh">تحديث</button>
-        </div>
-      </div>
-      <div id="adminBody"></div>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 
 <script>window.LANGX=function(){return (window.I18N && I18N.lang) || "ar";};</script>
 <script>
 /* =======================================================================
-   Sprinto Coworking Space — site + admin
-   Data layer: Google Sheets through an Apps Script web app (see #admin/setup).
-   Until the Apps Script URL is set, the site renders the seeded content
-   below, which mirrors the tabs in the sheet.
+   Sprinto Coworking Space — public site
+   Content comes from Supabase (public read); the seeded content below is the
+   fallback when the network is slow or the query fails.
    ======================================================================= */
-const CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbwNDmmtAIp0wxyx3A3_s83t-pE1QGaD3voBkG-XIbfgJE8KYtqkslv9HsR5wb5rM6wBIQ/exec",   /* ← رابط Apps Script Web App */
-};
-
 const SEED = {
   settings: {
     siteName: "Sprinto Coworking Space",
@@ -586,25 +530,14 @@ const waOf = (v) => {
   return d.indexOf("0") === 0 ? "20" + d.slice(1) : d;
 };
 const API_HOSTS = ["script.google.com","script.googleusercontent.com"];
-function validApiUrl(u){
-  try{
-    const x = new URL(String(u||"").trim());
-    if (x.protocol !== "https:") return false;
-    return API_HOSTS.indexOf(x.hostname) !== -1;
-  }catch(e){ return false; }
-}
-const apiBase = () => {
-  const u = (localStorage.getItem("sprinto_api") || CONFIG.API_URL || "").trim();
-  return validApiUrl(u) ? u : "";
-};
-const apiSet = () => !!apiBase();
+
 /* images and links: https only, no javascript: or data: */
 const safeUrl = (u) => {
   const v = String(u||"").trim();
   return /^https:\/\/[^\s"'<>]+$/i.test(v) ? v : "";
 };
 
-const STATE = { data: null, authed: sessionStorage.getItem("sprinto_auth")==="1", view:"dash", contentTab:"Services", live:false, loadError:"", pages:{}, brand:"coworking" };
+const STATE = { data: null, view:"dash", contentTab:"Services", live:false, loadError:"", pages:{}, brand:"coworking" };
 
 /* ---------------- Supabase public data ---------------- */
 const SB = {
@@ -638,51 +571,18 @@ async function sbPublicData(){
 /* ---------------- data layer ---------------- */
 async function loadData(force){
   if (!force && STATE.data && STATE.loadedAt && (Date.now() - STATE.loadedAt) < 60000) return STATE.data;
-  if (apiSet()){
-    try{
-      /* القراءة العامة بقت من Supabase — نفس شكل الرد بالظبط */
-      const j = { ok: true, data: await sbPublicData() };
-      if (j && j.ok && j.data){
-        const merged = Object.assign({}, SEED, j.data);
-        merged.settings = Object.assign({}, SEED.settings, j.data.settings || {});
-        STATE.data = merged; STATE.live = true; STATE.loadError = ""; STATE.loadedAt = Date.now();
-        /* البيانات الخاصة (حجوزات، أعضاء، مدفوعات) بتتجاب بالتوكن بس */
-        if (STATE.authed && currentToken()){
-          try{
-            const a = await apiPost({action:"adminData", token: currentToken()});
-            if (a && a.ok && a.data){
-              const full = Object.assign({}, merged, a.data);
-              full.settings = Object.assign({}, merged.settings, a.data.settings || {});
-              STATE.data = full;
-            }
-          }catch(err){ STATE.loadError = err.message; }
-        }
-        return STATE.data;
-      }
-      STATE.loadError = (j && j.error) ? String(j.error) : "رد غير صالح من السيرفر";
-    }catch(e){ STATE.loadError = (e && e.message) ? e.message : "تعذّر الوصول للسيرفر"; }
-  } else {
-    STATE.loadError = "اللوحة مش مربوطة بـ Google Sheets";
+  try{
+    const data = await sbPublicData();
+    const merged = Object.assign({}, SEED, data);
+    merged.settings = Object.assign({}, SEED.settings, data.settings || {});
+    STATE.data = merged; STATE.live = true; STATE.loadError = ""; STATE.loadedAt = Date.now();
+    return STATE.data;
+  }catch(e){
+    STATE.loadError = (e && e.message) ? e.message : "تعذّر الوصول للسيرفر";
   }
   STATE.live = false;
   if (!STATE.data) STATE.data = JSON.parse(JSON.stringify(SEED));
   return STATE.data;
-}
-async function apiPost(payload){
-  if (!apiSet()) throw new Error("غير مربوط بـ Google Sheets");
-  const r = await fetch(apiBase(), {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
-  const j = await r.json();
-  if (!j || !j.ok){
-    const msg = (j && j.error) ? String(j.error) : "فشل الطلب";
-    if (/token|session|جلسة|صلاحية/i.test(msg)){
-      sessionStorage.removeItem("sprinto_token");
-      sessionStorage.removeItem("sprinto_auth");
-      STATE.authed = false;
-      throw new Error("انتهت الجلسة — سجّل الدخول تاني");
-    }
-    throw new Error(msg);
-  }
-  return j;
 }
 
 /* ---------------- icons ---------------- */
@@ -909,17 +809,10 @@ $("#bookForm").addEventListener("submit", async (e)=>{
   }
   btn.disabled = true; btn.textContent = "جاري الإرسال…";
   try{
-    if (apiSet()){
-      await apiPost({action:"booking", row});
-      msg.className = "form-msg ok";
-      msg.textContent = "تم استلام طلبك ✅ هنكلمك على " + row.phone + " في أقرب وقت.";
-      f.reset();
-    } else {
-      const txt = `طلب حجز — ${row.service}\nالاسم: ${row.name}\nالموبايل: ${row.phone}\nاليوم: ${row.date||"—"}\nتفاصيل: ${row.notes||"—"}`;
-      window.open(waLink(txt), "_blank");
-      msg.className = "form-msg ok";
-      msg.textContent = "فتحنا لك واتساب برسالة جاهزة — ابعت الرسالة وهنرد عليك.";
-    }
+    const txt = `طلب حجز — ${row.service}\nالاسم: ${row.name}\nالموبايل: ${row.phone}\nاليوم: ${row.date||"—"}\nتفاصيل: ${row.notes||"—"}`;
+    window.open(waLink(txt), "_blank");
+    msg.className = "form-msg ok";
+    msg.textContent = "فتحنا لك واتساب برسالة جاهزة — ابعت الرسالة وهنرد عليك.";
   }catch(err){
     msg.className = "form-msg err";
     msg.textContent = "مش قادرين نبعت دلوقتي: " + err.message + " — كلمنا على واتساب.";
@@ -928,481 +821,12 @@ $("#bookForm").addEventListener("submit", async (e)=>{
   }
 });
 
-/* ---------------- admin ---------------- */
-const TABS = {
-  Services:{ label:"الخدمات", fields:[["title_ar","الاسم بالعربي","text"],["title_en","الاسم بالإنجليزي","text"],["desc_ar","الوصف","textarea"],["icon","الأيقونة (office/meeting/lecture/cowork/wifi/cup/print/book/seat/cap/store)","text"],["sort","الترتيب","number"],["visible","ظاهر (1/0)","text"]] },
-  Halls:{ label:"القاعات", fields:[["name_ar","الاسم بالعربي","text"],["name_en","الاسم بالإنجليزي","text"],["capacity","السعة (عدد الأفراد)","text"],["desc_ar","الوصف","textarea"],["image_url","رابط الصورة","text"],["sort","الترتيب","number"],["visible","ظاهر (1/0)","text"]] },
-  Courses:{ label:"الكورسات", fields:[["title_ar","اسم الكورس","text"],["desc_ar","الوصف","textarea"],["instructor","المدرب / الجهة","text"],["price","السعر","number"],["duration","المدة","text"],["image_url","رابط الصورة","text"],["sort","الترتيب","number"],["visible","ظاهر (1/0)","text"]] },
-  Partnerships:{ label:"الشراكات", fields:[["name","اسم الشريك","text"],["desc_ar","الوصف","textarea"],["logo_url","رابط الشعار","text"],["url","رابط الموقع","text"],["sort","الترتيب","number"],["visible","ظاهر (1/0)","text"]] },
-  Companies:{ label:"الشركات", fields:[["name","اسم الشركة","text"],["desc_ar","الوصف","textarea"],["logo_url","رابط الشعار","text"],["url","رابط الموقع","text"],["sort","الترتيب","number"],["visible","ظاهر (1/0)","text"]] },
-  Buffet:{ label:"البوفيه", fields:[["name_ar","اسم الصنف","text"],["price","السعر","number"],["category","التصنيف","text"],["sort","الترتيب","number"],["visible","ظاهر (1/0)","text"]] },
-  Gallery:{ label:"صور المكان", fields:[["title","العنوان","text"],["image_url","رابط الصورة","text"],["sort","الترتيب","number"],["visible","ظاهر (1/0)","text"]] }
-};
-const SETTINGS_FIELDS = [
-  ["siteName","اسم المكان"],["tagline","الشعار القصير"],["about","نبذة عن المكان","textarea"],
-  ["phone","التليفون"],["whatsapp","رقم واتساب (بصيغة دولية بدون +)"],["address","العنوان","textarea"],
-  ["hours","المواعيد"],["dayPass","سعر تذكرة اليوم","number"],["officeMonth","سعر المكتب / شهر","number"],
-  ["officeQuarter","سعر المكتب / شهر عند 3 شهور","number"],["buffetMin","أقل سعر بوفيه","number"],["buffetMax","أعلى سعر بوفيه","number"],
-  ["mapQuery","نص البحث على الخريطة"],["adminPassword","كلمة سر جديدة (اتركها فاضية لو مش عايز تغيّرها)"]
-];
-
-
-
-
-function closeNav(){ const n=$("#navLinks"); if(n && n.style.display==="flex"){ n.style.display="none"; } }
-document.addEventListener("click", (e)=>{
-  const n=$("#navLinks");
-  if (!n || n.style.display!=="flex") return;
-  if (e.target.closest("#navLinks") || e.target.closest("#burger")) return;
-  n.style.display="none";
-});
-document.addEventListener("keydown", (e)=>{ if (e.key==="Escape") closeNav(); });
-$("#burger").addEventListener("click", ()=>{
-  const n = $("#navLinks");
-  n.style.display = (n.style.display==="flex") ? "none" : "flex";
-  n.style.position="absolute"; n.style.top="70px"; n.style.insetInlineStart="0";
-  n.style.background="var(--surface)"; n.style.flexDirection="column"; n.style.padding="10px";
-  n.style.borderBottom="1px solid var(--line)"; n.style.width="100%";
-});
-
-/* --- login --- */
-$("#loginForm").addEventListener("submit", async (e)=>{
-  e.preventDefault();
-  const pw = $("#pw").value;
-  const m = $("#loginMsg");
-  if (!apiSet()){
-    m.className = "form-msg err";
-    m.textContent = "اللوحة مش مربوطة بـ Google Sheets، فمفيش دخول. اربط رابط الـ Web App الأول من «الربط».";
-    return;
-  }
-  if (!pw){ m.className = "form-msg err"; m.textContent = "اكتب كلمة السر."; return; }
-  try{
-    const j = await apiPost({action:"login", password: pw});
-    if (!j || !j.token) throw new Error("السيرفر مش راجّع توكن جلسة — لازم نسخة Apps Script اللي بتصدر توكن. الدخول مقفول لحد ما تتحدّث.");
-    sessionStorage.setItem("sprinto_auth","1");
-    sessionStorage.setItem("sprinto_token", j.token);
-    sessionStorage.removeItem("sprinto_pw");
-    $("#pw").value = "";
-    STATE.authed = true;
-    m.textContent = ""; m.className = "form-msg";
-    await loadData(true);
-    openAdmin();
-  }catch(err){
-    m.className = "form-msg err";
-    m.textContent = "مش قادرين ندخّلك: " + err.message;
-  }
-});
-$("#logoutBtn").addEventListener("click", ()=>{ sessionStorage.removeItem("sprinto_auth"); sessionStorage.removeItem("sprinto_token"); sessionStorage.removeItem("sprinto_pw"); STATE.authed=false; location.hash="#admin"; location.reload(); });
-$("#viewSite").addEventListener("click", (e)=>{ e.preventDefault(); location.hash=""; location.reload(); });
-$("#refreshBtn").addEventListener("click", async ()=>{ await loadData(true); renderAdmin(); });
-
-function openAdmin(){
-  $("#loginWrap").style.display = "none";
-  $("#adminShell").style.display = "grid";
-  setApiPill();
-  renderAdmin();
+/* ---------------- public boot ---------------- */
+function bootPublic(){
+  loadData().then(renderPublic).catch(function(){ if (!STATE.data) STATE.data = JSON.parse(JSON.stringify(SEED)); renderPublic(); });
 }
-
-$$(".side .nav-item[data-view]").forEach(b=>b.addEventListener("click", ()=>{
-  STATE.view = b.dataset.view;
-  $$(".side .nav-item").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  $("#side").classList.remove("open");
-  renderAdmin();
-}));
-
-function setHead(t, s){ $("#aTitle").textContent = t; $("#aSub").textContent = s; }
-function setApiPill(){
-  const el = $("#apiPill");
-  if (!el) return;
-  el.textContent = STATE.live ? "مربوط بـ Google Sheets" : (apiSet() ? "الرابط مضبوط — مفيش بيانات" : "غير مربوط");
-  el.className = "pill " + (STATE.live ? "" : "warn");
-}
-
-async function renderAdmin(){
-  await loadData();
-  setApiPill();
-  const d = STATE.data;
-  const body = $("#adminBody");
-  const notLinked = STATE.live ? "" : (apiSet()
-    ? `<div class="banner warn"><span>⚠️</span><div><b>البيانات ما وصلتش من Google Sheets</b>${STATE.loadError? " — " + esc(STATE.loadError) : ""}. اللي على الشاشة ده <b>محتوى تجريبي</b> ومش بيتحفظ، والحفظ والحذف مقفولين لحد ما الاتصال يرجع. اضغط «تحديث» بعد ما تتأكد من الرابط.</div></div>`
-    : `<div class="banner warn"><span>⚠️</span><div>اللوحة مش مربوطة بـ Google Sheets لسه، فالتعديلات مش هتتحفظ. روح لـ <b>الربط بـ Google Sheets</b> وحط رابط الـ Web App — أو التعديلات هتتشال لما تقفل الصفحة.</div></div>`);
-
-  if (STATE.view === "dash"){
-    setHead("لوحة المؤشرات","كل الأرقام من Google Sheets — لو مفيش بيانات بتظهر فاضية.");
-    body.innerHTML = notLinked + dashHTML(d);
-    return;
-  }
-  if (STATE.view === "content"){
-    setHead("المحتوى","أضف أو احذف أو عدّل أي عنصر في أي قسم — الموقع بيتحدّث فورًا.");
-    body.innerHTML = notLinked + contentHTML(d);
-    return;
-  }
-  if (STATE.view === "bookings"){
-    setHead("الحجوزات","كل الطلبات الجاية من الموقع.");
-    body.innerHTML = notLinked + bookingsHTML(d);
-    return;
-  }
-  if (STATE.view === "money"){
-    setHead("الأعضاء والإيرادات","الأعضاء، تذاكر اليوم، وتسجيل المدفوعات.");
-    body.innerHTML = notLinked + moneyHTML(d);
-    return;
-  }
-  if (STATE.view === "settings"){
-    setHead("الإعدادات","بيانات المكان والأسعار اللي بتظهر على الموقع.");
-    body.innerHTML = notLinked + settingsHTML(d);
-    return;
-  }
-  if (STATE.view === "setup"){
-    setHead("الربط بـ Google Sheets","خطوات لصق كود Apps Script وربط اللوحة.");
-    body.innerHTML = setupHTML();
-    return;
-  }
-}
-
-/* --- dashboard --- */
-function sum(rows, pred){
-  return (rows||[]).filter(pred).reduce((a,r)=>{
-    const v = Number(r && r.amount);
-    return a + (Number.isFinite(v) ? v : 0);
-  }, 0);
-}
-const PAGE_SIZE = 20;
-function paged(rows, key){
-  const list = rows||[];
-  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  let page = STATE.pages[key] || 1;
-  if (page > pages) page = pages;
-  if (page < 1) page = 1;
-  STATE.pages[key] = page;
-  return { slice: list.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE), page, pages, total: list.length };
-}
-function pagerHTML(key, pg){
-  if (pg.pages <= 1) return "";
-  return `<div class="pager">
-    <button class="btn btn-ghost btn-sm" data-page="${key}:${pg.page-1}" ${pg.page<=1?"disabled":""}>السابق</button>
-    <span>صفحة ${pg.page} من ${pg.pages} — ${pg.total} صف</span>
-    <button class="btn btn-ghost btn-sm" data-page="${key}:${pg.page+1}" ${pg.page>=pg.pages?"disabled":""}>التالي</button>
-  </div>`;
-}
-document.addEventListener("click", (e)=>{
-  const b = e.target.closest("[data-page]");
-  if (!b) return;
-  const parts = String(b.dataset.page).split(":");
-  STATE.pages[parts[0]] = Math.max(1, parseInt(parts[1],10) || 1);
-  renderAdmin();
-});
-function dashHTML(d){
-  const t = todayISO();
-  const month = t.slice(0,7);
-  const pays = d.payments||[];
-  const revToday = sum(pays, r=>String(r.date||"").slice(0,10)===t);
-  const revMonth = sum(pays, r=>String(r.date||"").slice(0,7)===month);
-  const buffetToday = sum(pays.filter(r=>/بوفيه|buffet/i.test(r.type||"")), r=>String(r.date||"").slice(0,10)===t);
-  const members = (d.members||[]).filter(m=>String(m.status||"").toLowerCase()!=="منتهي" && (!m.end_date || String(m.end_date) >= t));
-  const passes = (d.daypasses||[]).filter(p=>String(p.date||"").slice(0,10)===t);
-  const occ = (d.occupancy||[]).filter(o=>String(o.date||"").slice(0,10)===t);
-  const occNum = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
-  const occUsed = occ.reduce((a,o)=>a+occNum(o.occupied),0);
-  const occCap = occ.reduce((a,o)=>a+occNum(o.capacity),0);
-  const occPct = (occ.length && occCap > 0) ? Math.round(occUsed / occCap * 100) : null;
-
-  // 14-day revenue trend
-  const days = [];
-  for (let i=13;i>=0;i--){ const dt=new Date(); dt.setDate(dt.getDate()-i); days.push(dt.toISOString().slice(0,10)); }
-  const series = days.map(dt=>({d:dt, v:sum(pays, r=>String(r.date||"").slice(0,10)===dt)}));
-  const maxV = Math.max(1, ...series.map(s=>s.v));
-  const hasTrend = series.some(s=>s.v>0);
-
-  // top buffet items
-  const byItem = {};
-  pays.filter(r=>r.item).forEach(r=>{ const v = Number(r.amount); if (!Number.isFinite(v)) return; byItem[r.item]=(byItem[r.item]||0)+v; });
-  const top = Object.entries(byItem).sort((a,b)=>b[1]-a[1]).slice(0,6);
-
-  const kpi = (lbl,val,sub,empty) => `<div class="kpi"><div class="lbl">${lbl}</div><div class="val ${empty?"empty":""}">${empty?"لا توجد بيانات":val}</div><div class="sub">${sub||""}</div></div>`;
-
-  return `
-  <div class="kpis">
-    ${kpi("إيراد اليوم", money(revToday), "من جدول المدفوعات", !pays.some(r=>String(r.date||"").slice(0,10)===t))}
-    ${kpi("إيراد الشهر", money(revMonth), month, !pays.some(r=>String(r.date||"").slice(0,7)===month))}
-    ${kpi("مبيعات البوفيه اليوم", money(buffetToday), "من المدفوعات المصنّفة بوفيه", !pays.some(r=>/بوفيه|buffet/i.test(r.type||"")))}
-    ${kpi("أعضاء نشطين", members.length||"—", "اشتراكات سارية", !members.length)}
-    ${kpi("تذاكر اليوم", passes.length||"—", "عدد تذاكر اليوم الكامل", !passes.length)}
-    ${kpi("نسبة الإشغال", occPct!=null?occPct+"%":"—", "من جدول الإشغال", occPct==null)}
-  </div>
-
-  <div class="panel">
-    <h2>حركة الإيراد — آخر 14 يوم</h2>
-    <p class="p-sub">${hasTrend?"إجمالي كل يوم من جدول المدفوعات":"لسه مفيش مدفوعات مسجّلة. سجّل أول دفعة من «الأعضاء والإيرادات»."}</p>
-    ${hasTrend?`<div class="bars">${series.map(s=>`<div class="b" style="height:${Math.max(4,Math.round(s.v/maxV*100))}%" title="${s.d}: ${money(s.v)}"><span>${s.d.slice(8)}</span></div>`).join("")}</div>`:`<div class="empty-state">لا توجد بيانات</div>`}
-  </div>
-
-  <div class="panel">
-    <h2>أكثر الأصناف مبيعًا</h2>
-    <p class="p-sub">من عمود «الصنف» في المدفوعات.</p>
-    ${top.length?`<table class="t"><thead><tr><th>الصنف</th><th>الإيراد</th></tr></thead><tbody>${top.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty-state">لا توجد بيانات</div>`}
-  </div>
-
-  <div class="panel">
-    <h2>آخر الحجوزات</h2>
-    <p class="p-sub">أحدث 5 طلبات من الموقع.</p>
-    ${(d.bookings||[]).length?`<table class="t"><thead><tr><th>الاسم</th><th>الموبايل</th><th>الطلب</th><th>الحالة</th></tr></thead><tbody>${(d.bookings||[]).slice(-5).reverse().map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.service)}</td><td><span class="pill">${esc(b.status||"new")}</span></td></tr>`).join("")}</tbody></table>`:`<div class="empty-state">لا توجد بيانات</div>`}
-  </div>`;
-}
-
-/* --- content CRUD --- */
-function contentHTML(d){
-  const tabs = Object.keys(TABS);
-  return `
-  <div class="panel">
-    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px">
-      ${tabs.map(t=>`<button class="btn ${STATE.contentTab===t?"btn-primary":"btn-ghost"} btn-sm" data-tab="${t}">${TABS[t].label} (${(d[t.toLowerCase()]||[]).length})</button>`).join("")}
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap">
-      <h2 style="margin:0">${TABS[STATE.contentTab].label}</h2>
-      <button class="btn btn-primary btn-sm" id="addRow">+ إضافة عنصر</button>
-    </div>
-    ${tableFor(STATE.contentTab, d)}
-  </div>`;
-}
-function tableFor(tab, d){
-  const rows = (d[tab.toLowerCase()]||[]);
-  const f = TABS[tab].fields;
-  const cols = f.filter(x=>!["sort","visible","image_url","logo_url","icon","url"].includes(x[0])).slice(0,3);
-  if (!rows.length) return `<div class="empty-state">مفيش عناصر في «${TABS[tab].label}» لسه. اضغط «إضافة عنصر» — والقسم هيظهر على الموقع أول ما تضيف أول عنصر.</div>`;
-  return `<table class="t"><thead><tr><th>#</th>${cols.map(c=>`<th>${esc(c[1])}</th>`).join("")}<th>ظاهر</th><th></th></tr></thead><tbody>
-    ${rows.map((r,i)=>`<tr>
-      <td>${i+1}</td>
-      ${cols.map(c=>`<td>${esc(String(r[c[0]]??"").slice(0,70))}</td>`).join("")}
-      <td>${String(r.visible??"1")==="0"?`<span class="pill off">مخفي</span>`:`<span class="pill">ظاهر</span>`}</td>
-      <td><div class="row-actions">
-        <button class="btn btn-ghost btn-sm" data-edit="${tab}" data-id="${esc(r.id)}">تعديل</button>
-        <button class="btn btn-ghost btn-sm" data-del="${tab}" data-id="${esc(r.id)}" style="color:#fca5a5">حذف</button>
-      </div></td>
-    </tr>`).join("")}
-  </tbody></table>`;
-}
-document.addEventListener("click", async (e)=>{
-  const t = e.target.closest("[data-tab]");
-  if (t){ STATE.contentTab = t.dataset.tab; renderAdmin(); return; }
-  if (e.target.id === "addRow"){ openRowModal(STATE.contentTab, null); return; }
-  const ed = e.target.closest("[data-edit]");
-  if (ed){ const rows = STATE.data[ed.dataset.edit.toLowerCase()]||[]; openRowModal(ed.dataset.edit, rows.find(r=>String(r.id)===ed.dataset.id)); return; }
-  const dl = e.target.closest("[data-del]");
-  if (dl){
-    const tab = dl.dataset.del;
-    if (!guardLive()) return;
-    if (!confirm("متأكد إنك عايز تحذف العنصر ده؟")) return;
-    try{ await apiPost({action:"delete", tab, id:dl.dataset.id, token: currentToken()}); await loadData(true); renderAdmin(); }
-    catch(err){ alert("الحذف فشل: " + err.message); }
-  }
-});
-function currentToken(){ return sessionStorage.getItem("sprinto_token") || ""; }
-function guardLive(){
-  if (STATE.live) return true;
-  alert("مفيش اتصال بـ Google Sheets — اللي على الشاشة محتوى تجريبي، والحفظ والحذف مقفولين لحد ما الاتصال يرجع.");
-  return false;
-}
-
-function openRowModal(tab, row){
-  const fields = TABS[tab].fields;
-  const r = row || {id:"", visible:"1", sort:(STATE.data[tab.toLowerCase()]||[]).length+1};
-  $("#modalBox").innerHTML = `
-    <h3>${row?"تعديل":"إضافة"} — ${TABS[tab].label}</h3>
-    <form id="rowForm">
-      ${fields.map(([k,label,type])=>`
-        <div class="field"><label>${esc(label)}</label>
-        ${type==="textarea"?`<textarea name="${k}">${esc(r[k]??"")}</textarea>`:`<input name="${k}" value="${esc(r[k]??"")}" ${type==="number"?'inputmode="numeric"':""}>`}
-        </div>`).join("")}
-      <div style="display:flex; gap:8px; margin-top:6px">
-        <button class="btn btn-primary" type="submit" style="flex:1">حفظ</button>
-        <button class="btn btn-ghost" type="button" id="closeModal">إلغاء</button>
-      </div>
-      <div class="form-msg" id="rowMsg"></div>
-    </form>`;
-  $("#modal").classList.add("open");
-  $("#closeModal").onclick = ()=> $("#modal").classList.remove("open");
-  $("#rowForm").onsubmit = async (ev)=>{
-    ev.preventDefault();
-    if (!guardLive()) return;
-    const fd = new FormData(ev.target);
-    const out = {id: r.id || (tab.slice(0,2).toLowerCase()+Date.now())};
-    fields.forEach(([k])=>{ out[k] = fd.get(k) ?? ""; });
-    try{
-      await apiPost({action:"save", tab, row: out, token: currentToken()});
-      $("#modal").classList.remove("open");
-      await loadData(true); renderAdmin();
-    }catch(err){
-      const m = $("#rowMsg"); m.className="form-msg err"; m.textContent = "الحفظ فشل: " + err.message;
-    }
-  };
-}
-
-/* --- bookings --- */
-function bookingsHTML(d){
-  const all = (d.bookings||[]).slice().reverse();
-  if (!all.length) return `<div class="panel"><div class="empty-state">لا توجد حجوزات لسه. الطلبات الجاية من فورم الموقع بتظهر هنا.</div></div>`;
-  const pg = paged(all, "bookings");
-  const rows = pg.slice;
-  return `<div class="panel"><table class="t"><thead><tr><th>التاريخ</th><th>الاسم</th><th>الموبايل</th><th>الطلب</th><th>اليوم</th><th>تفاصيل</th><th>الحالة</th><th></th></tr></thead><tbody>
-  ${rows.map(b=>`<tr>
-    <td>${esc(String(b.created_at||"").slice(0,16).replace("T"," "))}</td>
-    <td>${esc(b.name)}</td>
-    <td dir="ltr">${esc(b.phone)}</td>
-    <td>${esc(b.service)}</td>
-    <td>${esc(b.date||"—")}</td>
-    <td style="max-width:220px">${esc(b.notes||"")}</td>
-    <td><span class="pill ${b.status==="done"?"":"warn"}">${esc(b.status||"new")}</span></td>
-    <td><button class="btn btn-ghost btn-sm" data-done="${esc(b.id)}">تم التواصل</button></td>
-  </tr>`).join("")}
-  </tbody></table>${pagerHTML("bookings", pg)}</div>`;
-}
-document.addEventListener("click", async (e)=>{
-  const b = e.target.closest("[data-done]");
-  if (!b) return;
-  if (!guardLive()) return;
-  const rows = STATE.data.bookings||[]; const row = rows.find(r=>String(r.id)===b.dataset.done);
-  if (!row) return;
-  try{ await apiPost({action:"save", tab:"Bookings", row:Object.assign({}, row, {status:"done"}), token: currentToken()}); await loadData(true); renderAdmin(); }
-  catch(err){ alert("فشل التحديث: " + err.message); }
-});
-
-/* --- money --- */
-function moneyHTML(d){
-  return `
-  <div class="panel">
-    <h2>تسجيل دفعة</h2>
-    <p class="p-sub">أي دفعة بتتسجل هنا بتدخل في مؤشرات الإيراد والبوفيه.</p>
-    <form id="payForm">
-      <div class="f-row">
-        <div class="field"><label>التاريخ</label><input type="date" name="date" value="${todayISO()}"></div>
-        <div class="field"><label>النوع</label><select name="type"><option>تذكرة يوم</option><option>مكتب خاص</option><option>قاعة</option><option>كورس</option><option>بوفيه</option><option>أخرى</option></select></div>
-      </div>
-      <div class="f-row">
-        <div class="field"><label>الصنف / البيان</label><input name="item" placeholder="مثلاً: نسكافيه / مكتب 3"></div>
-        <div class="field"><label>المبلغ</label><input name="amount" inputmode="decimal" placeholder="35"></div>
-      </div>
-      <div class="f-row">
-        <div class="field"><label>طريقة الدفع</label><select name="method"><option>كاش</option><option>فودافون كاش</option><option>إنستاباي</option><option>فيزا</option></select></div>
-        <div class="field"><label>ملاحظة</label><input name="note"></div>
-      </div>
-      <button class="btn btn-primary" type="submit">حفظ الدفعة</button>
-      <div class="form-msg" id="payMsg"></div>
-    </form>
-  </div>
-  <div class="panel">
-    <h2>المدفوعات (${(d.payments||[]).length})</h2>
-    ${(d.payments||[]).length?(()=>{ const pg = paged((d.payments||[]).slice().reverse(), "payments"); return `<table class="t"><thead><tr><th>التاريخ</th><th>النوع</th><th>الصنف</th><th>المبلغ</th><th>الطريقة</th></tr></thead><tbody>${pg.slice.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.type)}</td><td>${esc(p.item||"")}</td><td>${money(p.amount)}</td><td>${esc(p.method||"")}</td></tr>`).join("")}</tbody></table>${pagerHTML("payments", pg)}`; })():`<div class="empty-state">لا توجد بيانات</div>`}
-  </div>
-  <div class="panel">
-    <h2>الأعضاء (${(d.members||[]).length})</h2>
-    ${(d.members||[]).length?(()=>{ const pg = paged(d.members||[], "members"); return `<table class="t"><thead><tr><th>الاسم</th><th>الخطة</th><th>من</th><th>إلى</th><th>الحالة</th></tr></thead><tbody>${pg.slice.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.plan||"")}</td><td>${esc(m.start_date||"")}</td><td>${esc(m.end_date||"")}</td><td>${esc(m.status||"")}</td></tr>`).join("")}</tbody></table>${pagerHTML("members", pg)}`; })():`<div class="empty-state">لا توجد بيانات</div>`}
-  </div>
-  <div class="panel">
-    <h2>تذاكر اليوم (${(d.daypasses||[]).length})</h2>
-    ${(d.daypasses||[]).length?(()=>{ const pg = paged((d.daypasses||[]).slice().reverse(), "daypasses"); return `<table class="t"><thead><tr><th>التاريخ</th><th>الاسم</th><th>السعر</th></tr></thead><tbody>${pg.slice.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.name||"")}</td><td>${money(p.price)}</td></tr>`).join("")}</tbody></table>${pagerHTML("daypasses", pg)}`; })():`<div class="empty-state">لا توجد بيانات</div>`}
-  </div>`;
-}
-document.addEventListener("submit", async (e)=>{
-  if (e.target.id !== "payForm") return;
-  e.preventDefault();
-  if (!guardLive()) return;
-  const fd = new FormData(e.target);
-  const row = {id:"p"+Date.now(), date:fd.get("date"), type:fd.get("type"), item:fd.get("item"), amount:fd.get("amount"), method:fd.get("method"), note:fd.get("note")};
-  try{
-    await apiPost({action:"save", tab:"Payments", row, token: currentToken()});
-    await loadData(true); renderAdmin();
-  }catch(err){
-    const m = $("#payMsg"); m.className="form-msg err"; m.textContent = "الحفظ فشل: " + err.message;
-  }
-});
-
-/* --- settings --- */
-function settingsHTML(d){
-  const s = d.settings;
-  return `<div class="panel">
-    <h2>بيانات المكان</h2>
-    <p class="p-sub">أي تعديل هنا بيظهر على الموقع فورًا بعد الحفظ.</p>
-    <form id="setForm">
-      ${SETTINGS_FIELDS.map(([k,label,type])=>`
-        <div class="field"><label>${esc(label)}</label>
-        ${type==="textarea"?`<textarea name="${k}">${esc(s[k]??"")}</textarea>`:`<input name="${k}" value="${esc(s[k]??"")}">`}</div>`).join("")}
-      <button class="btn btn-primary" type="submit">حفظ الإعدادات</button>
-      <div class="form-msg" id="setMsg"></div>
-    </form>
-  </div>`;
-}
-document.addEventListener("submit", async (e)=>{
-  if (e.target.id !== "setForm") return;
-  e.preventDefault();
-  if (!guardLive()) return;
-  const fd = new FormData(e.target);
-  const row = {};
-  SETTINGS_FIELDS.forEach(([k])=> {
-    const v = fd.get(k);
-    if (k === "adminPassword" && !String(v || "").trim()) return;  // لا تمسح كلمة السر بالغلط
-    row[k] = v ?? "";
-  });
-  try{
-    await apiPost({action:"settings", row, token: currentToken()});
-    await loadData(true); renderAdmin();
-    const m = $("#setMsg"); m.className="form-msg ok"; m.textContent="تم الحفظ ✅";
-  }catch(err){
-    const m = $("#setMsg"); m.className="form-msg err"; m.textContent = "الحفظ فشل: " + err.message;
-  }
-});
-
-/* --- setup --- */
-function setupHTML(){
-  const url = apiBase();
-  return `
-  <div class="panel">
-    <h2>اربط اللوحة</h2>
-    <p class="p-sub">الصق رابط الـ Web App بتاع Apps Script هنا. بيتحفظ في المتصفح ده، وللموقع كله حطه في خانة <code>API_URL</code> في الملف.</p>
-    <div class="field"><label>Web App URL</label><input id="apiInput" value="${esc(url)}" placeholder="https://script.google.com/macros/s/…/exec" dir="ltr"></div>
-    <button class="btn btn-primary" id="saveApi">حفظ الرابط واختبار الاتصال</button>
-    <div class="form-msg" id="apiMsg"></div>
-  </div>
-  <div class="panel">
-    <h2>كلمة السر</h2>
-    <p class="p-sub">كلمة السر بتتأكد على السيرفر (Apps Script) من تاب <b>Settings</b>، الصف اللي مفتاحه <code>adminPassword</code> — ومش بتنزل للمتصفح ولا بتظهر في الصفحة. لو الخانة فاضية، مفيش دخول. لتغييرها: من هنا في «الإعدادات» أو من الشيت.</p>
-  </div>`;
-}
-document.addEventListener("click", async (e)=>{
-  if (e.target.id === "saveApi"){
-    const v = $("#apiInput").value.trim();
-    const m = $("#apiMsg");
-    if (!validApiUrl(v)){
-      m.className = "form-msg err";
-      m.textContent = "الرابط مرفوض: لازم يبدأ بـ https ويكون على script.google.com أو script.googleusercontent.com — أي دومين تاني مش مقبول.";
-      return;
-    }
-    localStorage.setItem("sprinto_api", v);
-    try{
-      const r = await fetch(v + (v.includes("?")?"&":"?") + "action=public", {cache:"no-store"});
-      const j = await r.json();
-      if (j.ok){ m.className="form-msg ok"; m.textContent = "تم الربط ✅ قرأنا البيانات من الشيت."; STATE.data=null; await loadData(true); }
-      else { m.className="form-msg err"; m.textContent = "الرابط رد لكن مش صالح: " + (j.error||""); }
-    }catch(err){ m.className="form-msg err"; m.textContent = "مش قادر أوصل للرابط: " + err.message; }
-  }
-});
-
-/* --- router --- */
-function route(){
-  const stored = localStorage.getItem("sprinto_api");
-  if (stored && !validApiUrl(stored)) localStorage.removeItem("sprinto_api");
-  const admin = location.hash.startsWith("#admin");
-  $("#site").style.display = admin ? "none" : "block";
-  $("#admin").style.display = admin ? "block" : "none";
-  if (admin){
-    loadData().then(()=>{ if (STATE.authed) openAdmin(); });
-    if (location.hash === "#admin/setup" && STATE.authed){ STATE.view="setup"; renderAdmin(); }
-  } else {
-    loadData().then(renderPublic);
-  }
-}
-window.addEventListener("hashchange", route);
-document.addEventListener("DOMContentLoaded", route);
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootPublic);
+else bootPublic();
 </script>
 <script>
 (function(){
