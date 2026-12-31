@@ -370,3 +370,11 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 .card.area .ph img{max-height:340px}
 
 .lang-code,.lang-flag{font-size:11px; font-weight:800; letter-spacing:.04em; opacity:.9}
+
+/* RTL: keep Latin names, phone numbers and prices from flipping on narrow screens */
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4,
+[dir="rtl"] .amt,[dir="rtl"] .price-card .amt,[dir="rtl"] .price-row span,
+[dir="rtl"] a[href^="tel:"]{
+  unicode-bidi:plaintext;
+}
+[dir="rtl"] a[href^="tel:"],[dir="rtl"] .num{direction:ltr; display:inline-block}
