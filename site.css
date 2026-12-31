@@ -381,7 +381,8 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 
 
 /* brand entry points: two buttons, not hero panels */
-.band-brands{padding-top:10px; padding-bottom:10px}
+.band-brands{padding-top:0; padding-bottom:0}
+.brand-split{display:block !important}
 .brand-entries{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:10px 0 6px; text-align:center}
 .be-logo img{height:60px; width:auto; display:block}
 .be-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; width:100%}
