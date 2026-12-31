@@ -108,7 +108,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=26" defer></script>
+<script src="i18n.js?v=28" defer></script>
 </head>
 
 <body>
@@ -119,7 +119,6 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
       <a class="brand" href="#top" aria-label="Sprinto CoWorking Space">
         <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space">
       </a>
-      <nav class="nav-links" id="navLinks"><a href="index.html" data-i18n="nav.home">الرئيسية</a><a href="services.html" data-i18n="nav.services">الخدمات</a><a href="halls.html" data-i18n="nav.halls">القاعات</a><a href="courses.html" data-i18n="nav.courses">الكورسات</a><a href="events.html" data-i18n="nav.events">الفعاليات</a><a href="prices.html" data-i18n="nav.prices">الأسعار</a><a href="#contact" data-i18n="nav.contact">تواصل</a><a href="account.html" data-i18n="nav.card">بطاقة العضوية</a></nav>
       <div class="lang-wrap">
         <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">AR</span></button>
         <div class="lang-menu" id="langMenu" data-no-i18n hidden>
@@ -134,10 +133,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
       <div class="nav-tools">
 
         <a class="btn btn-primary" href="account.html" data-i18n="cta.join">انضم لعيلة سبرينتو</a>
-        <button class="icon-btn burger" id="burger" aria-label="القائمة">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+        </div>
     </div>
   </header>
 
@@ -175,7 +171,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
             <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-6h6v6"/></svg></span><div><b data-i18n="why.3.t">مكاتب وقاعات جاهزة</b><small data-i18n="why.3.s">للمقابلات والاجتماعات والتدريب</small></div></li>
             <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h11a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2z"/><path d="M17 10h3v6h-3"/></svg></span><div><b data-i18n="why.4.t">كورسات وورش</b><small data-i18n="why.4.s">بالشراكة مع أكاديميات ومدربين</small></div></li>
           </ul>
-          <a class="btn btn-soft" style="width:100%" href="#pricing" data-i18n="cta.prices">شوف الأسعار</a>
+          <a class="btn btn-soft" style="width:100%" href="prices.html" data-i18n="cta.prices">شوف الأسعار</a>
           <a class="btn btn-ghost" href="account.html" style="margin-top:8px" data-i18n="nav.card">بطاقة العضوية</a>
         </aside>
       </div>
@@ -293,24 +289,6 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
     </section>
 
     <!-- PRICING -->
-    <section class="band" id="pricing">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="t">
-            <span class="sec-tag" data-i18n="sec.prices">الأسعار</span>
-            <h2 data-i18n="sec.prices.h2">أسعار واضحة من غير مفاجآت</h2>
-            <p data-i18n="lead.prices">الأسعار المنشورة للمساحة. أي عرض أو خصم جديد بيتحدّث من لوحة التحكم.</p>
-          </div>
-        </div>
-        <div class="grid g3" id="pricingGrid">
-          <article class="card"><div class="body"><h3>تذكرة اليوم</h3><p><b>35</b> ج.م / اليوم</p><p>واي فاي سريع مجاني، بوفيه ومشروبات، مساحة كووركينج مريحة، من غير التزام شهري.</p></div></article>
-          <article class="card"><div class="body"><h3>مكتب خاص</h3><p><b>1000</b> ج.م / شهر</p><p>800 ج.م/شهر عند الحجز 3 شهور. مكتب بباب وقفل، مناسب للمستقلين والشركات.</p></div></article>
-          <article class="card"><div class="body"><h3>قاعات وكورسات</h3><p>حسب الطلب</p><p>قاعات اجتماعات مغلقة، قاعة محاضرات وتدريب، كورسات وورش. أسعار حسب المدة وعدد الأفراد.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PARTNERS -->
     <section class="band" id="partners" hidden>
       <div class="wrap">
         <div class="sec-head">
@@ -686,21 +664,30 @@ function renderPublic(){
     [T("price.free"), T("price.wifi")]
   ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
 
-  // brand chooser
+  // brand entry points: two buttons, not hero panels
   const split = $("#brandSplit");
   if (split){
-    split.innerHTML = Object.keys(BRANDS).map(k=>{
-      const b = BRANDS[k];
-      const logo = (k === "business")
-        ? `<div class="bh-lockup"><span class="bh-word">Sprint<em>o</em></span><span class="bh-box">Business HUB</span></div>`
-        : `<img class="bc-logo" src="logo-full.png" alt="Sprinto Co-working" loading="lazy">`;
-      return `<article class="brand-card ${k}">
-        ${logo}
-        <h3>${esc(b.ar)}<span class="bc-en">${esc(b.en)}</span></h3>
-        <p>${esc(brandTag(b))}</p>
-        <div class="bc-list">${brandChips(b).map(c=>`<span>${esc(c)}</span>`).join("")}</div>
-      </article>`;
-    }).join("");
+    split.innerHTML = `<div class="brand-entries">
+      <div class="be-logo"><img src="logo-full.png" alt="Sprinto Co-working Space" loading="lazy"></div>
+      <div class="be-row">
+        <button class="btn btn-brand" data-brand-btn="business">${esc(T("brand.business.cta"))}</button>
+        <button class="btn btn-brand" data-brand-btn="coworking">${esc(T("brand.coworking.cta"))}</button>
+      </div>
+      <div class="be-detail" id="beDetail" hidden></div>
+    </div>`;
+    split.querySelectorAll("[data-brand-btn]").forEach(function(b){
+      b.addEventListener("click", function(){
+        const k = b.getAttribute("data-brand-btn");
+        const d = $("#beDetail");
+        if (d && d.getAttribute("data-open") === k) { d.hidden = true; d.setAttribute("data-open",""); return; }
+        const bd = BRANDS[k];
+        if (!bd || !d) return;
+        d.innerHTML = `<h3>${esc(bd.ar)}<span class="bc-en">${esc(bd.en)}</span></h3>
+          <p>${esc(brandTag(bd))}</p>
+          <div class="bc-list">${brandChips(bd).map(c=>`<span>${esc(c)}</span>`).join("")}</div>`;
+        d.hidden = false; d.setAttribute("data-open", k);
+      });
+    });
   }
   document.body.setAttribute("data-brand", STATE.brand);
   // services
