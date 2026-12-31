@@ -381,9 +381,10 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
 
 
 /* brand entry points: two buttons, not hero panels */
-.brand-entries{display:flex; flex-direction:column; align-items:center; gap:16px; padding:26px 0 10px}
+.band-brands{padding-top:10px; padding-bottom:10px}
+.brand-entries{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:10px 0 6px; text-align:center}
 .be-logo img{height:60px; width:auto; display:block}
-.be-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center}
+.be-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; width:100%}
 .btn-brand{border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:800; padding:13px 20px; border-radius:12px; font:inherit; cursor:pointer}
 .btn-brand:hover{border-color:var(--brand); color:var(--brand)}
 .be-detail{max-width:640px; width:100%; text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px}
