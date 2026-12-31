@@ -447,8 +447,8 @@ header.site .nav{flex-wrap:wrap; gap:8px 10px; align-items:center}
 }
 
 /* ---- hero facts: keep the three on one row, evenly ---- */
-.facts{display:flex; flex-wrap:nowrap; gap:10px}
-.facts > *{flex:1 1 0; min-width:0; text-align:center}
+.facts{display:flex !important; flex-wrap:nowrap !important; gap:10px}
+.facts > *{flex:1 1 0 !important; min-width:0; text-align:center; overflow-wrap:anywhere}
 @media (max-width:420px){ .facts{gap:6px} .facts .fact b{font-size:14px} .facts .fact span{font-size:11px} }
 
 /* ---- marquee: fade both edges, with the webkit prefix Safari needs ---- */
