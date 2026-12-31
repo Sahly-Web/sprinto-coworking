@@ -1145,12 +1145,23 @@ function doSignup(){
   }).then(function(d){
     if (!d.access_token) {
       if (d && d.identities && d.identities.length === 0) {
-        // Supabase answers 200 for an address that already has an account, and sends nothing.
-        S.busy = false; S.view = "signin"; S.err = "";
-        S.msg = (window.I18N && I18N.lang === "ar")
-          ? "البريد ده عليه حساب بالفعل، فمفيش كود جديد بيتبعت. سجّل دخولك بالرقم وكلمة السر."
-          : "This email already has an account, so no new code is sent. Sign in with your mobile number and password.";
-        render(); return;
+        // Supabase answers 200 for an address that already has an account and sends
+        // nothing. If that account never finished signup the person is stuck, so send
+        // the confirmation code again instead of pushing them to a sign-in they cannot use.
+        return authPost("resend", { type: "signup", email: f.email }).then(function(){
+          S.pending = { email: f.email, authEmail: f.email, form: f, nameEn: nameEn, code: code, tier: tier };
+          S.busy = false; S.view = "verify"; S.err = "";
+          S.msg = (window.I18N && I18N.lang === "ar")
+            ? "البريد ده كان عليه محاولة تسجيل قبل كده، فبعتنا لك كود جديد. اكتبه تحت."
+            : "This email already had a signup started, so we sent a fresh code. Enter it below.";
+          render();
+        }).catch(function(){
+          S.busy = false; S.view = "signin"; S.err = "";
+          S.msg = (window.I18N && I18N.lang === "ar")
+            ? "البريد ده عليه حساب مؤكد بالفعل. سجّل دخولك بالرقم وكلمة السر، أو استخدم «نسيت كلمة السر»."
+            : "This email already has a confirmed account. Sign in with your mobile number and password.";
+          render();
+        });
       }
       S.pending = { email: f.email, authEmail: f.email, form: f, nameEn: nameEn, code: code, tier: tier };
       S.busy = false; S.view = "verify"; S.err = ""; render(); return;
@@ -1160,7 +1171,7 @@ function doSignup(){
     S.busy = false;
     var sig = (e.message||"") + " " + (e.code||"") + " " + (e.status||"");
     S.err = /rate limit|too many|429|over_email_send_rate_limit/i.test(sig)
-      ? "الخدمة بتبعت رسالة تأكيد على البريد، والحد الحالي رسالتين في الساعة. استنى شوية وجرّب تاني، أو كلّم الاستقبال يعملّك الحساب."
+      ? "الخدمة بتبعت رسالة تأكيد على البريد، وممكن تحتاج دقيقة قبل ما تقدر تطلب كود جديد. استنى وجرّب تاني، أو كلّم الاستقبال يعملّك الحساب."
       : /already|registered|exists/i.test(e.message + " " + (e.code||""))
       ? "الرقم ده عليه حساب بالفعل — اضغط «دخول» واستخدم كلمة السر."
       : (e.message || "حصل خطأ، جرّب تاني.");
@@ -1226,7 +1237,7 @@ function doResend(){
   }).catch(function(e){
     S.busy = false;
     var sig = (e.message||"") + " " + (e.code||"");
-    S.err = /rate limit|too many|429/i.test(sig) ? "الحد الحالي رسالتين في الساعة — استنى شوية." : ((e && e.message) || "مقدرناش نبعت الكود.");
+    S.err = /rate limit|too many|429/i.test(sig) ? "استنى دقيقة بين كل محاولة وتانية وجرّب تاني." : ((e && e.message) || "مقدرناش نبعت الكود.");
     render();
   });
 }
