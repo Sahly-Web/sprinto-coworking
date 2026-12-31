@@ -486,3 +486,21 @@ input:focus, textarea:focus, select:focus{
 select option{ background:var(--surface); color:var(--text) }
 input:disabled, textarea:disabled, select:disabled{ opacity:.6; cursor:not-allowed }
 a:focus-visible, button:focus-visible{ outline:2px solid var(--brand); outline-offset:2px }
+
+/* desktop nav + phone burger */
+header.site{position:relative}
+.nav-links{display:flex; gap:4px; margin-inline-start:auto}
+.nav-links a{padding:8px 11px; border-radius:10px; font-size:13.5px; font-weight:700; color:var(--muted)}
+.nav-links a:hover{color:var(--text); background:var(--brand-soft)}
+.burger{display:none}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex; flex-direction:column; align-items:stretch; gap:2px;
+    position:absolute; inset-inline:0; top:100%; z-index:90;
+    background:var(--surface); border-block:1px solid var(--line);
+    padding:10px 16px 14px; box-shadow:0 18px 40px -24px rgba(0,0,0,.6);
+  }
+  .nav-links.open a{padding:12px 10px; font-size:15px; color:var(--text)}
+  .burger{display:grid}
+}
