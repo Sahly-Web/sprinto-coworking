@@ -108,7 +108,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=29" defer></script>
+<script src="i18n.js?v=31" defer></script>
 </head>
 
 <body>
@@ -140,21 +140,6 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
   <main id="top">
     <!-- BRANDS FIRST: the page opens on the two halves -->
-    <section class="band band-brands" id="brands" style="padding-bottom:0">
-      <div class="wrap" style="display:none">
-      </div>
-      <div class="brand-split" id="brandSplit"></div>
-      <div class="wrap">
-        <div class="rating-strip" id="ratingStrip"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt" target="_blank" rel="noopener" data-i18n="hero.rating.line">4.8 من 95 تقييم على جوجل</a></div>
-      </div>
-    </section>
-
-    <section class="band" id="reviews" hidden><div class="wrap">
-      <h2 style="margin:0 0 14px" data-i18n="rev.h">آراء عملائنا</h2>
-      <div class="marquee"><div class="marquee-track" id="revTrack"></div></div>
-    </div></section>
-
-    <!-- HERO -->
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
@@ -183,35 +168,36 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
       </div>
     </div>
 
-    <!-- SECTION STRIP: five compact cards, one per section page -->
-    <section class="band band-strip" id="sectionStrip">
+    <section class="band band-brands" id="brands" style="padding-bottom:0">
+      <div class="wrap" style="display:none">
+      </div>
+      <div class="brand-split" id="brandSplit"></div>
       <div class="wrap">
-        <nav class="sec-strip" id="secStrip" aria-label="Sections">
-          <a class="sec-card" href="services.html">
-            <span class="sec-thumb"><img src="shared-area-f440a2f7.jpg" alt="" loading="lazy"></span>
-            <span class="sec-name" data-i18n="sec.services">الخدمات</span>
-          </a>
-          <a class="sec-card" href="halls.html">
-            <span class="sec-thumb"><img src="meeting-room-4a81f117.jpg" alt="" loading="lazy"></span>
-            <span class="sec-name" data-i18n="sec.halls">القاعات</span>
-          </a>
-          <a class="sec-card" href="courses.html">
-            <span class="sec-thumb"><img src="lecture-room-f68fe21b.jpg" alt="" loading="lazy"></span>
-            <span class="sec-name" data-i18n="sec.courses">الكورسات</span>
-          </a>
-          <a class="sec-card" href="events.html">
-            <span class="sec-thumb"><img src="training-room-327bb655.jpg" alt="" loading="lazy"></span>
-            <span class="sec-name" data-i18n="sec.events">الفعاليات</span>
-          </a>
-          <a class="sec-card" href="prices.html">
-            <span class="sec-thumb"><img src="lounge-554fae19.jpg" alt="" loading="lazy"></span>
-            <span class="sec-name" data-i18n="sec.prices">الأسعار</span>
-          </a>
-        </nav>
+        <div class="rating-strip" id="ratingStrip"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt" target="_blank" rel="noopener" data-i18n="hero.rating.line">4.8 من 95 تقييم على جوجل</a></div>
       </div>
     </section>
 
-    <!-- SERVICES -->
+    <section class="band" id="reviews"><div class="wrap">
+      <h2 style="margin:0 0 14px" data-i18n="rev.h">آراء عملائنا</h2>
+      <div id="revWrap" hidden><div class="marquee"><div class="marquee-track" id="revTrack"></div></div></div>
+      <details class="rev-form" id="revForm">
+        <summary data-i18n="rev.form.h">اكتب رأيك</summary>
+        <form data-act="review">
+          <div class="rf-row">
+            <label><span data-i18n="rev.name">اسمك</span><input name="rname" maxlength="60" autocomplete="name"></label>
+            <label><span data-i18n="rev.rating">تقييمك</span>
+              <select name="rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+            </label>
+          </div>
+          <label><span data-i18n="rev.comment">رأيك</span><textarea name="comment" rows="3" maxlength="400" required></textarea></label>
+          <button class="btn btn-primary" type="submit" data-i18n="rev.send">ابعت رأيك</button>
+          <p class="rf-msg" id="revMsg"></p>
+          <p class="rf-note" data-i18n="rev.note">رأيك بيوصلنا وبيتراجع قبل ما يظهر على الموقع.</p>
+        </form>
+      </details>
+    </div></section>
+
+    <!-- HERO -->
     <section class="band" id="services">
       <div class="wrap">
         <div class="sec-head">
@@ -253,20 +239,6 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
 
     <!-- WALL LINES -->
-    <section class="wallband" id="walllines">
-      <div class="wrap">
-        <ul>
-          <li>Our people are our brand</li>
-          <li>Do something. Make your life count</li>
-          <li>Sip · Work · Enjoy</li>
-          <li>TEAMWORK makes THE DREAM WORK</li>
-          <li>From another point of view</li>
-          <li>IDEA generator</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- EVENT -->
     <section class="band" id="contact">
       <div class="wrap">
         <div class="sec-head">
@@ -578,7 +550,7 @@ function setHTML(sel, html){ const el = $(sel); if (el) el.innerHTML = html; }
 function setText(sel, txt){ const el = $(sel); if (el) el.textContent = txt; }
 
 function renderReviews(rows){
-  const sec = $("#reviews"), track = $("#revTrack");
+  const sec = $("#revWrap"), track = $("#revTrack");
   if (!sec || !track) return;
   const list = (rows||[]).filter(function(r){ return r && r.approved === true && String(r.comment||"").trim(); });
   if (!list.length){ sec.hidden = true; track.innerHTML = ""; return; }
@@ -601,6 +573,30 @@ function renderPublic(){
   ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
 
   sbGet("reviews?select=*&approved=eq.true&order=sort.asc").then(renderReviews).catch(function(){ });
+  const rf = document.querySelector('form[data-act="review"]');
+  if (rf && !rf.__wired){
+    rf.__wired = 1;
+    rf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      const msg = $("#revMsg"), btn = rf.querySelector("button[type=submit]");
+      const body = {
+        name: (rf.rname.value||"").trim().slice(0,60),
+        comment: (rf.comment.value||"").trim().slice(0,400),
+        rating: Number(rf.rating.value)||5,
+        lang: (window.I18N && I18N.lang) || "ar",
+        approved: false
+      };
+      if (!body.comment){ msg.className = "rf-msg err"; msg.textContent = T("rev.needcomment"); return; }
+      btn.disabled = true;
+      fetch(SB.url + "/rest/v1/reviews", { method:"POST", headers:{ apikey: SB.key, Authorization:"Bearer " + SB.key, "Content-Type":"application/json", Prefer:"return=minimal" }, body: JSON.stringify(body) })
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status);
+          msg.className = "rf-msg ok"; msg.textContent = T("rev.thanks");
+          rf.comment.value = ""; rf.rname.value = "";
+        })
+        .catch(function(){ msg.className = "rf-msg err"; msg.textContent = T("rev.fail"); })
+        .then(function(){ btn.disabled = false; });
+    });
+  }
 
   // brand entry points: two buttons, not hero panels
   const split = $("#brandSplit");
