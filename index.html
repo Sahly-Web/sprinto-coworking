@@ -108,7 +108,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
 .lang-menu button:hover{background:var(--surface-2)}
 </style>
-<script src="i18n.js?v=31" defer></script>
+<script src="i18n.js?v=32" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -884,5 +884,10 @@ else bootPublic();
 })();
 </script>
 <script>(function(){function wire(){var b=document.getElementById("burger"),n=document.getElementById("navLinks");if(!b||!n)return;b.addEventListener("click",function(e){e.stopPropagation();var open=n.classList.toggle("open");b.setAttribute("aria-expanded",String(open));});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!e.target.closest("#navLinks")&&!e.target.closest("#burger")){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();})();</script>
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="tel:01272955838"><span class="mb-i">&#9742;</span><span data-i18n="bar.call">اتصل</span></a>
+  <a href="https://wa.me/201272955838"><span class="mb-i">&#9993;</span><span data-i18n="bar.wa">واتساب</span></a>
+  <a href="prices.html"><span class="mb-i">&#9776;</span><span data-i18n="bar.prices">الأسعار</span></a>
+</nav>
 </body>
 </html>
