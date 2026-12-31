@@ -39,16 +39,13 @@
   </header>
 <main>
 <section class="page-hero"><div class="wrap"><h1><span data-i18n="page.services.h1"></h1></span></h1><p><span data-i18n="sec.services.lead">كل اللي بنقدّمه في المكان، بالتفصيل.</span></p></div></section>
-<section class="band"><div class="wrap"><div class="grid g3" id="grid">
-  <article class="card area"><div class="body"><h3>مساحة مشتركة</h3><p>طاولات مشتركة وكراسي مريحة وإنترنت سريع طول اليوم.</p></div></article>
-  <article class="card area"><div class="body"><h3>مكاتب خاصة</h3><p>مكتب خاص بباب وقفل، مناسب للمستقلين والشركات الناشئة.</p></div></article>
-  <article class="card area"><div class="body"><h3>قاعات اجتماعات</h3><p>قاعات مغلقة لاجتماعات العمل ومقابلات العملاء.</p></div></article>
-  <article class="card area"><div class="body"><h3>قاعات محاضرات</h3><p>قاعة مجهزة للمحاضرات والكورسات والورش.</p></div></article>
-  <article class="card area"><div class="body"><h3>مكتبات عمل</h3><p>مكتبة ومصادر ومساحة هادية للشغل والقراءة.</p></div></article>
-  <article class="card area"><div class="body"><h3>مساحة للمذاكرة</h3><p>مساحة هادية مخصصة للمذاكرة والتركيز.</p></div></article>
-  <article class="card area"><div class="body"><h3>بوفيه</h3><p>قهوة ومشروبات وحلويات في المكان طول اليوم.</p></div></article>
-  <article class="card area"><div class="body"><h3>كورسات وورش</h3><p>كورسات وورش بالتعاون مع أكاديميات ومدربين.</p></div></article>
-</div></div></section>
+<section class="band"><div class="wrap"><div class="grid g3" id="servicesGrid"></div></div></section>
+
+<section class="band" id="servicesList"><div class="wrap">
+  <h2 style="margin:0 0 6px" data-i18n="svc.ours.h">خدماتنا</h2>
+  <p style="color:var(--muted); margin:0 0 18px; max-width:60ch" data-i18n="svc.ours.lead">اللي بتلاقيه جوه المكان.</p>
+  <div class="grid g3" id="grid"></div>
+</div></section>
 </main>
 
 <section class="band" id="buffet"><div class="wrap">
@@ -87,7 +84,7 @@
       </div>
     </div>
   </footer>
-<script src="i18n.js?v=21" defer></script>
+<script src="i18n.js?v=27" defer></script>
 <script>(function(){var f={ar:"AR",en:"EN",zh:"ZH",ja:"JA",hi:"HI"};function wire(){var b=document.getElementById("langBtn"),m=document.getElementById("langMenu"),fl=document.getElementById("langFlag");if(!b||!m)return;b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;});document.addEventListener("click",function(){m.hidden=true;});m.addEventListener("click",function(e){var t=e.target.closest("[data-lang]");if(!t)return;I18N.setLang(t.getAttribute("data-lang"));m.hidden=true;if(fl)fl.textContent=f[I18N.lang]||"";});document.addEventListener("i18n:changed",function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});I18N.init().then(function(){if(fl)fl.textContent=f[I18N.lang]||"";if(window.__rerender)window.__rerender();});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();})();</script>
 <script>
 const SB = { url: "https://kkaqclszrwiawcevqhxo.supabase.co", key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL" };
@@ -103,6 +100,26 @@ const nm = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x.title_en 
 const DCOL = x => LANG() === "ar" ? (x.desc_ar || "") : (x["desc_" + LANG()] || x.desc_en || x.desc_ar || "");
 const TCOL = x => LANG() === "ar" ? (x.title_ar || x.name_ar || "") : (x["title_" + LANG()] || x["name_" + LANG()] || x.title_en || x.name_en || x.title_ar || x.name_ar || "");
 const money = n => n == null || n === "" ? "" : Number(n).toLocaleString("en-US");
+
+const FIVE = [
+  { k:"svc.ours",    d:"svc.ours.d",    href:"#servicesList", tag:"" },
+  { k:"svc.events",  d:"svc.events.d",  href:"events.html",   tag:"" },
+  { k:"svc.halls",   d:"svc.halls.d",   href:"halls.html",    tag:"" },
+  { k:"svc.virtual", d:"svc.virtual.d", href:"index.html#contact", tag:"svc.soon" },
+  { k:"svc.courses", d:"svc.courses.d", href:"courses.html",  tag:"" }
+];
+function drawFive(){
+  const box = document.getElementById("servicesGrid");
+  if (!box) return;
+  box.innerHTML = FIVE.map(function(x){
+    return '<a class="area-link" href="' + x.href + '"><article class="card area"><div class="body">'
+      + (x.tag ? '<span class="cap" style="display:inline-block; margin-bottom:8px">' + esc(T(x.tag)) + '</span>' : '')
+      + '<h3>' + esc(T(x.k)) + '</h3><p>' + esc(T(x.d)) + '</p></div></article></a>';
+  }).join("");
+}
+drawFive();
+document.addEventListener("i18n:changed", drawFive);
+window.__rerender = drawFive;
 
 sbGet("services?select=*&visible=eq.true&order=sort.asc").then(rows=>{
   const photos = {1:"work-area-45388150.jpg",2:"lounge-554fae19.jpg",3:"meeting-room-4a81f117.jpg",4:"lecture-room-f68fe21b.jpg",5:"shared-area-f440a2f7.jpg"};
