@@ -230,6 +230,7 @@ section.band{padding:64px 0; border-top:1px solid var(--line)}
   .sec-card{flex:0 0 44%; scroll-snap-align:start}
   .sec-name{font-size:13px}
 }
+.lang-code,.lang-flag{font-size:11px; font-weight:800; letter-spacing:.04em; opacity:.9}
 .info-list a{color:inherit; text-decoration:none}
 .info-list a:hover{color:var(--brand)}
 .svc-list{display:grid; gap:0; border-top:1px solid var(--line)}
@@ -433,13 +434,13 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
       </a>
       <nav class="nav-links" id="navLinks"><a href="index.html" data-i18n="nav.home">الرئيسية</a><a href="services.html" data-i18n="nav.services">الخدمات</a><a href="halls.html" data-i18n="nav.halls">القاعات</a><a href="courses.html" data-i18n="nav.courses">الكورسات</a><a href="events.html" data-i18n="nav.events">الفعاليات</a><a href="prices.html" data-i18n="nav.prices">الأسعار</a><a href="#contact" data-i18n="nav.contact">تواصل</a><a href="account.html" data-i18n="nav.card">بطاقة العضوية</a></nav>
       <div class="lang-wrap">
-        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">🇪🇬</span></button>
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">AR</span></button>
         <div class="lang-menu" id="langMenu" data-no-i18n hidden>
-          <button data-lang="ar"><span>🇪🇬</span> العربية</button>
-          <button data-lang="en"><span>🇬🇧</span> English</button>
-          <button data-lang="zh"><span>🇨🇳</span> 中文</button>
-          <button data-lang="ja"><span>🇯🇵</span> 日本語</button>
-          <button data-lang="hi"><span>🇮🇳</span> हिन्दी</button>
+          <button data-lang="ar"><span class="lang-code">AR</span> العربية</button>
+          <button data-lang="en"><span class="lang-code">EN</span> English</button>
+          <button data-lang="zh"><span class="lang-code">ZH</span> 中文</button>
+          <button data-lang="ja"><span class="lang-code">JA</span> 日本語</button>
+          <button data-lang="hi"><span class="lang-code">HI</span> हिन्दी</button>
         </div>
       </div>
 
@@ -531,8 +532,6 @@ body[data-brand="business"]{--brand:#6F3C7E; --brand-2:#5A2F66; --brand-soft:#F2
             <p data-i18n="lead.services">من مكتب خاص تقعد فيه لوحدك، لقاعة محاضرات تعمل فيها تدريب — كله تحت سقف واحد.</p>
           </div>
         </div>
-        <div class="brand-tabs" id="svcTabs"></div>
-        <p class="brand-note" id="svcNote"></p>
         <div class="grid g3" id="servicesGrid">
           <div class="svc-list">
             <div class="svc-row"><b>مساحة مشتركة</b><span>طاولات مشتركة وكراسي مريحة وإنترنت سريع طول اليوم.</span></div>
@@ -1712,7 +1711,7 @@ document.addEventListener("DOMContentLoaded", route);
 <script>
 (function(){
   if (!window.I18N) return;
-  const flags = { ar:"🇪🇬", en:"🇬🇧", zh:"🇨🇳", ja:"🇯🇵", hi:"🇮🇳" };
+  const flags = { ar:"AR", en:"EN", zh:"ZH", ja:"JA", hi:"HI" };
   const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), flag = document.getElementById("langFlag");
   if (btn && menu){
     btn.addEventListener("click", function(e){ e.stopPropagation(); const open = !menu.hidden; menu.hidden = open; btn.setAttribute("aria-expanded", String(!open)); });
@@ -1721,11 +1720,11 @@ document.addEventListener("DOMContentLoaded", route);
       const b = e.target.closest("[data-lang]"); if (!b) return;
       I18N.setLang(b.getAttribute("data-lang"));
       menu.hidden = true;
-      if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬";
+      if (flag) flag.textContent = flags[I18N.lang] || "AR";
     });
   }
-  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬"; try { if (typeof STATE!=="undefined" && STATE && STATE.data) renderPublic(); } catch(e){} });
-  I18N.init().then(function(){ if (flag) flag.textContent = flags[I18N.lang] || "🇪🇬"; });
+  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "AR"; try { if (typeof STATE!=="undefined" && STATE && STATE.data) renderPublic(); } catch(e){} });
+  I18N.init().then(function(){ if (flag) flag.textContent = flags[I18N.lang] || "AR"; });
 })();
 </script>
 </body>
