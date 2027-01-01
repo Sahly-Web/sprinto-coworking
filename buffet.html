@@ -42,14 +42,24 @@
       <img class="logo-full" src="logo-full.png" alt="Sprinto Co-working Space">
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="index.html">الرئيسية</a>
-      <a href="halls.html">القاعات</a>
-      <a href="booking.html">احجز قاعة</a>
-      <a href="buffet.html">البوفيه</a>
-      <a href="community.html">المجتمع</a>
-      <a href="prices.html">الأسعار</a>
-      <a href="account.html" class="nav-mobile-cta">حسابي وبطاقة العضوية</a>
+      <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+      <a href="halls.html" data-i18n="nav.halls">القاعات</a>
+      <a href="booking.html" data-i18n="nav.booking">احجز قاعة</a>
+      <a href="buffet.html" data-i18n="nav.buffet">البوفيه</a>
+      <a href="community.html" data-i18n="nav.community">المجتمع</a>
+      <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
+      <a href="account.html" class="nav-mobile-cta" data-i18n="nav.mycard">حسابي وبطاقة العضوية</a>
     </nav>
+        <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">AR</span></button>
+      <div class="lang-menu" id="langMenu" data-no-i18n hidden>
+        <button data-lang="ar"><span class="lang-code">AR</span> العربية</button>
+        <button data-lang="en"><span class="lang-code">EN</span> English</button>
+        <button data-lang="zh"><span class="lang-code">ZH</span> 中文</button>
+        <button data-lang="ja"><span class="lang-code">JA</span> 日本語</button>
+        <button data-lang="hi"><span class="lang-code">HI</span> हिन्दी</button>
+      </div>
+    </div>
     <div class="nav-tools">
       <a class="btn btn-primary" href="account.html">حسابي</a>
       <button class="icon-btn burger" id="burger" aria-label="القائمة" aria-expanded="false">
@@ -60,7 +70,7 @@
 </header>
 
 <main class="wrap" style="padding:32px 22px 72px">
-  <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><span>طلب البوفيه للمكتب</span></div>
+  <div class="crumb"><a href="index.html" data-i18n="nav.home">الرئيسية</a><span>/</span><span>طلب البوفيه للمكتب</span></div>
   <h1 style="margin:14px 0 6px;font-size:clamp(26px,4vw,40px)">اطلب مشروبك لحد مكتبك</h1>
   <p style="margin:0 0 22px;color:var(--muted);max-width:60ch">من غير ما تقوم وتفصل تركيزك — اختار طلبك ومكانك، والطلب بيوصل ليك فوراً. (أسعار تجريبية مؤقتة قابلة للتعديل من الداتا بيز).</p>
 
@@ -101,6 +111,7 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>
 </a>
 
+<script src="i18n.js?v=34" defer></script>
 <script src="ux.js" defer></script>
 <script>
 (function(){

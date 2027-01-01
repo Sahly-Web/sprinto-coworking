@@ -55,7 +55,6 @@ h1,h2,h3,.brand .name,.price-card .amt{font-family:var(--font-display)}
 .lang-code,.lang-flag{font-size:11px; font-weight:800; letter-spacing:.04em; opacity:.9}
 .info-list a{color:inherit; text-decoration:none}
 .info-list a:hover{color:var(--brand)}
-@media (max-width:900px){ #pricingGrid{grid-template-columns:1fr} }
 .field input,.field select,.field textarea{
   width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--line-strong);
   background:var(--navy-2); color:var(--text); font-family:inherit; font-size:14px; transition:.16s;
@@ -219,12 +218,12 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
         <a href="halls.html" data-i18n="sec.halls">القاعات</a>
         <a href="courses.html" data-i18n="nav.courses">الكورسات</a>
         <a href="events.html" data-i18n="sec.events">الفعاليات</a>
-        <a href="booking.html">احجز قاعة</a>
-        <a href="buffet.html">البوفيه</a>
-        <a href="community.html">المجتمع</a>
+        <a href="booking.html" data-i18n="nav.booking">احجز قاعة</a>
+        <a href="buffet.html" data-i18n="nav.buffet">البوفيه</a>
+        <a href="community.html" data-i18n="nav.community">المجتمع</a>
         <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
         <a href="index.html#contact" data-i18n="nav.contact">تواصل</a>
-        <a href="account.html" class="nav-mobile-cta">حسابي وبطاقة العضوية</a>
+        <a href="account.html" class="nav-mobile-cta" data-i18n="nav.mycard">حسابي وبطاقة العضوية</a>
       </nav>
       <div class="lang-wrap">
         <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">AR</span></button>
@@ -446,9 +445,9 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
           <h4 data-i18n="foot.links">روابط</h4>
           <a href="services.html" data-i18n="nav.services">الخدمات</a>
           <a href="halls.html" data-i18n="nav.halls">القاعات</a>
-          <a href="booking.html">احجز قاعة</a>
-        <a href="buffet.html">البوفيه</a>
-        <a href="community.html">المجتمع</a>
+          <a href="booking.html" data-i18n="nav.booking">احجز قاعة</a>
+        <a href="buffet.html" data-i18n="nav.buffet">البوفيه</a>
+        <a href="community.html" data-i18n="nav.community">المجتمع</a>
         <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
           <a href="#contact" data-i18n="nav.contact">تواصل</a>
         </div>
@@ -875,26 +874,14 @@ function renderPublic(){
   setText("#buffetRange", bp.length ? (Math.min.apply(null,bp) + " – " + Math.max.apply(null,bp)) : "");
   setHTML("#buffetList", bf.map(x=>`<div class="price-row"><span>${esc(x.key ? T(x.key) : x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join(""));
 
-  // pricing
-  const cards = [
-    { tag:"", t:T("pr.day.t"), amt:s.dayPass, per:T("pr.day.per"), li:[T("pr.day.l1"),T("pr.day.l2"),T("pr.day.l3"),T("pr.day.l4")], btn:T("pr.day.btn"), featured:true },
-    { tag:"", t:T("pr.office.t"), amt:s.officeMonth, per:T("pr.office.per"), li:[T("pr.office.l1"),T("pr.office.l2"),T("pr.office.l3"),T("pr.office.l4")], btn:T("pr.office.btn"), featured:false },
-    { tag:"", t:T("pr.hall.t"), amt:null, per:T("pr.hall.per"), li:[T("pr.hall.l1"),T("pr.hall.l2"),T("pr.hall.l3"),T("pr.hall.l4")], btn:T("pr.hall.btn"), featured:false }
-  ];
-  $("#pricingGrid").innerHTML = cards.map(c=>`
-    <article class="card price-card ${c.featured?"featured":""}">
-      ${c.featured?`<span class="tag">${esc(T("pr.tag.popular"))}</span>`:""}
-      <h3>${esc(c.t)}</h3>
-      <div class="amt">${c.amt!=null?money(c.amt):esc(c.per)}${c.amt!=null?`<small> ${esc(c.per)}</small>`:""}</div>
-      <ul>${c.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
-      <a class="btn ${c.featured?"btn-primary":"btn-ghost"}" href="#contact">${esc(c.btn)}</a>
-    </article>`).join("");
-
   // partners / companies / gallery
   const toggle = (id, rows, html) => {
-    const sec = $(id); if (!sec) return; const list = visible(rows);
+    const sec = $(id); if (!sec) return;
+    const list = visible(rows);
+    const grid = $(id + "Grid");
     if (!list.length){ sec.hidden = true; return; }
-    sec.hidden = false; $(id+"Grid").innerHTML = html(list);
+    if (!grid) return;              // section has static markup, no dynamic grid
+    sec.hidden = false; grid.innerHTML = html(list);
   };
   toggle("#partners", (d.partnerships && d.partnerships.length ? d.partnerships : PARTNERS.map(n=>({name:n}))), list => list.map(x=>`
     <article class="card"><h3>${esc(x.name)}</h3><p>${esc(x.desc_ar||"")}</p></article>`).join(""));
@@ -913,7 +900,7 @@ function renderPublic(){
   $("#footAbout").textContent = (LANGX() === "ar" && s.about) ? s.about : T("foot.about");
   const wa = waLink("");
   $("#footWa").href = wa; $("#waHero").href = wa;
-  $("#waBuffet").href = waLink("مرحبًا سبرينتو، عايز أطلب من البوفيه");
+  const waB = $("#waBuffet"); if (waB) waB.href = waLink("مرحبًا سبرينتو، عايز أطلب من البوفيه");
   const q = encodeURIComponent(s.mapQuery || s.address || "Sprinto Coworking Space Alexandria");
   const mapUrl = "https://maps.google.com/maps?q=" + q + "&output=embed&hl=ar";
   if (safeUrl(mapUrl)) $("#mapFrame").src = mapUrl;
