@@ -136,10 +136,22 @@
   var yr = String(new Date().getFullYear());
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = yr; });
 
-  /* 8. Safe language switcher wiring (covers account.html where inline script was missing) */
+  /* 8. Safe language switcher wiring (covers pages where the inline script was missing) */
   var lb = document.getElementById("langBtn");
   var lm = document.getElementById("langMenu");
   var lf = document.getElementById("langFlag");
+  var FLAGS = { ar: "AR", en: "EN", zh: "ZH", ja: "JA", hi: "HI" };
+  function syncLangFlag() {
+    try { if (lf && window.I18N && window.I18N.lang) lf.textContent = FLAGS[window.I18N.lang] || "AR"; } catch (e) {}
+  }
+  if (window.I18N) {
+    document.addEventListener("i18n:changed", syncLangFlag);
+    var hasInlineInit = Array.prototype.some.call(document.querySelectorAll("script:not([src])"), function (sc) {
+      return (sc.textContent || "").indexOf("I18N.init") > -1;
+    });
+    if (!hasInlineInit) { Promise.resolve(window.I18N.init()).then(syncLangFlag); }
+    else { syncLangFlag(); setTimeout(syncLangFlag, 400); }
+  }
   if (lb && lm && !lb.dataset.uxWired) {
     lb.dataset.uxWired = "1";
     var flags = { ar: "AR", en: "EN", zh: "ZH", ja: "JA", hi: "HI" };
