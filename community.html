@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجتمع سبرينتو — تواصل وتعاون مع الأعضاء</title>
+<meta name="description" content="دليل اختياري لأعضاء Sprinto Co-working Space في العجمي، الإسكندرية: مطورون، مصممون، مسوّقون ورواد أعمال جاهزون للتعاون.">
+<link rel="canonical" href="https://sahly-web.github.io/sprinto-coworking/community.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sprinto Co-working Space">
+<meta property="og:title" content="مجتمع سبرينتو — Networking">
+<meta property="og:image" content="https://sahly-web.github.io/sprinto-coworking/og-image.png">
+<meta name="theme-color" content="#7A3494">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.com-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.com-controls input{max-width:300px}
+.com-chips{display:flex;gap:8px;flex-wrap:wrap}
+.com-chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.com-chip.on{background:var(--brand);color:#160A1D;border-color:var(--brand)}
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.mem-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.22s var(--ease)}
+.mem-card:hover{border-color:var(--brand-line);transform:translateY(-3px)}
+.mem-head{display:flex;align-items:center;gap:12px}
+.mem-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,var(--brand-deep),#3A184C);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:18px;color:#fff;flex:0 0 auto;overflow:hidden}
+.mem-av img{width:100%;height:100%;object-fit:cover}
+.mem-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.mem-tags span{font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-line)}
+.mem-me{border-color:rgba(253,215,0,.42);background:linear-gradient(160deg,rgba(253,215,0,.07),var(--surface))}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Sprinto Co-working Space">
+      <img class="logo-full" src="logo-full.png" alt="Sprinto Co-working Space">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">الرئيسية</a>
+      <a href="halls.html">القاعات</a>
+      <a href="booking.html">احجز قاعة</a>
+      <a href="buffet.html">البوفيه</a>
+      <a href="community.html">المجتمع</a>
+      <a href="prices.html">الأسعار</a>
+      <a href="account.html" class="nav-mobile-cta">حسابي وبطاقة العضوية</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn btn-primary" href="account.html">حسابي</a>
+      <button class="icon-btn burger" id="burger" aria-label="القائمة" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding:32px 22px 72px">
+  <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><span>مجتمع سبرينتو</span></div>
+  <h1 style="margin:14px 0 6px;font-size:clamp(26px,4vw,40px)">مجتمع سبرينتو</h1>
+  <p style="margin:0 0 20px;color:var(--muted);max-width:64ch">دليل اختياري للأعضاء اللي فعلوا ظهورهم من صفحة البروفايل — عشان تلاقي مطور، مصمم، أو شريك لمشروعك الجاي جوه المكان.</p>
+
+  <div class="com-controls">
+    <input type="search" id="comSearch" placeholder="ابحث بالاسم أو المجال…">
+    <div class="com-chips" id="comChips"></div>
+  </div>
+
+  <div class="mem-grid" id="memGrid"></div>
+</main>
+
+<a class="wa-float" href="https://wa.me/201272955838" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+</a>
+
+<script src="ux.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  const FIELDS = ["الكل", "برمجة", "تصميم", "تسويق", "تصوير", "أعمال"];
+  const DEMO_MEMBERS = [
+    { name:"سارة علي", role:"مصممة UI/UX", field:"تصميم", bio:"بصمم تجارب مستخدم وتطبيقات موبايل لستارت آبس.", tags:["Figma","Branding","Mobile"] },
+    { name:"كريم حسن", role:"مطور Full-Stack", field:"برمجة", bio:"شغال React وNode وبدور على مشاريع SaaS مشتركة.", tags:["React","Supabase","APIs"] },
+    { name:"ندى طارق", role:"متخصصة تسويق رقمي", field:"تسويق", bio:"إدارة حملات سوشيال ميديا وكتابة محتوى إبداعي.", tags:["Meta Ads","SEO","Content"] },
+    { name:"عمر فتحي", role:"مصور منتجات وفيديو", field:"تصوير", bio:"تصوير احترافي للبراندات والمتاجر الإلكترونية.", tags:["Product","Reels","Lightroom"] },
+    { name:"ياسين نبيل", role:"مؤسس مشروع ناشئ", field:"أعمال", bio:"مهتم بريادة الأعمال والتدريب وبناء فرق عمل.", tags:["Startups","Pitching","Growth"] }
+  ];
+
+  function loadMine(){
+    try {
+      const p = JSON.parse(localStorage.getItem("sprinto_member_profile_v3") || "null");
+      if (p && p.showInCommunity !== false) {
+        return { name: p.name, role: p.role || "عضو سبرينتو", field: "برمجة", bio: p.bio || "", tags: p.interests || ["Sprinto"], avatarData: p.avatarData || "", isMe: true };
+      }
+    } catch {}
+    return null;
+  }
+
+  let activeField = "الكل";
+  const $ = id => document.getElementById(id);
+
+  function renderChips(){
+    $("comChips").innerHTML = FIELDS.map(f => `<button type="button" class="com-chip${f===activeField?' on':''}" data-f="${f}">${f}</button>`).join("");
+  }
+  function initials(n){ const p=(n||"س").trim().split(/\s+/); return (p[0][0]||"")+(p[1]?p[1][0]:""); }
+
+  function renderGrid(){
+    const q = ($("comSearch").value || "").trim().toLowerCase();
+    const mine = loadMine();
+    const all = mine ? [mine, ...DEMO_MEMBERS] : DEMO_MEMBERS;
+    const filtered = all.filter(m => {
+      const matchF = activeField === "الكل" || m.field === activeField;
+      const matchQ = !q || `${m.name} ${m.role} ${m.bio} ${(m.tags||[]).join(" ")}`.toLowerCase().includes(q);
+      return matchF && matchQ;
+    });
+    if (!filtered.length){
+      $("memGrid").innerHTML = `<p class="empty-state" style="grid-column:1/-1">مفيش أعضاء مطابقين للبحث دلوقتي.</p>`;
+      return;
+    }
+    $("memGrid").innerHTML = filtered.map(m => `
+      <article class="mem-card${m.isMe?' mem-me':''}">
+        <div class="mem-head">
+          <div class="mem-av">${m.avatarData ? `<img src="${m.avatarData}" alt="${m.name}">` : initials(m.name)}</div>
+          <div>
+            <b style="display:block;font-size:15.5px">${m.name}${m.isMe ? ' <span class="verified-pill" style="font-size:10px;padding:2px 7px">أنت</span>' : ''}</b>
+            <small style="color:var(--accent);font-weight:700">${m.role}</small>
+          </div>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">${m.bio}</p>
+        <div class="mem-tags">${(m.tags||[]).slice(0,4).map(t => `<span>${t}</span>`).join("")}</div>
+      </article>
+    `).join("");
+  }
+
+  $("comChips").addEventListener("click", e => {
+    const b = e.target.closest(".com-chip");
+    if (!b) return;
+    activeField = b.dataset.f; renderChips(); renderGrid();
+  });
+  $("comSearch").addEventListener("input", renderGrid);
+  renderChips(); renderGrid();
+})();
+</script>
+</body>
+</html>

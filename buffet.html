@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوفيه سبرينتو — اطلب لمكتبك</title>
+<meta name="description" content="اطلب قهوتك أو مشروبك أو السناك المفضل لحد مكتبك أو قاعتك جوه Sprinto Co-working Space بلمسة واحدة.">
+<link rel="canonical" href="https://sahly-web.github.io/sprinto-coworking/buffet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sprinto Co-working Space">
+<meta property="og:title" content="بوفيه سبرينتو — اطلب لمكتبك">
+<meta property="og:image" content="https://sahly-web.github.io/sprinto-coworking/og-image.png">
+<meta name="theme-color" content="#7A3494">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.bf-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cat-chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cat-chip.on{background:var(--brand);color:#160A1D;border-color:var(--brand)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.menu-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:.2s var(--ease)}
+.menu-card:hover{border-color:var(--brand-line);transform:translateY(-3px)}
+.menu-card b{font-size:15.5px}
+.menu-card small{color:var(--muted);font-size:12.5px}
+.mc-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.mc-price{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--accent)}
+.cart-box{position:sticky;top:92px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.qty-btn{width:26px;height:26px;border-radius:8px;border:1px solid var(--line-strong);background:var(--navy-2);color:#fff;font-weight:800;cursor:pointer}
+@media(max-width:900px){.bf-layout{grid-template-columns:1fr}.cart-box{position:static}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Sprinto Co-working Space">
+      <img class="logo-full" src="logo-full.png" alt="Sprinto Co-working Space">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">الرئيسية</a>
+      <a href="halls.html">القاعات</a>
+      <a href="booking.html">احجز قاعة</a>
+      <a href="buffet.html">البوفيه</a>
+      <a href="community.html">المجتمع</a>
+      <a href="prices.html">الأسعار</a>
+      <a href="account.html" class="nav-mobile-cta">حسابي وبطاقة العضوية</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn btn-primary" href="account.html">حسابي</a>
+      <button class="icon-btn burger" id="burger" aria-label="القائمة" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding:32px 22px 72px">
+  <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><span>طلب البوفيه للمكتب</span></div>
+  <h1 style="margin:14px 0 6px;font-size:clamp(26px,4vw,40px)">اطلب مشروبك لحد مكتبك</h1>
+  <p style="margin:0 0 22px;color:var(--muted);max-width:60ch">من غير ما تقوم وتفصل تركيزك — اختار طلبك ومكانك، والطلب بيوصل ليك فوراً. (أسعار تجريبية مؤقتة قابلة للتعديل من الداتا بيز).</p>
+
+  <div class="bf-layout">
+    <div>
+      <div class="cat-chips" id="catChips"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+
+    <aside class="panel cart-box">
+      <h2>سلة الطلب</h2>
+      <div id="cartItems"><p class="empty-state" style="padding:18px 0">السلة فاضية دلوقتي</p></div>
+      <div class="field" style="margin-top:14px">
+        <label for="bfZone">مكان التوصيل جوه سبرينتو</label>
+        <select id="bfZone">
+          <option>المساحة المشتركة</option>
+          <option>قاعة الاجتماعات</option>
+          <option>قاعة المحاضرات</option>
+          <option>المكتب الخاص</option>
+          <option>المكتبة الهادئة</option>
+          <option>الجلسة العربية</option>
+        </select>
+      </div>
+      <div class="f-row">
+        <div class="field"><label for="bfDesk">رقم المقعد (اختياري)</label><input id="bfDesk" type="text" placeholder="مثال: 7"></div>
+        <div class="field"><label for="bfPay">الدفع</label><select id="bfPay"><option>كاش عند الاستلام</option><option>على فاتورة اليوم</option></select></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:14px">
+        <span>الإجمالي</span>
+        <strong id="cartTotal" style="font-family:var(--font-display);font-size:24px;color:var(--accent)">0 ج.م</strong>
+      </div>
+      <button class="btn btn-primary" id="sendOrderBtn" type="button" style="width:100%">إرسال الطلب للبوفيه</button>
+    </aside>
+  </div>
+</main>
+
+<a class="wa-float" href="https://wa.me/201272955838" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+</a>
+
+<script src="ux.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  const MENU = [
+    { id:"turkish", name:"قهوة تركي", cat:"مشروبات ساخنة", desc:"سادة / مظبوط / زيادة", price:25 },
+    { id:"espresso", name:"إسبريسو دبل", cat:"مشروبات ساخنة", desc:"تحميص غني للتركيز العالي", price:40 },
+    { id:"latte", name:"كافيه لاتيه", cat:"مشروبات ساخنة", desc:"إسبريسو مع حليب مبخر ناعم", price:45 },
+    { id:"tea", name:"شاي بالنعناع", cat:"مشروبات ساخنة", desc:"كوباية شاي مصري أصيل", price:15 },
+    { id:"iced", name:"آيس لاتيه", cat:"مشروبات باردة", desc:"منعش مع ثلج وفوم حليب", price:50 },
+    { id:"mango", name:"سموذي مانجو", cat:"مشروبات باردة", desc:"فاكهة طبيعية طازجة", price:45 },
+    { id:"water", name:"مياه معدنية", cat:"مشروبات باردة", desc:"زجاجة صغيرة باردة", price:10 },
+    { id:"club", name:"ساندوتش كلوب", cat:"سناكس", desc:"توست محمص مع جبنة وتركي", price:55 },
+    { id:"croissant", name:"كرواسون شوكولاتة", cat:"سناكس", desc:"طازج مع قهوتك", price:35 },
+    { id:"cookie", name:"كوكيز بالشوكلت شيب", cat:"سناكس", desc:"خفيفة ومقرمشة", price:25 }
+  ];
+  const CATS = ["الكل", "مشروبات ساخنة", "مشروبات باردة", "سناكس"];
+  let activeCat = "الكل";
+  let cart = {};
+  const $ = id => document.getElementById(id);
+
+  function renderCats(){
+    $("catChips").innerHTML = CATS.map(c => `<button type="button" class="cat-chip${c===activeCat?' on':''}" data-cat="${c}">${c}</button>`).join("");
+  }
+  function renderMenu(){
+    const list = activeCat === "الكل" ? MENU : MENU.filter(x => x.cat === activeCat);
+    $("menuGrid").innerHTML = list.map(item => `
+      <div class="menu-card">
+        <b>${item.name}</b>
+        <small>${item.desc}</small>
+        <div class="mc-bottom">
+          <span class="mc-price">${item.price} ج.م</span>
+          <button type="button" class="btn btn-soft btn-sm" data-add="${item.id}">+ إضافة</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  function renderCart(){
+    const keys = Object.keys(cart).filter(k => cart[k] > 0);
+    if (!keys.length){
+      $("cartItems").innerHTML = `<p class="empty-state" style="padding:18px 0">السلة فاضية دلوقتي</p>`;
+      $("cartTotal").textContent = "0 ج.م";
+      return;
+    }
+    let total = 0;
+    $("cartItems").innerHTML = keys.map(k => {
+      const it = MENU.find(x => x.id === k);
+      const q = cart[k];
+      total += it.price * q;
+      return `<div class="cart-row">
+        <span><b>${it.name}</b> <small style="color:var(--muted)">(${it.price * q} ج.م)</small></span>
+        <span style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="qty-btn" data-dec="${k}">-</button>
+          <b>${q}</b>
+          <button type="button" class="qty-btn" data-inc="${k}">+</button>
+        </span>
+      </div>`;
+    }).join("");
+    $("cartTotal").textContent = total + " ج.م";
+  }
+
+  $("catChips").addEventListener("click", e => {
+    const b = e.target.closest(".cat-chip");
+    if (!b) return;
+    activeCat = b.dataset.cat; renderCats(); renderMenu();
+  });
+  $("menuGrid").addEventListener("click", e => {
+    const b = e.target.closest("[data-add]");
+    if (!b) return;
+    const id = b.dataset.add;
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    if (window.sprintoToast) window.sprintoToast("تمت الإضافة للسلة");
+  });
+  $("cartItems").addEventListener("click", e => {
+    const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+    if (inc){ cart[inc.dataset.inc]++; renderCart(); }
+    if (dec){ cart[dec.dataset.dec] = Math.max(0, (cart[dec.dataset.dec]||0) - 1); renderCart(); }
+  });
+  $("sendOrderBtn").addEventListener("click", () => {
+    const keys = Object.keys(cart).filter(k => cart[k] > 0);
+    if (!keys.length){ if (window.sprintoToast) window.sprintoToast("أضف صنف واحد على الأقل أولاً"); return; }
+    let total = 0;
+    const lines = keys.map(k => {
+      const it = MENU.find(x => x.id === k);
+      total += it.price * cart[k];
+      return `- ${it.name} × ${cart[k]} (${it.price * cart[k]} ج.م)`;
+    });
+    const desk = $("bfDesk").value.trim();
+    const txt = `طلب بوفيه جوه Sprinto:\n${lines.join("\n")}\nالمكان: ${$("bfZone").value}${desk ? " — مقعد " + desk : ""}\nالدفع: ${$("bfPay").value}\nالإجمالي: ${total} ج.م`;
+    window.open("https://wa.me/201272955838?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  });
+
+  renderCats(); renderMenu(); renderCart();
+})();
+</script>
+</body>
+</html>

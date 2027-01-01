@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sahly-web.github.io/sprinto-coworking/og-image.png">
 <meta name="theme-color" content="#7A3494">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -527,15 +528,15 @@ table.visits tr:last-child td { border-bottom: 0; }
 
       <div class="profile-head">
         <div class="avatar-box" id="avatarBox">
-          <span id="avatarInitials">أح</span>
+          <span class="avatar-initials">يم</span>
         </div>
         <div class="profile-identity">
           <div class="name-row">
-            <h1 id="dispName">أحمد محمود</h1>
+            <h1 id="dispName">يوسف مدحت</h1>
             <span class="verified-pill">✓ عضو مميز</span>
           </div>
           <div class="profile-meta">
-            <span id="dispRole">مطور واجهات أمامية</span>
+            <span id="dispRole">مؤسس ومطور ويب — Sahly Web</span>
             <span id="dispCity">الإسكندرية — العجمي</span>
             <span>عضو منذ <strong id="dispSince">يناير 2026</strong></span>
           </div>
@@ -600,7 +601,7 @@ table.visits tr:last-child td { border-bottom: 0; }
               <div class="sc-m"><small>إجمالي الشهر</small><b id="scMonth">42.5 ساعة</b></div>
             </div>
             <div class="sc-foot">
-              <span id="scMember">أحمد محمود · #SPR-2027-0148</span>
+              <span id="scMember">يوسف مدحت · #SPR-2027-0201</span>
               <span>العجمي، الإسكندرية</span>
             </div>
           </article>
@@ -632,12 +633,44 @@ table.visits tr:last-child td { border-bottom: 0; }
             <li>أولوية في حجز قاعة الاجتماعات بخصم للأعضاء</li>
           </ul>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%AF%D8%AF%20%D8%A3%D9%88%20%D8%A3%D8%B1%D9%82%D9%91%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%83%D8%AF%D8%AC%20%D8%A8%D8%AA%D8%A7%D8%B9%D8%AA%D9%8A" target="_blank" rel="noopener">تجديد / ترقية الباكدج</a>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/201500522825?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%AF%D8%AF%20%D8%A3%D9%88%20%D8%A3%D8%B1%D9%82%D9%91%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%83%D8%AF%D8%AC%20%D8%A8%D8%AA%D8%A7%D8%B9%D8%AA%D9%8A" target="_blank" rel="noopener">تجديد / ترقية الباكدج</a>
             <button class="btn btn-ghost btn-sm" type="button" data-goto="visits">عرض كل الزيارات</button>
           </div>
         </div>
       </div>
     </div>
+
+      <div class="ref-box">
+        <div class="pkg-top" style="margin-bottom:8px">
+          <div>
+            <h3 style="margin:0 0 4px">دعوة الأصدقاء ومكافآت الولاء</h3>
+            <p style="margin:0;color:var(--muted);font-size:13px">شارك كودك — أول ما صاحبك يسجل ويجي سبرينتو، الاتنين تكسبوا ساعة أو مشروب مجاني!</p>
+          </div>
+          <span class="pkg-status">2 / 5 أصدقاء</span>
+        </div>
+        <div class="ref-code-row">
+          <span class="ref-code" id="refCodeText">SPR-YOUSSEF-50</span>
+          <button type="button" class="btn btn-soft btn-sm" id="copyRefBtn">نسخ كود الدعوة</button>
+          <a class="btn btn-primary btn-sm" href="https://wa.me/?text=%D8%AA%D8%B9%D8%A7%D9%84%20%D8%AC%D8%B1%D9%91%D8%A8%20Sprinto%20Co-working%20Space%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D8%AC%D9%85%D9%8A%20%D9%88%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%20%D9%83%D9%88%D8%AF%20%D8%AF%D8%B9%D9%88%D8%AA%D9%8A%20SPR-YOUSSEF-50%20%D9%88%D9%86%D9%83%D8%B3%D8%A8%20%D8%B3%D8%A7%D8%B9%D8%A9%20%D9%87%D8%AF%D9%8A%D8%A9!" target="_blank" rel="noopener">دعوة صديق عبر واتساب</a>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:40%"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px">
+          <h4 style="margin:0;font-size:15px">شارات الإنجاز (Badges)</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-ghost btn-sm" href="booking.html">احجز قاعة</a>
+            <a class="btn btn-ghost btn-sm" href="buffet.html">اطلب بوفيه</a>
+            <a class="btn btn-ghost btn-sm" href="community.html">مجتمع سبرينتو</a>
+          </div>
+        </div>
+        <div class="badges-grid">
+          <div class="badge-item earned"><span class="b-ic">🚀</span><b>بداية قوية</b><small>أول زيارة لك</small></div>
+          <div class="badge-item earned"><span class="b-ic">🔥</span><b>بطل الستريك</b><small>5 أيام متتالية</small></div>
+          <div class="badge-item earned"><span class="b-ic">🤝</span><b>صديق سبرينتو</b><small>دعوة صديقين</small></div>
+          <div class="badge-item locked"><span class="b-ic">🎯</span><b>محترف التركيز</b><small>50 ساعة بالشهر</small></div>
+          <div class="badge-item locked"><span class="b-ic">🌙</span><b>فارس الليالي</b><small>5 جلسات مسائية</small></div>
+          <div class="badge-item locked"><span class="b-ic">👑</span><b>أسطورة الباقة</b><small>تجديد 3 شهور</small></div>
+        </div>
+      </div>
 
     <!-- TAB 2: Recent Visits -->
     <div class="tab-pane" id="pane-visits">
@@ -690,7 +723,7 @@ table.visits tr:last-child td { border-bottom: 0; }
             <div class="price-row"><span>تاريخ التجديد القادم</span><span class="p">15 يناير 2027</span></div>
             <div class="price-row"><span>الرصيد المتبقي</span><span class="p">18.5 ساعة</span></div>
             <div class="price-row"><span>نقاط الولاء</span><span class="p">420 نقطة</span></div>
-            <div class="price-row"><span>كود العضوية</span><span class="p">#SPR-2027-0148</span></div>
+            <div class="price-row"><span>كود العضوية</span><span class="p">#SPR-2027-0201</span></div>
           </div>
         </div>
       </div>
@@ -702,8 +735,8 @@ table.visits tr:last-child td { border-bottom: 0; }
         <img class="mc-logo" src="logo-full.png" alt="Sprinto Co-working Space">
         <p style="margin:0;color:var(--muted);font-size:13px">بطاقة العضوية الرقمية — أظهر الكود عند الدخول</p>
         <div class="qr-box" id="qrCanvas"></div>
-        <div class="mc-code" id="mcCode">SPR-2027-0148</div>
-        <h3 id="mcName" style="margin:6px 0 2px">أحمد محمود</h3>
+        <div class="mc-code" id="mcCode">SPR-2027-0201</div>
+        <h3 id="mcName" style="margin:6px 0 2px">يوسف مدحت</h3>
         <p id="mcTier" style="margin:0 0 18px;color:var(--muted);font-size:13px">باقة المحترفين · متبقي 18.5 ساعة</p>
         <button class="btn btn-primary btn-sm" type="button" id="copyCodeBtn">نسخ كود العضوية</button>
       </div>
@@ -820,12 +853,6 @@ table.visits tr:last-child td { border-bottom: 0; }
   </div>
 </footer>
 
-<nav class="mobile-bar" aria-label="Quick actions">
-  <a href="index.html"><span class="mb-i">⌂</span><span>الرئيسية</span></a>
-  <a href="halls.html"><span class="mb-i">▦</span><span>القاعات</span></a>
-  <a href="account.html" aria-current="page"><span class="mb-i">◎</span><span>حسابي</span></a>
-</nav>
-
 <a class="wa-float" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>
 </a>
@@ -837,21 +864,21 @@ table.visits tr:last-child td { border-bottom: 0; }
 <script>
 (function(){
   "use strict";
-  const KEY = "sprinto_member_profile_v2";
+  const KEY = "sprinto_member_profile_v3";
   const ALL_INTERESTS = ["العمل الحر", "البرمجة", "التصميم", "التسويق", "المذاكرة", "ريادة الأعمال", "التصوير", "الكورسات"];
 
   /* Demo data — ready to swap cleanly with Supabase records later */
   const DEMO_DATA = {
-    name: "أحمد محمود",
-    role: "مطور واجهات أمامية",
-    phone: "01272955838",
-    email: "ahmed.demo@example.com",
+    name: "يوسف مدحت",
+    role: "مؤسس ومطور ويب — Sahly Web",
+    phone: "01500522825",
+    email: "youssef.demo@sprinto.space",
     city: "الإسكندرية — العجمي",
     since: "يناير 2026",
     bio: "بحب أشتغل وأركز في هدوء، وبقضي أغلب أيامي في سبرينتو بين المساحة المشتركة وقاعة الاجتماعات.",
     cover: "purple",
     avatarData: "",
-    code: "SPR-2027-0148",
+    code: "SPR-2027-0201",
     interests: ["البرمجة", "العمل الحر", "التسويق"],
     showMonth: true,
     notify: true,
@@ -905,7 +932,7 @@ table.visits tr:last-child td { border-bottom: 0; }
     if(profile.avatarData){
       av.innerHTML = `<img src="${profile.avatarData}" alt="${profile.name}">`;
     } else {
-      av.innerHTML = `<span id="avatarInitials">${initials(profile.name)}</span>`;
+      av.innerHTML = `<span class="avatar-initials">${initials(profile.name)}</span>`;
     }
 
     $("kpiLastHours").textContent = profile.lastVisit.hours + " س";
@@ -1125,8 +1152,10 @@ table.visits tr:last-child td { border-bottom: 0; }
   const yr = String(new Date().getFullYear());
   document.querySelectorAll("[data-year]").forEach(el => { el.textContent = yr; });
 
+  const cr=document.getElementById("copyRefBtn");if(cr){cr.addEventListener("click",()=>{navigator.clipboard&&navigator.clipboard.writeText("SPR-YOUSSEF-50");showToast("تم نسخ كود الدعوة: SPR-YOUSSEF-50");});}
   render();
 })();
 </script>
+<script src="ux.js" defer></script>
 </body>
 </html>
