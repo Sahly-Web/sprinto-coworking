@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Sprinto Coworking Space — مساحة عمل في العجمي، الإسكندرية</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="سبرينتو كووركينج سبيس: مساحة عمل مشتركة ومكاتب خاصة وقاعات اجتماعات ومحاضرات وواي فاي سريع وبوفيه في العجمي، أبو يوسف، الإسكندرية. أسعار يومية واشتراكات شهرية وبوفيه.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sprinto Coworking Space — مساحة عمل في العجمي">
+<meta property="og:description" content="كووركينج، مكاتب خاصة، قاعات، كورسات وبوفيه في العجمي — أبو يوسف، الإسكندرية.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://sahly-web.github.io/sprinto-coworking/">
+<meta property="og:site_name" content="Sprinto Coworking Space">
+<meta property="og:image" content="https://sahly-web.github.io/sprinto-coworking/og-image.png">
+<meta property="og:image:secure_url" content="https://sahly-web.github.io/sprinto-coworking/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sprinto Coworking Space">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sprinto Coworking Space — مساحة عمل في العجمي">
+<meta name="twitter:description" content="كووركينج، مكاتب خاصة، قاعات، كورسات وبوفيه في العجمي — أبو يوسف، الإسكندرية.">
+<meta name="twitter:image" content="https://sahly-web.github.io/sprinto-coworking/og-image.png">
+<link rel="canonical" href="https://sahly-web.github.io/sprinto-coworking/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#7A3494">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="site.css">
+<style>
+/* rules used only on this page; everything shared lives in site.css */
+h1,h2,h3,.brand .name,.price-card .amt{font-family:var(--font-display)}
+@media (min-width:821px){#hallsGrid{grid-template-columns:repeat(3,1fr)}}
+/* buffet */
+.rating-strip a{color:inherit; text-decoration:none; border-bottom:1px solid rgba(242,201,76,.55)}
+.rating-strip a:hover{border-bottom-color:var(--brand)}
+.rating-strip{margin:18px auto 0; text-align:center; font-weight:800; color:var(--text); font-size:14.5px}
+.band-strip{padding-top:20px; padding-bottom:10px}
+.sec-strip{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+.sec-strip::-webkit-scrollbar{display:none}
+.sec-card{display:flex; flex-direction:column; gap:9px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:9px; text-decoration:none; color:inherit; transition:transform .18s ease, border-color .18s ease}
+.sec-card:hover{transform:translateY(-2px); border-color:var(--brand)}
+.sec-thumb{display:block; border-radius:11px; overflow:hidden; aspect-ratio:16/10; background:var(--line)}
+.sec-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.sec-name{font-weight:800; font-size:14px; text-align:center; line-height:1.25}
+@media (max-width:760px){
+  .band-strip{padding-top:16px; padding-bottom:8px}
+  .sec-strip{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; padding-bottom:2px; -webkit-overflow-scrolling:touch}
+  .sec-card{flex:0 0 44%; scroll-snap-align:start}
+  .sec-name{font-size:13px}
+}
+.lang-code,.lang-flag{font-size:11px; font-weight:800; letter-spacing:.04em; opacity:.9}
+.info-list a{color:inherit; text-decoration:none}
+.info-list a:hover{color:var(--brand)}
+.field input,.field select,.field textarea{
+  width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--line-strong);
+  background:var(--navy-2); color:var(--text); font-family:inherit; font-size:14px; transition:.16s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft)}
+.foot-grid a,.foot-grid p{color:var(--muted); font-size:13.5px; margin:0 0 8px; display:block}
+
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:900px){
+  .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
+  .nav{gap:10px}
+  .nav-tools{gap:6px}
+  .brand .logo,.brand .logo-mark{height:34px}
+  .brand .logo-full{height:36px; padding:0; border-radius:0}
+  header.site .btn-primary{padding:9px 13px; font-size:13px}
+  .icon-btn{width:34px; height:34px}
+  .hero-card{order:2}
+  .nav-links{display:none}
+  .burger{display:grid}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .main{padding:18px 16px 50px}
+  .f-row{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .facts{gap:18px}
+  .hero{padding:44px 0 36px}
+  section.band{padding:44px 0}
+  .foot-grid{grid-template-columns:1fr}
+}
+.brand-card.business .bc-en,.brand-card.business p{color:rgba(255,255,255,.82)}
+@media (max-width:820px){
+  .brand-split{grid-template-columns:1fr; gap:0}
+  .brand-card{min-height:auto; justify-content:flex-start; padding:30px 20px}
+  .brand-card{padding:16px 14px 16px; border-radius:16px; gap:8px}
+  .brand-card .bc-logo{height:34px; padding:0; border-radius:0}
+  .bh-word{font-size:24px}
+  .brand-card.business .bc-logo{height:32px}
+  .brand-card h3{font-size:15px; line-height:1.3}
+  .brand-card .bc-en{font-size:9.5px; letter-spacing:.1em}
+  .brand-card p{font-size:11.5px; line-height:1.55}
+  .brand-card .bc-list{display:none}
+  .brand-card .bc-count{font-size:10.5px}
+  .brand-card .btn{font-size:11.5px; padding:9px 12px; width:100%; text-align:center}
+  .band-brands{padding-top:14px}
+  .band-brands .sec-head h2{font-size:22px}
+}
+.lang-wrap{position:relative; margin-inline-start:8px}
+.lang-btn{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:8px 12px; font:inherit; font-size:13px; font-weight:800; cursor:pointer}
+.lang-menu[hidden]{display:none !important}
+.lang-menu{position:absolute; inset-inline-end:0; top:calc(100% + 8px); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px; display:flex; flex-direction:column; min-width:150px; z-index:60; box-shadow:var(--shadow)}
+.lang-menu button{display:flex; align-items:center; gap:8px; background:transparent; border:0; color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:13px; cursor:pointer; text-align:start}
+.lang-menu button:hover{background:var(--surface-2)}
+</style>
+<script src="i18n.js?v=35" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CoworkingSpace",
+  "name": "Sprinto Co-working Space",
+  "alternateName": "Sprinto Business Hub",
+  "url": "https://sahly-web.github.io/sprinto-coworking/",
+  "image": "https://sahly-web.github.io/sprinto-coworking/logo-full.png",
+  "telephone": "+201272955838",
+  "priceRange": "35-1000 EGP",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "عمارة البيت الأبيض، الدور الثاني، بجوار مدرسة الأورمان، أبو يوسف، العجمي",
+    "addressLocality": "Alexandria",
+    "addressRegion": "Alexandria",
+    "addressCountry": "EG"
+  },
+  "areaServed": "Alexandria, Egypt",
+  "sameAs": [
+    "https://wa.me/201272955838",
+    "https://www.linkedin.com/company/sprinto-coworking-space",
+    "https://www.coworker.com/egypt/alexandria/sprinto-coworking-space"
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "95"
+  },
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "Day pass",
+      "price": "35",
+      "priceCurrency": "EGP"
+    },
+    {
+      "@type": "Offer",
+      "name": "Private office (monthly)",
+      "price": "1000",
+      "priceCurrency": "EGP"
+    },
+    {
+      "@type": "Offer",
+      "name": "Private office (3 months, per month)",
+      "price": "800",
+      "priceCurrency": "EGP"
+    }
+  ],
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Fast Wi-Fi",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Buffet",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Meeting rooms",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Lecture room",
+      "value": true
+    }
+  ],
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 31.08942,
+    "longitude": 29.7536
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "08:00",
+      "closes": "22:00"
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<!-- ================= PUBLIC SITE ================= -->
+<div id="site">
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Sprinto CoWorking Space">
+        <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+        <a href="services.html" data-i18n="nav.services">الخدمات</a>
+        <a href="halls.html" data-i18n="sec.halls">القاعات</a>
+        <a href="courses.html" data-i18n="nav.courses">الكورسات</a>
+        <a href="events.html" data-i18n="sec.events">الفعاليات</a>
+        <a href="booking.html" data-i18n="nav.booking">احجز قاعة</a>
+        <a href="buffet.html" data-i18n="nav.buffet">البوفيه</a>
+        <a href="community.html" data-i18n="nav.community">المجتمع</a>
+        <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
+        <a href="index.html#contact" data-i18n="nav.contact">تواصل</a>
+        <a href="account.html" class="nav-mobile-cta" data-i18n="nav.mycard">حسابي وبطاقة العضوية</a>
+      </nav>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false"><span data-i18n="lang.label">اللغة</span> <span class="lang-flag" id="langFlag">AR</span></button>
+        <div class="lang-menu" id="langMenu" data-no-i18n hidden>
+          <button data-lang="ar"><span class="lang-code">AR</span> العربية</button>
+          <button data-lang="en"><span class="lang-code">EN</span> English</button>
+          <button data-lang="zh"><span class="lang-code">ZH</span> 中文</button>
+          <button data-lang="ja"><span class="lang-code">JA</span> 日本語</button>
+          <button data-lang="hi"><span class="lang-code">HI</span> हिन्दी</button>
+        </div>
+      </div>
+
+      <div class="nav-tools">
+        <a class="btn btn-primary" href="account.html" data-i18n="cta.join">انضم لعيلة سبرينتو</a>
+        <button class="icon-btn burger" id="burger" aria-label="القائمة" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- BRANDS FIRST: the page opens on the two halves -->
+    <div class="hero">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.loc">العجمي · أبو يوسف · الإسكندرية</span></span>
+          <h1 class="hero-title" data-i18n-html="hero.title">مساحة عمل <em>تشبه طموحك</em></h1>
+          <p class="hero-sub" data-i18n="hero.sub">كووركينج، مكاتب خاصة، قاعات اجتماعات ومحاضرات، واي فاي سريع وبوفيه في مكان واحد. اشتغل، قابل عملاءك، وخد كورس من غير ما تسيب المكان.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="account.html" data-i18n="cta.join">انضم لعيلة سبرينتو</a>
+            <a class="btn btn-ghost" id="waHero" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9" data-i18n="cta.whatsapp">كلمنا واتساب</a>
+            <a class="btn btn-ghost" href="account.html" data-i18n="nav.card">بطاقة العضوية</a>
+          </div>
+          <div class="facts" id="heroFacts"></div>
+        </div>
+        <aside class="hero-card">
+          <h3 data-i18n="why.h">ليه سبرينتو؟</h3>
+          <p class="hint" data-i18n="why.lead">مكان هادي، إنترنت سريع، وبوفيه جنبك — كل اللي تحتاجه عشان تنجز.</p>
+          <ul class="mini-list">
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></span><div><b data-i18n="why.1.t">واي فاي سريع ومجاني</b><small data-i18n="why.1.s">على مدار اليوم</small></div></li>
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4v1M10 4v1M14 4v1"/></svg></span><div><b data-i18n="why.2.t">بوفيه في المكان</b><small data-i18n="why.2.s">مشروبات وسناكس طول اليوم</small></div></li>
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-6h6v6"/></svg></span><div><b data-i18n="why.3.t">مكاتب وقاعات جاهزة</b><small data-i18n="why.3.s">للمقابلات والاجتماعات والتدريب</small></div></li>
+            <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h11a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2z"/><path d="M17 10h3v6h-3"/></svg></span><div><b data-i18n="why.4.t">كورسات وورش</b><small data-i18n="why.4.s">بالشراكة مع أكاديميات ومدربين</small></div></li>
+          </ul>
+          <a class="btn btn-soft" style="width:100%" href="prices.html" data-i18n="cta.prices">شوف الأسعار</a>
+          <a class="btn btn-ghost" href="account.html" style="margin-top:8px" data-i18n="nav.card">بطاقة العضوية</a>
+        </aside>
+      </div>
+    </div>
+
+    <section class="band band-brands" id="brands">
+      <div class="wrap">
+        <div class="brand-toggle" id="brandToggle" role="tablist" aria-label="Sprinto brands"></div>
+        <div class="brand-panel" id="brandPanel"></div>
+      </div>
+      <div class="wrap">
+        <div class="rating-strip" id="ratingStrip"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt" target="_blank" rel="noopener" data-i18n="hero.rating.line">4.8 من 95 تقييم على جوجل</a></div>
+      </div>
+    </section>
+
+    <section class="band" id="reviews"><div class="wrap">
+      <h2 style="margin:0 0 14px" data-i18n="rev.h">آراء عملائنا</h2>
+      <div id="revWrap" hidden><div class="marquee"><div class="marquee-track" id="revTrack"></div></div></div>
+      <details class="rev-form" id="revForm">
+        <summary data-i18n="rev.form.h">اكتب رأيك</summary>
+        <form data-act="review">
+          <div class="rf-row">
+            <label><span data-i18n="rev.name">اسمك</span><input name="rname" maxlength="60" autocomplete="name"></label>
+            <label><span data-i18n="rev.rating">تقييمك</span>
+              <select name="rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+            </label>
+          </div>
+          <label><span data-i18n="rev.comment">رأيك</span><textarea name="comment" rows="3" maxlength="400" required></textarea></label>
+          <button class="btn btn-primary" type="submit" data-i18n="rev.send">ابعت رأيك</button>
+          <p class="rf-msg" id="revMsg"></p>
+          <p class="rf-note" data-i18n="rev.note">رأيك بيوصلنا وبيتراجع قبل ما يظهر على الموقع.</p>
+        </form>
+      </details>
+    </div></section>
+
+    <!-- HERO -->
+    <section class="band" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="t">
+            <span class="sec-tag" data-i18n="sec.services">الخدمات</span>
+            <h2 data-i18n="sec.services.h2">كل اللي المكان بيقدمه</h2>
+            <p data-i18n="lead.services">من مكتب خاص تقعد فيه لوحدك، لقاعة محاضرات تعمل فيها تدريب — كله تحت سقف واحد.</p>
+          </div>
+        </div>
+        <div class="grid g3" id="servicesGrid">
+          <div class="svc-list">
+            <div class="svc-row"><b>مساحة مشتركة</b><span>طاولات مشتركة وكراسي مريحة وإنترنت سريع طول اليوم.</span></div>
+            <div class="svc-row"><b>مكاتب خاصة</b><span>مكتب خاص بباب وقفل، مناسب للمستقلين والشركات الناشئة.</span></div>
+            <div class="svc-row"><b>قاعات اجتماعات</b><span>قاعات مغلقة لاجتماعات العمل ومقابلات العملاء.</span></div>
+            <div class="svc-row"><b>قاعات محاضرات</b><span>قاعة مجهزة للمحاضرات والكورسات والورش.</span></div>
+            <div class="svc-row"><b>مكتبات عمل</b><span>مكتبة ومصادر ومساحة هادية للشغل والقراءة.</span></div>
+            <div class="svc-row"><b>مساحة للمذاكرة</b><span>مساحة هادية مخصصة للمذاكرة والتركيز.</span></div>
+            <div class="svc-row"><b>بوفيه</b><span>قهوة ومشروبات وحلويات في المكان طول اليوم.</span></div>
+            <div class="svc-row"><b>كورسات وورش</b><span>كورسات وورش بالتعاون مع أكاديميات ومدربين.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALLS -->
+    <section class="band" id="partners">
+      <div class="wrap">
+        <div class="partners-split">
+          <div class="partners-copy">
+            <span class="sec-tag" data-i18n="sec.partners">شركاؤنا</span>
+            <h2 data-i18n="sec.partners.h2">شركاء النجاح — نوصل رسالتك للمجتمع كله</h2>
+            <p>في Sprinto بنجمع بين رواد الأعمال، المستقلين، المبدعين، والطلاب تحت سقف واحد في قلب العجمي، الإسكندرية. الشراكة معانا بتفتح لك باب وصول مباشر لكوميونتي نشط ومتفاعل كل يوم — سواء من خلال رعاية الفعاليات وورش العمل، تقديم عروض وخصومات حصرية لأعضائنا، أو التعاون في الكورسات والمشاريع المشتركة.</p>
+            <div class="partner-perks">
+              <span>وصول مباشر لمجتمع نشط</span>
+              <span>رعاية فعاليات وكورسات</span>
+              <span>خصومات حصرية للأعضاء</span>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D9%83%D8%A9%20%D9%85%D8%B9%D8%A7%D9%83%D9%85" target="_blank" rel="noopener">ابدأ شراكتك معانا</a>
+          </div>
+
+          <div>
+            <!-- Replace inner <b>+<small> with <img src="partner-logo.png" alt="..."> anytime -->
+            <div class="orbit-stage" aria-label="شعارات شركاء سبرينتو">
+              <div class="orbit-glow"></div>
+              <div class="orbit-center">
+                <img src="logo-mark.png" alt="Sprinto">
+              </div>
+              <div class="orbit-ring">
+                <div class="orbit-node" style="--ang:0deg"><div class="orbit-node-inner"><b>Nova</b><small>Tech</small></div></div>
+                <div class="orbit-node" style="--ang:60deg"><div class="orbit-node-inner"><b>Kemet</b><small>Academy</small></div></div>
+                <div class="orbit-node" style="--ang:120deg"><div class="orbit-node-inner"><b>Mosa</b><small>Design</small></div></div>
+                <div class="orbit-node" style="--ang:180deg"><div class="orbit-node-inner"><b>Qahwa</b><small>Roast</small></div></div>
+                <div class="orbit-node" style="--ang:240deg"><div class="orbit-node-inner"><b>Alex</b><small>Hub</small></div></div>
+                <div class="orbit-node" style="--ang:300deg"><div class="orbit-node-inner"><b>CodeX</b><small>Labs</small></div></div>
+              </div>
+            </div>
+            <div class="partner-legend" aria-hidden="true">
+              <span>شعارات مؤقتة قابلة للاستبدال بشعارات شركائكم الحقيقية</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+
+
+    <!-- WALL LINES -->
+    <section class="band" id="contact">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="t">
+            <span class="sec-tag" data-i18n="sec.contact">تواصل وحجز</span>
+            <h2 data-i18n="sec.contact.h2">تعالى شوف المكان بنفسك</h2>
+            <p data-i18n="lead.contact">سيب بياناتك وهنكلمك، أو كلمنا على واتساب على طول.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <ul class="info-list">
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.addr">العنوان</b><small id="infoAddress">العجمي، أبو يوسف، عمارة البيت الأبيض، الدور الثاني، بجوار مدرسة الأورمان — الإسكندرية</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.phone">تليفون / واتساب</b><a id="infoPhone" href="tel:01272955838">01272955838</a></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 12l4 1.5v3A2.5 2.5 0 0 1 18 19 15 15 0 0 1 5 6a2.5 2.5 0 0 1 1.5-3z"/></svg></span><div><b data-i18n="c.land">خط أرضي</b><a href="tel:+2034389792">03 43 89 792</a></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c.hours">المواعيد</b><small id="infoHours">8 الصبح – 10 بالليل، كل يوم</small></div></li>
+              <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b data-i18n="c.map">على الخريطة</b><small data-i18n="c.area">طريق الإسكندرية – مرسى مطروح، العجمي البحري، قسم الدخيلة</small></div></li>
+            </ul>
+            <div class="map" style="width:100%;height:auto;aspect-ratio:16/10;min-height:200px">
+              <iframe id="mapFrame" style="display:block;width:100%;height:100%;border:0" src="https://maps.google.com/maps?q=Sprinto%20Coworking%20Space%2C%20Al%20Agamy%2C%20Abu%20Yousef%2C%20Alexandria%2C%20Egypt&amp;output=embed&amp;hl=ar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع سبرينتو على الخريطة"></iframe>
+            </div>
+          </div>
+          <form class="book" id="bookForm" novalidate>
+            <div class="f-row">
+              <div class="field"><label for="bkName" data-i18n="form.name">الاسم</label><input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></div>
+              <div class="field"><label for="bkPhone" data-i18n="form.mobile">الموبايل</label><input id="bkPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+            </div>
+            <div class="f-row">
+              <div class="field"><label for="bkService" data-i18n="form.request">الطلب</label>
+                <select id="bkService" name="service">
+                  <option value="زيارة / تذكرة يوم" data-i18n="opt.visit">زيارة / تذكرة يوم</option>
+                  <option value="مكتب خاص" data-i18n="opt.office">مكتب خاص</option>
+                  <option value="قاعة اجتماعات" data-i18n="opt.meeting">قاعة اجتماعات</option>
+                  <option value="قاعة محاضرات / تدريب" data-i18n="opt.lecture">قاعة محاضرات / تدريب</option>
+                  <option value="كورس" data-i18n="opt.course">كورس</option>
+                  <option value="بوفيه / طلب" data-i18n="opt.buffet">بوفيه / طلب</option>
+                  <option value="استفسار" data-i18n="opt.inquiry">استفسار</option>
+                </select>
+              </div>
+              <div class="field"><label for="bkDate" data-i18n="form.day">اليوم المناسب</label><input id="bkDate" name="date" type="date"></div>
+            </div>
+            <div class="field"><label for="bkNotes" data-i18n="form.notes">تفاصيل إضافية</label><textarea id="bkNotes" name="notes" placeholder="مثلاً: عدد الأفراد، المدة، أو أي طلب خاص"></textarea></div>
+            <button class="btn btn-primary" type="submit" style="width:100%" id="bkSubmit" data-i18n="form.send">ابعت الطلب</button>
+            <p class="note" data-i18n="form.note">بالضغط على «ابعت الطلب» بياناتك بتوصل لفريق سبرينتو للتواصل معاك. مفيش أي دفع أونلاين.</p>
+            <div class="form-msg" id="bkMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="#top" style="margin-bottom:12px">
+            <img class="logo-full" src="logo-full.png" alt="Sprinto Coworking Space" style="height:46px">
+          </a>
+          <p id="footAbout" style="max-width:38ch"></p>
+          <div class="bh-lockup" style="margin-top:12px"><img class="bh-logo-img" src="logo-mark.png" alt="Sprinto"><span class="bh-box">Business HUB</span></div>
+          <div class="foot-social" aria-label="حسابات سبرينتو">
+            <a href="https://www.linkedin.com/company/sprinto-coworking-space" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.coworker.com/egypt/alexandria/sprinto-coworking-space" target="_blank" rel="noopener">Coworker</a>
+            <a href="https://wa.me/201272955838" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="foot.links">روابط</h4>
+          <a href="services.html" data-i18n="nav.services">الخدمات</a>
+          <a href="halls.html" data-i18n="nav.halls">القاعات</a>
+          <a href="booking.html" data-i18n="nav.booking">احجز قاعة</a>
+        <a href="buffet.html" data-i18n="nav.buffet">البوفيه</a>
+        <a href="community.html" data-i18n="nav.community">المجتمع</a>
+        <a href="prices.html" data-i18n="nav.prices">الأسعار</a>
+          <a href="#contact" data-i18n="nav.contact">تواصل</a>
+        </div>
+        <div>
+          <h4 data-i18n="foot.contact">تواصل</h4>
+          <a id="footPhone" href="#contact"></a>
+          <p id="footAddress" style="font-size:13px"></p>
+          <a id="footWa" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9" data-i18n="foot.whatsapp">واتساب</a>
+          <a href="account.html" data-i18n="nav.card">بطاقة العضوية</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year"></span> Sprinto Coworking Space · Business Hub</span>
+        <span><span data-i18n="foot.made">تصميم وتطوير</span> <a href="https://sahly-web.github.io/sahlyweb/" target="_blank" rel="noopener">Sahly Web</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+
+<script>window.LANGX=function(){return (window.I18N && I18N.lang) || "ar";};</script>
+<script>
+/* =======================================================================
+   Sprinto Coworking Space — public site
+   Content comes from Supabase (public read); the seeded content below is the
+   fallback when the network is slow or the query fails.
+   ======================================================================= */
+const SEED = {
+  settings: {
+    siteName: "Sprinto Coworking Space",
+    tagline: "Workspace يخليك Upgrade Yourself",
+    phone: "01272955838",
+    whatsapp: "201272955838",
+    address: "العجمي، أبو يوسف، عمارة البيت الأبيض، الدور الثاني، بجوار مدرسة الأورمان — الإسكندرية",
+    hours: "8 الصبح – 10 بالليل، كل يوم",
+    dayPass: 35,
+    officeMonth: 1000,
+    officeQuarter: 800,
+    buffetMin: 25,
+    buffetMax: 60,
+    about: "أول مساحة عمل مشتركة حاضنة للـ Startups و Freelancers في العجمي وغرب الإسكندرية. بنوفر مساحة تجمع أصحاب الأفكار المختلفة والمبدعين والراغبين في تطوير أنفسهم، وكل ما يلزم من دعم ومساندة.",
+    mapQuery: "Sprinto Coworking Space, Al Agamy, Abu Yousef, Alexandria, Egypt"
+  },
+  services: [
+    { id:"s1", title_ar:"مكاتب خاصة", title_en:"Private Offices", icon:"office", desc_ar:"مكتب خاص بباب، مناسب للمستقلين والموظفين عن بُعد والشركات الناشئة.", sort:1, visible:"1" },
+    { id:"s2", title_ar:"قاعات اجتماعات", title_en:"Meeting Rooms", icon:"meeting", desc_ar:"قاعات مجهزة لاجتماعات العمل ومقابلات العملاء والعمل الجماعي.", sort:2, visible:"1" },
+    { id:"s3", title_ar:"قاعة محاضرات وتدريب", title_en:"Lecture & Training", icon:"lecture", desc_ar:"قاعة مخصصة للمحاضرات والكورسات والورش والفعاليات التعليمية.", sort:3, visible:"1" },
+    { id:"s4", title_ar:"كووركينج مشترك", title_en:"Coworking Space", icon:"cowork", desc_ar:"مساحة مشتركة مريحة تقدر تركز فيها وتقابل ناس شغالة زيك.", sort:4, visible:"1" },
+    { id:"s5", title_ar:"واي فاي سريع", title_en:"Fast Wi-Fi", icon:"wifi", desc_ar:"إنترنت سريع مجاني طول اليوم — من غير ما تشيل هم السرعة.", sort:5, visible:"1" },
+    { id:"s6", title_ar:"بوفيه ومشروبات", title_en:"Buffet", icon:"cup", desc_ar:"قهوة وشاي ومشروبات وسناكس متاحة طول يوم العمل.", sort:6, visible:"1" },
+    { id:"s7", title_ar:"طباعة وتصوير", title_en:"Printing", icon:"print", desc_ar:"طباعة وسكانر وتصوير في المكان وقت ما تحتاج.", sort:7, visible:"1" },
+    { id:"s8", title_ar:"مكتبة", title_en:"Library", icon:"book", desc_ar:"ركن قراءة ومصادر تقدر تشتغل فيه بهدوء.", sort:8, visible:"1" },
+    { id:"s9", title_ar:"مربوعة", title_en:"Marbo3a", icon:"seat", desc_ar:"قعدة داخلية مريحة للشغل الجماعي والاجتماعات الصغيرة.", sort:9, visible:"1" },
+    { id:"s10", title_ar:"تدريب داخلي", title_en:"Internships", icon:"cap", desc_ar:"فرص تدريب عملية للطلبة والخريجين الجدد.", sort:10, visible:"1" },
+    { id:"s11", title_ar:"كورسات وورش", title_en:"Courses", icon:"cap", desc_ar:"كورسات بالتعاون مع أكاديميات ومدربين داخل المكان.", sort:11, visible:"1" },
+    { id:"s12", title_ar:"ستور", title_en:"Store", icon:"store", desc_ar:"ستور صغير في المكان لمستلزمات الشغل والاحتياجات السريعة.", sort:12, visible:"1" }
+  ],
+  halls: [
+    { id:"h1", name_ar:"مساحة الكووركينج المشتركة", name_en:"Coworking Area", capacity:"", desc_ar:"المساحة الرئيسية للشغل اليومي: طاولات مشتركة وكراسي مريحة وإنترنت سريع.", image_url:"", sort:1, visible:"1" },
+    { id:"h2", name_ar:"قاعة Business Hub", name_en:"Business Hub Hall", capacity:"", desc_ar:"القاعة الرئيسية للاجتماعات والفعاليات والاستقبال.", image_url:"", sort:2, visible:"1" },
+    { id:"h3", name_ar:"قاعات الاجتماعات A · B · C", name_en:"Meeting Rooms", capacity:"", desc_ar:"ثلاث قاعات اجتماعات مغلقة للمقابلات واجتماعات العملاء.", image_url:"", sort:3, visible:"1" },
+    { id:"h4", name_ar:"قاعة المحاضرات والتدريب", name_en:"Lecture & Training Room", capacity:"", desc_ar:"قاعة مجهزة للمحاضرات والكورسات والورش.", image_url:"", sort:4, visible:"1" },
+    { id:"h5", name_ar:"المكاتب الخاصة — غرف 1 إلى 6", name_en:"Private Offices", capacity:"", desc_ar:"ستة مكاتب خاصة بباب لكل مكتب، متاحة للإيجار الشهري.", image_url:"", sort:5, visible:"1" },
+    { id:"h6", name_ar:"البوفيه", name_en:"Buffet", capacity:"", desc_ar:"ركن البوفيه: قهوة ومشروبات وسناكس.", image_url:"", sort:6, visible:"1" },
+    { id:"h7", name_ar:"البلكونة الخلفية", name_en:"Back Balcony", capacity:"", desc_ar:"بلكونة مشتركة للراحة والقعدات السريعة.", image_url:"", sort:7, visible:"1" }
+  ],
+  courses: [
+    { id:"c1", title_ar:"كورس البرمجة للأطفال", desc_ar:"كورس برمجة للأطفال يبني التركيز والتفكير المنطقي خطوة بخطوة، بالتعاون مع أكاديميات ومدربين.", instructor:"أكاديميات ومدربين", price:"", duration:"", image_url:"", sort:1, visible:"1" }
+  ],
+  partnerships: [],
+  companies: [],
+  buffet: [],
+  gallery: [],
+  bookings: [], members: [], daypasses: [], payments: [], occupancy: []
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = (v) => String(v==null?"":v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function TCOL(x){
+  const L = (window.I18N && I18N.lang) || "ar";
+  if (L === "ar") return x.title_ar || x.name_ar || "";
+  return x["title_" + L] || x["name_" + L] || x.title_en || x.name_en || x.title_ar || x.name_ar || "";
+}
+function DCOL(x){
+  const L = (window.I18N && I18N.lang) || "ar";
+  if (L === "ar") return x.desc_ar || "";
+  return x["desc_" + L] || x.desc_en || x.desc_ar || "";
+}
+const money = (n) => { const v = Number(n); return (n===null||n===""||!Number.isFinite(v)) ? "—" : Math.round(v).toLocaleString("en-US") + ((window.I18N && I18N.lang !== "ar") ? " EGP" : " ج.م"); };
+const todayISO = () => new Date().toISOString().slice(0,10);
+/* الشيت بيرجّع الأرقام كأرقام فالصفر بيضيع — نرجّعه */
+const phoneOf = (v) => {
+  let d = String(v == null ? "" : v).replace(/\D/g, "");
+  if (d.length === 10 && d.charAt(0) === "1") d = "0" + d;
+  if (d.length === 12 && d.indexOf("20") === 0) d = "0" + d.slice(2);
+  return d;
+};
+const waOf = (v) => {
+  const d = phoneOf(v).replace(/\D/g, "");
+  return d.indexOf("0") === 0 ? "20" + d.slice(1) : d;
+};
+
+/* images and links: https only, no javascript: or data: */
+const safeUrl = (u) => {
+  const v = String(u||"").trim();
+  return /^https:\/\/[^\s"'<>]+$/i.test(v) ? v : "";
+};
+
+const STATE = { data: null, view:"dash", contentTab:"Services", live:false, loadError:"", pages:{}, brand:"coworking" };
+
+/* ---------------- Supabase public data ---------------- */
+const SB = {
+  url: "https://kkaqclszrwiawcevqhxo.supabase.co",
+  key: "sb_publishable_PKwroITUBlqqGPPict7Ckg_-v2A5pLL"
+};
+async function sbGet(path){
+  const r = await fetch(SB.url + "/rest/v1/" + path, {
+    headers: { apikey: SB.key, Authorization: "Bearer " + SB.key },
+    cache: "no-store"
+  });
+  if (!r.ok) throw new Error("Supabase " + r.status);
+  return r.json();
+}
+async function sbPublicData(){
+  const [services, halls, courses, companies] = await Promise.all([
+    sbGet("services?select=*&order=sort.asc"),
+    sbGet("halls?select=*&order=sort.asc"),
+    sbGet("courses?select=*&order=sort.asc"),
+    sbGet("companies?select=*&order=sort.asc")
+  ]);
+  const vis = (v) => (v === false ? 0 : 1);
+  return {
+    services: services.map(s => ({ id:s.id, brand:s.brand, title_ar:s.title_ar, title_en:s.title_en, desc_ar:s.desc_ar, desc_en:s.desc_en, desc_zh:s.desc_zh, desc_ja:s.desc_ja, desc_hi:s.desc_hi, icon:s.icon, image_url:s.image_url, sort:s.sort, visible:vis(s.visible) })),
+    halls: halls.map(h => ({ id:h.id, brand:h.brand, name_ar:h.name_ar, name_en:h.name_en, desc_ar:h.desc_ar, desc_en:h.desc_en, desc_zh:h.desc_zh, desc_ja:h.desc_ja, desc_hi:h.desc_hi, capacity:(h.capacity == null ? "" : h.capacity), price:h.price, image_url:h.image_url, sort:h.sort, visible:vis(h.visible) })),
+    courses: courses.map(c => ({ id:c.id, brand:c.brand, title_ar:c.title_ar, title_en:c.title_en, title_zh:c.title_zh, title_ja:c.title_ja, title_hi:c.title_hi, desc_ar:c.desc_ar, instructor:c.instructor, price:(c.price == null ? "" : String(c.price)), duration:c.duration, image_url:c.image_url, sort:c.sort, visible:vis(c.visible) })),
+    companies: companies.map(c => ({ id:c.id, brand:c.brand, name:c.name, desc_ar:c.desc_ar, logo_url:c.logo_url, url:c.url, sector:c.sector, sort:c.sort, visible:vis(c.visible) }))
+  };
+}
+
+/* ---------------- data layer ---------------- */
+async function loadData(force){
+  if (!force && STATE.data && STATE.loadedAt && (Date.now() - STATE.loadedAt) < 60000) return STATE.data;
+  try{
+    const data = await sbPublicData();
+    const merged = Object.assign({}, SEED, data);
+    merged.settings = Object.assign({}, SEED.settings, data.settings || {});
+    STATE.data = merged; STATE.live = true; STATE.loadError = ""; STATE.loadedAt = Date.now();
+    return STATE.data;
+  }catch(e){
+    STATE.loadError = (e && e.message) ? e.message : "تعذّر الوصول للسيرفر";
+  }
+  STATE.live = false;
+  if (!STATE.data) STATE.data = JSON.parse(JSON.stringify(SEED));
+  return STATE.data;
+}
+
+/* ---------------- icons ---------------- */
+const ICONS = {
+  office:'<path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-6h6v6"/>',
+  meeting:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',
+  lecture:'<path d="M3 5h18v10H3z"/><path d="M8 19h8M12 15v4"/>',
+  cowork:'<circle cx="8" cy="9" r="2.4"/><circle cx="16" cy="9" r="2.4"/><path d="M3.5 19c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M11.5 19c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4"/>',
+  wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/>',
+  cup:'<path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4v1M10 4v1M14 4v1"/>',
+  print:'<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="7" rx="2"/><path d="M7 15h10v5H7z"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/>',
+  seat:'<path d="M5 12V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M4 12h16v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M7 19v2M17 19v2"/>',
+  cap:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/>',
+  store:'<path d="M4 9h16l-1 11H5z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>',
+  hall:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>',
+  tag:'<path d="M4 12l8-8 8 8-8 8z"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 0 1 0 6"/>'
+};
+const icon = (k) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[k]||ICONS.hall) + '</svg>';
+
+/* ---------------- theme ---------------- */
+document.documentElement.setAttribute("data-theme", "dark");
+
+/* ---------------- public rendering ---------------- */
+function visible(rows){ return (rows||[]).filter(r => String(r.visible ?? "1") !== "0").sort((a,b)=>(+a.sort||0)-(+b.sort||0)); }
+
+/* النصين: Business Hub وCo-working */
+const PARTNERS = ["SANNAD Business Solutions", "Media Builders Marketing Agency", "Cake Lovers", "Gateway"];
+
+const BRANDS = {
+  coworking: { key:"coworking", ar:"Sprinto Co-working", en:"Co-working Space", logo:"logo-full.png",
+    tag:"الشغل اليومي: مساحة مشتركة، مكاتب، كورسات وورش، وبوفيه في المكان.",
+    tag_en:"Everyday work: shared desks, private offices, courses and a buffet in the space.",
+    tag_zh:"日常工作：共享工位、独立办公室、课程，以及场地内的自助餐。",
+    tag_ja:"毎日の仕事に：共有デスク、個室オフィス、コース、館内のビュッフェ。",
+    tag_hi:"रोज़ के काम के लिए: साझा डेस्क, निजी ऑफ़िस, कोर्स और परिसर में बुफ़े।",
+    chips_en:["Shared area","Private offices","Courses","Wi-Fi & buffet"],
+    chips_zh:["共享区","独立办公室","课程","Wi-Fi 与自助餐"],
+    chips_ja:["共有エリア","個室オフィス","コース","Wi-Fi・ビュッフェ"],
+    chips_hi:["साझा क्षेत्र","निजी ऑफ़िस","कोर्स","वाई-फ़ाई और बुफ़े"],
+    chips:["مساحة مشتركة","مكاتب خاصة","كورسات وورش","واي فاي وبوفيه"] },
+  business: { key:"business", ar:"Sprinto Business Hub", en:"Business Hub", logo:"hub.png",
+    tag:"نص الاجتماعات والشغل الرسمي: قاعات اجتماعات، قاعة محاضرات، ومكاتب بباب.",
+    tag_en:"Meetings and formal work: meeting rooms, a lecture room and private offices.",
+    tag_zh:"会议与正式办公：会议室、讲堂和独立办公室。",
+    tag_ja:"会議とフォーマルな仕事に：会議室、講義室、個室オフィス。",
+    tag_hi:"मीटिंग और औपचारिक काम के लिए: मीटिंग रूम, लेक्चर रूम और निजी ऑफ़िस।",
+    chips_en:["Meeting rooms","Lecture room","Private offices","Client reception"],
+    chips_zh:["会议室","讲堂","独立办公室","客户接待"],
+    chips_ja:["会議室","講義室","個室オフィス","受付"],
+    chips_hi:["मीटिंग रूम","लेक्चर रूम","निजी ऑफ़िस","क्लाइंट रिसेप्शन"],
+    chips:["قاعات اجتماعات","قاعة محاضرات","مكاتب بباب","استقبال العملاء"] }
+};
+function brandTag(b){
+  const L = LANGX();
+  if (L === "ar") return b.tag;
+  return b["tag_" + L] || b.tag_en || b.tag;
+}
+function brandChips(b){
+  const L = LANGX();
+  if (L === "ar") return b.chips;
+  return b["chips_" + L] || b.chips_en || b.chips;
+}
+function brandOf(row){
+  const b = String(row && row.brand || "").trim().toLowerCase();
+  if (b === "business" || b === "hub" || b === "business hub") return "business";
+  if (b === "coworking" || b === "co-working" || b === "co") return "coworking";
+  const hay = String(row && row.name_ar || "") + " " + String(row && row.name_en || "") + " " + String(row && row.title_ar || "");
+  return /business\s*hub/i.test(hay) ? "business" : "coworking";
+}
+
+function waLink(text){
+  const s = STATE.data?.settings || SEED.settings;
+  const n = waOf(s.whatsapp);
+  return "https://wa.me/" + n + "?text=" + encodeURIComponent(text || "مرحبًا سبرينتو، عايز أستفسر عن المساحة");
+}
+
+function T(k){ try { return window.I18N ? I18N.t(k) : k; } catch(e){ return k; } }
+
+function setHTML(sel, html){ const el = $(sel); if (el) el.innerHTML = html; }
+function setText(sel, txt){ const el = $(sel); if (el) el.textContent = txt; }
+
+function renderReviews(rows){
+  const sec = $("#revWrap"), track = $("#revTrack");
+  if (!sec || !track) return;
+  const list = (rows||[]).filter(function(r){ return r && r.approved === true && String(r.comment||"").trim(); });
+  if (!list.length){ sec.hidden = true; track.innerHTML = ""; return; }
+  const cards = list.map(function(r){
+    const stars = Math.max(1, Math.min(5, Number(r.rating)||5));
+    return `<figure class="rev-card"><div class="rev-stars">${"★".repeat(stars)}</div><blockquote>${esc(r.comment)}</blockquote><figcaption>${esc(r.name||"")}</figcaption></figure>`;
+  }).join("");
+  track.innerHTML = cards + cards;
+  sec.hidden = false;
+}
+
+
+/* ---------------- brand toggle ---------------- */
+let BRAND_TABS = null;
+let BRAND_ACTIVE = (function(){ try { var m = location.search.match(/[?&]brand=([a-z]+)/i); return m ? m[1].toLowerCase() : "coworking"; } catch(e){ return "coworking"; } })();
+
+function brandText(row, field){
+  const L = LANGX();
+  if (!row) return "";
+  if (L === "ar") return row[field + "_ar"] || row[field + "_en"] || "";
+  if (L === "en") return row[field + "_en"] || row[field + "_ar"] || "";
+  const b = BRANDS[row.key];
+  if (b){
+    if (field === "line") return b["tag_" + L] || b.tag_en || b.tag || "";
+    if (field === "title") return b.en || "";
+  }
+  return row[field + "_en"] || row[field + "_ar"] || "";
+}
+
+function brandChipsFor(row){
+  const L = LANGX();
+  if (!row) return [];
+  if (L === "ar") return row.chips_ar || row.chips_en || [];
+  if (L === "en") return row.chips_en || row.chips_ar || [];
+  const b = BRANDS[row.key];
+  return (b && b["chips_" + L]) || row.chips_en || row.chips_ar || [];
+}
+
+function renderBrandTabs(){
+  const toggle = $("#brandToggle"), panel = $("#brandPanel");
+  if (!toggle || !panel) return;
+  const rows = (BRAND_TABS || []).filter(function(r){ return r && r.visible !== false; });
+  if (!rows.length) return;
+  if (!rows.some(function(r){ return r.key === BRAND_ACTIVE; })) BRAND_ACTIVE = rows[0].key;
+  toggle.innerHTML = rows.map(function(r){
+    const on = r.key === BRAND_ACTIVE;
+    return `<button type="button" role="tab" data-brand-key="${esc(r.key)}" aria-selected="${on ? "true" : "false"}" class="${on ? "on" : ""}">${esc(brandText(r, "label"))}</button>`;
+  }).join("");
+  toggle.querySelectorAll("[data-brand-key]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      BRAND_ACTIVE = btn.getAttribute("data-brand-key");
+      renderBrandTabs();
+    });
+  });
+  const row = rows.filter(function(r){ return r.key === BRAND_ACTIVE; })[0];
+  const chips = brandChipsFor(row);
+  panel.innerHTML = `
+    ${row.image_url ? `<div class="bp-img"><img src="${esc(safeUrl(row.image_url))}" alt="${esc(brandText(row, "title"))}" loading="lazy"></div>` : ``}
+    <div class="bp-body">
+      <h3>${esc(brandText(row, "title"))}</h3>
+      <p>${esc(brandText(row, "line"))}</p>
+      <div class="bc-list">${chips.map(function(c){ return `<span>${esc(c)}</span>`; }).join("")}</div>
+      <a class="btn btn-primary" href="${esc(row.cta_href || "account.html")}">${esc(brandText(row, "cta"))}</a>
+    </div>`;
+  document.body.setAttribute("data-brand", BRAND_ACTIVE);
+}
+
+function renderPublic(){
+  const d = STATE.data, s = d.settings;
+
+  // hero facts
+  $("#heroFacts").innerHTML = [
+    [s.dayPass ? T("price.from") + " " + money(s.dayPass) : "—", T("price.dayPass")],
+    [s.officeMonth ? T("price.from") + " " + money(s.officeMonth) : "—", T("price.officeMonth")],
+    [T("price.free"), T("price.wifi")]
+  ].map(([b,l])=>`<div class="fact"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
+
+  const FIVE = [
+    { k:"svc.ours",    d:"svc.ours.d",    href:"services.html" },
+    { k:"svc.events",  d:"svc.events.d",  href:"events.html" },
+    { k:"svc.halls",   d:"svc.halls.d",   href:"halls.html" },
+    { k:"svc.virtual", d:"svc.virtual.d", href:"services.html" },
+    { k:"svc.courses", d:"svc.courses.d", href:"courses.html" }
+  ];
+  if (BRAND_TABS === null){
+    BRAND_TABS = [];
+    sbGet("brand_tabs?select=*&order=sort.asc").then(function(rows){
+      BRAND_TABS = rows || [];
+      renderBrandTabs();
+    }).catch(function(){ BRAND_TABS = []; });
+  } else {
+    renderBrandTabs();
+  }
+  sbGet("reviews?select=*&approved=eq.true&order=sort.asc").then(renderReviews).catch(function(){ });
+  sbGet("service_tiles?select=*").then(function(rows){
+    const map = {};
+    (rows||[]).forEach(function(r){ if (r && r.key && r.image_url) map[r.key] = r.image_url; });
+    const bg = $("#heroBg");
+    if (bg && map.hero) bg.style.backgroundImage = 'url("' + map.hero + '")';
+    setHTML("#servicesGrid", `<div class="grid g3" style="margin-top:18px">` + FIVE.map(function(x){
+      const img = map[x.k];
+      return `<a class="area-link" href="${x.href}"><article class="card area">`
+        + (img ? `<div class="ph"><img src="${esc(img)}" alt="${esc(T(x.k))}" loading="lazy"></div>` : ``)
+        + `<div class="body"><h3>${esc(T(x.k))}</h3><p>${esc(T(x.d))}</p></div></article></a>`;
+    }).join("") + `</div>`);
+  }).catch(function(){ });
+  const rf = document.querySelector('form[data-act="review"]');
+  if (rf && !rf.__wired){
+    rf.__wired = 1;
+    rf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      const msg = $("#revMsg"), btn = rf.querySelector("button[type=submit]");
+      const body = {
+        name: (rf.rname.value||"").trim().slice(0,60),
+        comment: (rf.comment.value||"").trim().slice(0,400),
+        rating: Number(rf.rating.value)||5,
+        lang: (window.I18N && I18N.lang) || "ar",
+        approved: false
+      };
+      let signed = null;
+      try { signed = JSON.parse(localStorage.getItem("sprinto_session") || "null"); } catch(e){}
+      if (!signed || !signed.token){
+        try { sessionStorage.setItem("sprinto_return", "index.html#reviews"); } catch(e){}
+        location.href = "account.html?next=review";
+        return;
+      }
+      if (!body.comment){ msg.className = "rf-msg err"; msg.textContent = T("rev.needcomment"); return; }
+      btn.disabled = true;
+      fetch(SB.url + "/rest/v1/reviews", { method:"POST", headers:{ apikey: SB.key, Authorization:"Bearer " + SB.key, "Content-Type":"application/json", Prefer:"return=minimal" }, body: JSON.stringify(body) })
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status);
+          msg.className = "rf-msg ok"; msg.textContent = T("rev.thanks");
+          rf.comment.value = ""; rf.rname.value = "";
+        })
+        .catch(function(){ msg.className = "rf-msg err"; msg.textContent = T("rev.fail"); })
+        .then(function(){ btn.disabled = false; });
+    });
+  }
+
+  // brand toggle + card, all copy and the image come from public.brand_tabs
+  renderBrandTabs();
+
+  document.body.setAttribute("data-brand", STATE.brand);
+  // services
+  setHTML("#servicesGrid", `<div class="grid g3" style="margin-top:18px">` + FIVE.map(x=>`
+    <a class="area-link" href="${x.href}"><article class="card area"><div class="body">
+      <h3>${esc(T(x.k))}</h3><p>${esc(T(x.d))}</p>
+    </div></article></a>`).join("") + `</div>`);
+
+  // halls
+  const hallRows = visible(d.halls);
+  if (hallRows.length) setHTML("#hallsGrid",  hallRows.map(x=>`
+    <article class="card hall">
+      <div class="ph">${safeUrl(x.image_url)
+        ? `<img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.name_ar)}" loading="lazy">`
+        : `<span class="glyph">${icon("hall")}</span>`}</div>
+      <div class="body">
+        <h3>${esc(x.name_ar)}</h3>
+        ${x.capacity?`<span class="cap">تستوعب ${esc(x.capacity)} فرد</span>`:``}
+        <p>${esc(DCOL(x))}</p>
+      </div>
+    </article>`).join(""));
+
+  // courses
+  const cs = visible(d.courses);
+  if (cs.length) setHTML("#coursesGrid",  cs.map(x=>`
+    <article class="card">
+      ${safeUrl(x.image_url)?`<div style="margin:-22px -22px 16px; border-radius:16px 16px 0 0; overflow:hidden"><img src="${esc(safeUrl(x.image_url))}" alt="${esc(TCOL(x))}" style="height:150px; width:100%; object-fit:cover" loading="lazy"></div>`:""}
+      <h3>${esc(TCOL(x))}</h3>
+      <p>${esc(DCOL(x))}</p>
+      <div style="display:flex; gap:14px; margin-top:14px; font-size:12.5px; color:var(--muted)">
+        ${(x.instructor && !/^sprinto courses$/i.test(String(x.instructor).trim()))?`<span>👤 ${esc(x.instructor)}</span>`:""}
+        ${x.duration?`<span>⏱ ${esc(x.duration)}</span>`:""}
+        ${x.price?`<span style="color:var(--brand); font-weight:800">${money(x.price)}</span>`:""}
+      </div>
+      <a class="btn btn-soft" style="margin-top:12px; width:100%" href="account.html?course=${encodeURIComponent(TCOL(x))}">${esc(T("course.signup"))}</a>
+    </article>`).join(""));
+
+  // buffet
+  const bf = visible(d.buffet);
+  const bp = bf.map(x=>Number(x.price)).filter(n=>n>0);
+  setText("#buffetRange", bp.length ? (Math.min.apply(null,bp) + " – " + Math.max.apply(null,bp)) : "");
+  setHTML("#buffetList", bf.map(x=>`<div class="price-row"><span>${esc(x.key ? T(x.key) : x.name_ar)}</span><span class="p">${money(x.price)}</span></div>`).join(""));
+
+  // partners / companies / gallery
+  const toggle = (id, rows, html) => {
+    const sec = $(id); if (!sec) return;
+    const list = visible(rows);
+    const grid = $(id + "Grid");
+    if (!list.length){ sec.hidden = true; return; }
+    if (!grid) return;              // section has static markup, no dynamic grid
+    sec.hidden = false; grid.innerHTML = html(list);
+  };
+  toggle("#partners", (d.partnerships && d.partnerships.length ? d.partnerships : PARTNERS.map(n=>({name:n}))), list => list.map(x=>`
+    <article class="card"><h3>${esc(x.name)}</h3><p>${esc(x.desc_ar||"")}</p></article>`).join(""));
+  toggle("#companies", d.companies, list => list.map(x=>`
+    <article class="card"><h3>${esc(x.name)}</h3><p>${esc(x.desc_ar||"")}</p></article>`).join(""));
+  toggle("#gallery", d.gallery, list => list.map(x=>`
+    <figure class="card" style="padding:0; overflow:hidden; margin:0"><img src="${esc(safeUrl(x.image_url))}" alt="${esc(x.title||"")}" style="height:180px; width:100%; object-fit:cover" loading="lazy"></figure>`).join(""));
+
+  // contact info
+  if (s.address) $("#infoAddress").textContent = s.address;
+  if (phoneOf(s.phone)) { $("#infoPhone").textContent = phoneOf(s.phone); $("#infoPhone").href = "tel:" + phoneOf(s.phone); }
+  $("#infoHours").textContent = (LANGX() === "ar" && s.hours) ? s.hours : T("info.hours");
+  $("#footPhone").textContent = phoneOf(s.phone);
+  $("#footPhone").href = "tel:" + phoneOf(s.phone);
+  if (s.address) $("#footAddress").textContent = s.address;
+  $("#footAbout").textContent = (LANGX() === "ar" && s.about) ? s.about : T("foot.about");
+  const wa = waLink("");
+  $("#footWa").href = wa; $("#waHero").href = wa;
+  const waB = $("#waBuffet"); if (waB) waB.href = waLink("مرحبًا سبرينتو، عايز أطلب من البوفيه");
+  const q = encodeURIComponent(s.mapQuery || s.address || "Sprinto Coworking Space Alexandria");
+  const mapUrl = "https://maps.google.com/maps?q=" + q + "&output=embed&hl=ar";
+  if (safeUrl(mapUrl)) $("#mapFrame").src = mapUrl;
+  $("#year").textContent = new Date().getFullYear();
+}
+
+/* ---------------- booking form ---------------- */
+(function(){
+  const form = document.getElementById("bookForm");
+  if (!form) return;
+  const T = function(k, fb){ try { const v = window.I18N && I18N.t && I18N.t(k); return (v && v !== k) ? v : fb; } catch(e){ return fb; } };
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const msg = document.getElementById("bkMsg"), btn = document.getElementById("bkSubmit");
+    const el = form.elements;
+    const name = (el.name.value || "").trim();
+    const phone = (el.phone.value || "").trim();
+    const date = el.date ? el.date.value : "";
+    const notes = (el.notes.value || "").trim();
+    const opt = el.service.options[el.service.selectedIndex];
+    const service = opt ? opt.textContent.trim() : "";
+    if (!name || !phone){
+      msg.className = "form-msg err";
+      msg.textContent = T("form.err", "الاسم والموبايل مطلوبين.");
+      try { (name ? el.phone : el.name).focus(); } catch(err){}
+      return;
+    }
+    const txt = T("sec.contact", "تواصل وحجز") + " — " + service + "\n"
+      + T("form.name", "الاسم") + ": " + name + "\n"
+      + T("form.mobile", "الموبايل") + ": " + phone + "\n"
+      + T("form.day", "اليوم المناسب") + ": " + (date || "—") + "\n"
+      + T("form.notes", "تفاصيل إضافية") + ": " + (notes || "—");
+    const url = waLink(txt);
+    const old = btn.textContent;
+    btn.disabled = true; btn.textContent = T("form.sending", "جاري الإرسال…");
+    try {
+      const w = window.open(url, "_blank");
+      msg.className = "form-msg ok";
+      msg.textContent = T("form.ok", "فتحنا لك واتساب برسالة جاهزة — ابعت الرسالة وهنرد عليك.");
+      if (!w) { location.href = url; }
+    } catch(err) {
+      msg.className = "form-msg err";
+      msg.textContent = T("form.fail", "مش قادرين نفتح واتساب دلوقتي — كلمنا على 01272955838.");
+    } finally {
+      btn.disabled = false; btn.textContent = old;
+    }
+  });
+})();
+
+/* ---------------- public boot ---------------- */
+function bootPublic(){
+  loadData().then(renderPublic).catch(function(){ if (!STATE.data) STATE.data = JSON.parse(JSON.stringify(SEED)); renderPublic(); });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootPublic);
+else bootPublic();
+</script>
+<script>
+(function(){
+  function boot(){
+  if (!window.I18N) return;
+  const flags = { ar:"AR", en:"EN", zh:"ZH", ja:"JA", hi:"HI" };
+  const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), flag = document.getElementById("langFlag");
+  if (btn && menu){
+    btn.addEventListener("click", function(e){ e.stopPropagation(); const open = !menu.hidden; menu.hidden = open; btn.setAttribute("aria-expanded", String(!open)); });
+    document.addEventListener("click", function(){ if (!menu.hidden) { menu.hidden = true; btn.setAttribute("aria-expanded","false"); } });
+    menu.addEventListener("click", function(e){
+      const b = e.target.closest("[data-lang]"); if (!b) return;
+      I18N.setLang(b.getAttribute("data-lang"));
+      menu.hidden = true;
+      if (flag) flag.textContent = flags[I18N.lang] || "AR";
+    });
+  }
+  document.addEventListener("i18n:changed", function(){ if (flag) flag.textContent = flags[I18N.lang] || "AR"; try { if (typeof renderBrandTabs === "function") renderBrandTabs(); } catch(e){} try { if (typeof STATE!=="undefined" && STATE && STATE.data) renderPublic(); } catch(e){} });
+  I18N.init().then(function(){ if (flag) flag.textContent = flags[I18N.lang] || "AR"; });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+<script>(function(){function wire(){var b=document.getElementById("burger"),n=document.getElementById("navLinks");if(!b||!n)return;b.addEventListener("click",function(e){e.stopPropagation();var open=n.classList.toggle("open");b.setAttribute("aria-expanded",String(open));});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!e.target.closest("#navLinks")&&!e.target.closest("#burger")){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();})();</script>
+<a class="wa-float" href="https://wa.me/201272955838?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%B3%D8%A8%D8%B1%D9%8A%D9%86%D8%AA%D9%88" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+</a>
+<script src="ux.js" defer></script>
+</body>
+</html>
